@@ -107,6 +107,8 @@ test("apenas a sessão determina o perfil e erros não alteram dados", async ({
     { birthDate: "2099-11-11" },
     { birthDate: "2001-02-29" },
     { goals: ["unknown"] },
+    // A suíte compartilha o limite de cinco chamadas por segundo por IP.
+    await new Promise((resolve) => setTimeout(resolve, 300));
   ]) {
     expect(
       (await a.patch(path, { data: { name: "Alterado", ...change } })).status(),
