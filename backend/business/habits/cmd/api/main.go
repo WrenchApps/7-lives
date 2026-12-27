@@ -20,6 +20,7 @@ func main() {
 	defer db.Close()
 	s := repositories.Store{DB: db}
 	api := controllers.API{
+		Challenges: usecases.Challenges{Store: s}, Join: usecases.Join{Store: s}, Withdraw: usecases.Withdraw{Store: s},
 		History:  usecases.History{Reader: s},
 		Sessions: s, Today: usecases.Today{Reader: s}, Create: usecases.Create{Store: s},
 		Record: usecases.Record{Store: s}, Target: usecases.ChangeTarget{Store: s}, Archive: usecases.Archive{Store: s},

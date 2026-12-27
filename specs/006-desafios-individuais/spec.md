@@ -1,6 +1,6 @@
 # Especificação funcional — Desafios individuais
 
-**Identificador** `006-desafios-individuais` · **Criada em** 2026-12-21 · **Estado** Rascunho · **Entrega** Fase 2
+**Identificador** `006-desafios-individuais` · **Criada em** 2026-12-21 · **Estado** Implementada e validada localmente · **Entrega** Fase 2
 
 Quero assumir um compromisso por tempo definido e acompanhar meu avanço sem repetir lançamentos.
 

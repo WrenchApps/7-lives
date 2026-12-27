@@ -1,0 +1,110 @@
+openapi: 3.0.3
+info: {title: Desafios individuais, version: 1.0.0}
+security: [{session: []}]
+paths:
+  /api/habits/challenges:
+    post:
+      summary: Consultar catálogo e participações
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [zone]
+              properties:
+                zone: {type: string, example: America/Sao_Paulo}
+      responses:
+        '200': {$ref: '#/components/responses/Board'}
+        '400': {description: Entrada inválida}
+        '401': {description: Sessão ausente ou expirada}
+        '404': {description: Recurso indisponível}
+        '409': {description: Data ou participação desatualizada}
+  /api/habits/join:
+    post:
+      summary: Aderir com o id do hábito ou recuperar adesão ativa
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [zone, date, id, pillar]
+              properties:
+                zone: {type: string, example: America/Sao_Paulo}
+                date: {type: string, format: date}
+                id: {type: integer, format: int64, minimum: 1}
+                pillar: {type: string, enum: [water, exercise, food, faith]}
+      responses:
+        '200': {$ref: '#/components/responses/Board'}
+        '400': {description: Entrada inválida}
+        '401': {description: Sessão ausente ou expirada}
+        '404': {description: Recurso indisponível}
+        '409': {description: Data ou participação desatualizada}
+  /api/habits/withdraw:
+    post:
+      summary: Desistir com o id da participação
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [zone, date, id]
+              properties:
+                zone: {type: string, example: America/Sao_Paulo}
+                date: {type: string, format: date}
+                id: {type: integer, format: int64, minimum: 1}
+      responses:
+        '200': {$ref: '#/components/responses/Board'}
+        '400': {description: Entrada inválida}
+        '401': {description: Sessão ausente ou expirada}
+        '404': {description: Recurso indisponível}
+        '409': {description: Data ou participação desatualizada}
+components:
+  securitySchemes:
+    session: {type: apiKey, in: cookie, name: seven_session}
+  responses:
+    Board:
+      description: Painel do titular
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [date, catalog, habits, entries]
+            properties:
+              date: {type: string, format: date}
+              catalog:
+                type: array
+                items:
+                  type: object
+                  required: [pillar, title, days]
+                  properties:
+                    pillar: {type: string}
+                    title: {type: string}
+                    days: {type: integer}
+              habits:
+                type: array
+                items:
+                  type: object
+                  required: [id, name, pillar]
+                  properties:
+                    id: {type: integer}
+                    name: {type: string}
+                    pillar: {type: string}
+              entries:
+                type: array
+                items:
+                  type: object
+                  required: [id, pillar, habit, start, end, completed, status]
+                  properties:
+                    id: {type: integer}
+                    pillar: {type: string}
+                    habit: {type: string}
+                    start: {type: string, format: date}
+                    end: {type: string, format: date}
+                    completed: {type: integer}
+                    status: {type: string, enum: [active, pending, completed, incomplete, withdrawn]}
