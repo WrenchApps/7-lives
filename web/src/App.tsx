@@ -16,6 +16,7 @@ import "@fontsource/lora/500.css";
 import "./style.css";
 import { Profile } from "./Profile";
 import { Today } from "./Today";
+import { Challenges } from "./Challenges";
 import { History } from "./History";
 import { Assessment, Invitation } from "./Assessment";
 import { validate } from "./validation";
@@ -220,7 +221,9 @@ function App() {
         ? History
         : route === "#avaliacao"
           ? Assessment
-          : Today;
+          : route === "#desafios"
+            ? Challenges
+            : Today;
   const assessmentProps = {
     onExpired: () => {
       setSession(undefined);
@@ -256,6 +259,12 @@ function App() {
               aria-current={Screen === Assessment ? "page" : undefined}
             >
               Avaliação
+            </a>
+            <a
+              href="#desafios"
+              aria-current={Screen === Challenges ? "page" : undefined}
+            >
+              Desafios
             </a>
             <a
               href="#perfil"

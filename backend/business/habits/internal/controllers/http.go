@@ -14,13 +14,16 @@ type Sessions interface {
 	Owner(context.Context, string) (int64, error)
 }
 type API struct {
-	Sessions Sessions
-	Today    usecases.Today
-	History  usecases.History
-	Create   usecases.Create
-	Record   usecases.Record
-	Target   usecases.ChangeTarget
-	Archive  usecases.Archive
+	Challenges usecases.Challenges
+	Join       usecases.Join
+	Withdraw   usecases.Withdraw
+	Sessions   Sessions
+	Today      usecases.Today
+	History    usecases.History
+	Create     usecases.Create
+	Record     usecases.Record
+	Target     usecases.ChangeTarget
+	Archive    usecases.Archive
 }
 type Calendar struct {
 	Zone string `json:"zone"`
@@ -81,6 +84,11 @@ func (a API) execute(w http.ResponseWriter, r *http.Request) (any, error) {
 		Item
 		Target int32 `json:"target"`
 	}
+	var join struct {
+		Item
+		Pillar string `json:"pillar"`
+	}
+	var withdrawal Item
 	var archive Item
 	var input any
 	var cal *Calendar
@@ -89,7 +97,13 @@ func (a API) execute(w http.ResponseWriter, r *http.Request) (any, error) {
 	case "/history":
 		input = &history
 		cal = &history.Calendar
-	case "/today":
+	case "/join":
+		input = &join
+		edit = &join.Mutation
+	case "/withdraw":
+		input = &withdrawal
+		edit = &withdrawal.Mutation
+	case "/today", "/challenges":
 		input = &read
 		cal = &read
 	case "/create":
@@ -125,6 +139,10 @@ func (a API) execute(w http.ResponseWriter, r *http.Request) (any, error) {
 	switch r.URL.Path {
 	case "/history":
 		return a.History.Execute(ctx, owner, date, history.Anchor, history.Period, history.Pillar)
+	case "/join":
+		err = a.Join.Execute(ctx, owner, join.ID, date, join.Pillar)
+	case "/withdraw":
+		err = a.Withdraw.Execute(ctx, owner, withdrawal.ID, date)
 	case "/create":
 		err = a.Create.Execute(ctx, owner, date, create.Goal)
 	case "/record":
@@ -136,6 +154,9 @@ func (a API) execute(w http.ResponseWriter, r *http.Request) (any, error) {
 	}
 	if err != nil {
 		return empty, err
+	}
+	if r.URL.Path == "/challenges" || r.URL.Path == "/join" || r.URL.Path == "/withdraw" {
+		return a.Challenges.Execute(ctx, owner, date)
 	}
 	return a.Today.Execute(ctx, owner, date)
 }

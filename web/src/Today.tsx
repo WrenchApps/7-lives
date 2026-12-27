@@ -39,7 +39,7 @@ type Day = {
   percent: number | null;
 };
 type Editor =
-  | { action: "create" }
+  | { action: "create"; pillar?: string }
   | { action: "record" | "target" | "archive"; habit: Habit };
 type Operation = Editor["action"] | "today";
 
@@ -283,7 +283,7 @@ export function Today({ onExpired }: { onExpired: () => void }) {
   );
 }
 
-function HabitDialog({
+export function HabitDialog({
   editor,
   busy,
   blocked,
@@ -372,15 +372,17 @@ function HabitDialog({
             </label>
             <label>
               Pilar
-              <select name="pillar" required defaultValue="">
+              <select name="pillar" required defaultValue={editor.pillar ?? ""}>
                 <option value="" disabled>
                   Escolha um pilar
                 </option>
-                {pillars.map(([key, label]) => (
-                  <option key={key} value={key}>
-                    {label}
-                  </option>
-                ))}
+                {pillars
+                  .filter(([key]) => !editor.pillar || editor.pillar === key)
+                  .map(([key, label]) => (
+                    <option key={key} value={key}>
+                      {label}
+                    </option>
+                  ))}
               </select>
             </label>
             <label>
