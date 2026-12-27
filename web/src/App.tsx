@@ -1,3 +1,4 @@
+import { passwordHint } from "./validation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -16,7 +17,7 @@ import "./style.css";
 import { Profile } from "./Profile";
 import { Today } from "./Today";
 import { History } from "./History";
-import { passwordHint, validate } from "./validation";
+import { validate } from "./validation";
 
 type Mode = "login" | "register";
 type Session = { email: string; expiresAt: string };
