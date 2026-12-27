@@ -7,7 +7,7 @@ test("convite, omissões, zero, revisão, cancelamento e nova avaliação", asyn
   const api = page.request;
   const path = url + "/api/assessment";
   const email = crypto.randomUUID() + "@example.org",
-    password = "somente para testes 555";
+    password = "Somente para testes! 555";
   const button = (name: string) =>
     page.getByRole("button", { name, exact: true });
   const click = async (name: string) => button(name).click();
