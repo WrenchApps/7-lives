@@ -70,3 +70,11 @@ A senha deve ter 6 a 128 caracteres, com pelo menos uma letra minúscula, uma ma
 ## 014 — Visibilidade de desafios coletivos
 
 O organizador escolhe PUBLIC para listar o desafio no catálogo de contas autenticadas ou PRIVATE para exigir um link de convite compartilhável. A inscrição é voluntária e independe da igreja do perfil. A autorização para publicar em nome de uma igreja continua separada. O progresso e as medalhas são privados.
+
+## 015 — Planejamento dos próximos ciclos
+
+O [plano de evolução](roadmap.md) reúne as funcionalidades sociais e as propostas anteriores de evolução pessoal, saúde, espiritualidade e gestão. Vamos revisar o conjunto antes de iniciar o Android. A ordem das entregas permanece em discussão.
+
+## 016 — Gamificação antes da rede social
+
+Ajusta a sequência proposta na decisão 015. Começar pela 008 com XP, níveis e conquistas privadas, seguida da 009 com a Árvore da Vida. A rede social e o compartilhamento voluntário vêm depois. As demais propostas permanecem no [plano](roadmap.md).

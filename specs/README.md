@@ -1,6 +1,8 @@
 # Funcionalidades do portal web
 
-Cada rascunho cobre a jornada no portal, o BFF web e as regras de negócio. As prioridades P1, P2 e P3 ordenam as histórias dentro de cada funcionalidade. As fases abaixo são uma proposta de entrega.
+Consulte o [plano de evolução do 7 Lives](../docs/roadmap.md) para as propostas a partir da 008.
+
+Cada especificação cobre a jornada no portal, o BFF web e as regras de negócio. As prioridades P1, P2 e P3 ordenam as histórias dentro de cada funcionalidade. As fases abaixo são uma proposta de entrega.
 
 | Entrega | Especificação | Qualidade |
 | --- | --- | --- |
