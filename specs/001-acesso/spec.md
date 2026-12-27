@@ -27,6 +27,7 @@ Preciso poder encerrar o acesso em um computador compartilhado.
 
 ### Casos de borda
 
+- No cadastro, exigir senha de 6 a 128 caracteres, com pelo menos uma letra minúscula, uma maiúscula e um símbolo ou sinal de pontuação. Espaços são permitidos, mas não contam como símbolos. O login aceita senhas anteriores.
 - E-mail malformado ou senhas divergentes impedem o envio e mostram o campo a corrigir.
 - Se a sessão expirar, qualquer nova operação privada exige nova entrada e não altera dados.
 

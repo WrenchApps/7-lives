@@ -1,3 +1,4 @@
+import { passwordHint } from "./validation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -290,7 +291,7 @@ function App() {
               name="password"
               label="Senha"
               autoComplete={signup ? "new-password" : "current-password"}
-              hint={signup ? "Use de 15 a 128 caracteres." : undefined}
+              hint={signup ? passwordHint : undefined}
               error={errors.password}
             />
             {signup && (

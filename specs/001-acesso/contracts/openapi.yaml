@@ -13,6 +13,10 @@ paths:
                 - type: object
                   required: [confirmation]
                   properties:
+                    password:
+                      type: string
+                      minLength: 6
+                      description: Exige minúscula, maiúscula e símbolo ou pontuação.
                     confirmation: {type: string, writeOnly: true}
       responses:
         '200': {description: Cadastro processado inclusive em duplicidade}
@@ -64,4 +68,4 @@ components:
       required: [email, password]
       properties:
         email: {type: string, format: email, maxLength: 254}
-        password: {type: string, minLength: 15, maxLength: 128, writeOnly: true}
+        password: {type: string, minLength: 1, maxLength: 128, writeOnly: true}

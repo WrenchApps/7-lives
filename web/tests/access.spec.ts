@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 const url = process.env.PORTAL_URL || "http://localhost:5173";
-const password = "somente para testes 123";
+const password = "Abcde!";
 test("cadastro, duplicidade, entrada, retorno e saída", async ({ page }) => {
   const email = "pessoa" + Date.now() + "@example.org";
   await page.goto(url);

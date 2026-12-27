@@ -12,7 +12,7 @@ func TestIdentity(t *testing.T) {
 			t.Fatal(bad)
 		}
 	}
-	const p = "apenas para testes"
+	const p = "Abcde!"
 	if _, err := NewAccount(p, p+"x"); err != Invalid {
 		t.Fatal("confirmation")
 	}
@@ -26,5 +26,13 @@ func TestIdentity(t *testing.T) {
 	a.ID = 1
 	if !a.Matches(p) || a.Matches(p+"x") {
 		t.Fatal("password mismatch")
+	}
+}
+
+func TestPasswordPolicy(t *testing.T) {
+	for _, p := range []string{"Abcd!", "abcde!", "ABCDE!", "Abcde1", "Abcde ", string(make([]byte, 127)) + "Aa!"} {
+		if _, err := NewAccount(p, p); err != Invalid {
+			t.Fatal("expected invalid password")
+		}
 	}
 }

@@ -31,7 +31,7 @@ func TestConcurrentRegistrationAndSession(t *testing.T) {
 	s := repositories.Store{DB: db}
 	email := strings.ToLower(rand.Text()) + "@example.org"
 	defer db.Exec("DELETE FROM accounts WHERE email=$1", email)
-	const pw = "test registration"
+	const pw = "Abcde!"
 	results := make(chan error, 10)
 	for i := range 10 {
 		e := email

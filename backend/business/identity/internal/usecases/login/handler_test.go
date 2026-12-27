@@ -20,7 +20,7 @@ func (f *fake) Start(_ context.Context, _ int64, hash []byte, _ time.Time) error
 	return nil
 }
 func TestLogin(t *testing.T) {
-	const pw = "uma frase de teste"
+	const pw = "Abcde!"
 	const email = "web@example.org"
 	a, err := domain.NewAccount(pw, pw)
 	if err != nil {

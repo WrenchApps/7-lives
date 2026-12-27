@@ -62,3 +62,7 @@ Abra os pull requests do 7 Lives prontos para revisão por padrão. Use o modo r
 ## 012 — Nome do projeto
 
 O nome público passa a ser **7 Lives** para permitir a escolha de um domínio disponível. O repositório fica em [WrenchApps/7-lives](https://github.com/WrenchApps/7-lives) e o pacote web usa o identificador `seven-lives`.
+
+## 013 — Senha de cadastro
+
+A senha deve ter 6 a 128 caracteres, com pelo menos uma letra minúscula, uma maiúscula e um símbolo ou sinal de pontuação. Números são opcionais. Esta regra substitui o mínimo de 15 caracteres da especificação 001 e preserva o login de contas existentes.

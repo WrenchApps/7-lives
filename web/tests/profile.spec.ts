@@ -1,6 +1,6 @@
 import { test, expect, type APIRequestContext } from "@playwright/test";
 const url = process.env.PORTAL_URL || "http://localhost:5173";
-const password = "somente para testes 222";
+const password = "Somente para testes! 222";
 
 async function enter(api: APIRequestContext) {
   const email = crypto.randomUUID() + "@example.org";
@@ -108,6 +108,8 @@ test("apenas a sessão determina o perfil e erros não alteram dados", async ({
     { birthDate: "2001-02-29" },
     { goals: ["unknown"] },
   ]) {
+    // A suíte compartilha o limite de cinco chamadas por segundo por IP.
+    await new Promise((resolve) => setTimeout(resolve, 300));
     expect(
       (await a.patch(path, { data: { name: "Alterado", ...change } })).status(),
     ).toBe(400);
