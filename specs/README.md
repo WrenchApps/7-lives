@@ -1,6 +1,8 @@
 # Funcionalidades do portal web
 
-Cada rascunho cobre a jornada no portal, o BFF web e as regras de negócio. As prioridades P1, P2 e P3 ordenam as histórias dentro de cada funcionalidade. As fases abaixo são uma proposta de entrega.
+Consulte o [plano de evolução do 7 Lives](../docs/roadmap.md) para as propostas a partir da 008.
+
+Cada especificação cobre a jornada no portal, o BFF web e as regras de negócio. As prioridades P1, P2 e P3 ordenam as histórias dentro de cada funcionalidade. As fases abaixo são uma proposta de entrega.
 
 | Entrega | Especificação | Qualidade |
 | --- | --- | --- |
@@ -10,7 +12,7 @@ Cada rascunho cobre a jornada no portal, o BFF web e as regras de negócio. As p
 | MVP | [004 — Histórico e evolução](004-historico/spec.md) | [Revisão](004-historico/checklists/requirements.md) |
 | Fase 2 | [005 — Avaliação inicial dos oito pilares](005-avaliacao/spec.md) | [Revisão](005-avaliacao/checklists/requirements.md) |
 | Fase 2 | [006 — Desafios individuais](006-desafios-individuais/spec.md) | [Revisão](006-desafios-individuais/checklists/requirements.md) |
-| Fase 3 | [007 — Desafios coletivos por igreja](007-desafios-igreja/spec.md) | [Revisão](007-desafios-igreja/checklists/requirements.md) |
+| Fase 3 | [007 — Desafios coletivos públicos e privados](007-desafios-igreja/spec.md) | [Revisão](007-desafios-igreja/checklists/requirements.md) |
 
 Comece pelo acesso. Perfil e hábitos podem avançar em paralelo depois dele. O histórico usa os registros de hábitos. A avaliação é opcional e independe dos desafios.
 
