@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
+  Award,
   Archive,
   Check,
   Pencil,
@@ -160,6 +161,13 @@ export function Today({ onExpired }: { onExpired: () => void }) {
           </div>
         )}
       </div>
+      <a
+        className="mt-4 inline-flex items-center gap-2 font-semibold text-emerald-900"
+        href="#conquistas"
+      >
+        <Award size={19} />
+        Minhas conquistas
+      </a>
       {!editor && warning}
       {day.habits.length === 0 ? (
         <div className="first-habit">

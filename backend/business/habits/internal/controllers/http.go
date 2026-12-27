@@ -18,6 +18,7 @@ type API struct {
 	Publish    usecases.Publish
 	Enroll     usecases.Enroll
 	Leave      usecases.Leave
+	Rewards    usecases.Rewards
 	Challenges usecases.Challenges
 	Join       usecases.Join
 	Withdraw   usecases.Withdraw
@@ -135,7 +136,7 @@ func (a API) execute(w http.ResponseWriter, r *http.Request) (any, error) {
 	case "/withdraw":
 		input = &withdrawal
 		edit = &withdrawal.Mutation
-	case "/today", "/challenges":
+	case "/today", "/challenges", "/rewards":
 		input = &read
 		cal = &read
 	case "/create":
@@ -170,6 +171,8 @@ func (a API) execute(w http.ResponseWriter, r *http.Request) (any, error) {
 		return empty, domain.Conflict
 	}
 	switch r.URL.Path {
+	case "/rewards":
+		return a.Rewards.Execute(ctx, owner, date)
 	case "/campaigns":
 		return a.Campaigns.Execute(ctx, owner, date, campaigns.Invite, now)
 	case "/publish":

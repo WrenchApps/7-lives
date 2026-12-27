@@ -11,6 +11,7 @@ Cada rascunho cobre a jornada no portal, o BFF web e as regras de negócio. As p
 | Fase 2 | [005 — Avaliação inicial dos oito pilares](005-avaliacao/spec.md) | [Revisão](005-avaliacao/checklists/requirements.md) |
 | Fase 2 | [006 — Desafios individuais](006-desafios-individuais/spec.md) | [Revisão](006-desafios-individuais/checklists/requirements.md) |
 | Fase 3 | [007 — Desafios coletivos por igreja](007-desafios-igreja/spec.md) | [Revisão](007-desafios-igreja/checklists/requirements.md) |
+| Fase 4 | [008 — Gamificação pessoal](008-gamificacao/spec.md) | [Revisão](008-gamificacao/checklists/requirements.md) |
 
 Comece pelo acesso. Perfil e hábitos podem avançar em paralelo depois dele. O histórico usa os registros de hábitos. A avaliação é opcional e independe dos desafios.
 

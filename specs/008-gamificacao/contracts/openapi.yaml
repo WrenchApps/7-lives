@@ -1,0 +1,56 @@
+openapi: 3.0.3
+info: {title: Conquistas pessoais, version: 1.0.0}
+paths:
+  /api/habits/rewards:
+    post:
+      summary: Consultar o progresso privado da sessão
+      security: [{session: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [zone]
+              properties:
+                zone: {type: string, example: America/Sao_Paulo}
+      responses:
+        '400': {description: Fuso ou dados inválidos}
+        '401': {description: Sessão ausente ou expirada}
+        '200':
+          description: Pontuação recalculada até a data local
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [xp, level, name, minimum, sources, badges]
+                properties:
+                  xp: {type: integer}
+                  level: {type: integer, minimum: 1, maximum: 7}
+                  name: {type: string}
+                  minimum: {type: integer}
+                  next: {type: integer, description: XP do próximo nível quando houver}
+                  sources:
+                    type: array
+                    items:
+                      type: object
+                      required: [label, count, points]
+                      properties:
+                        label: {type: string}
+                        count: {type: integer}
+                        points: {type: integer, description: XP por ocorrência}
+                  badges:
+                    type: array
+                    items:
+                      type: object
+                      required: [id, name, goal, value, target]
+                      properties:
+                        id: {type: string}
+                        name: {type: string}
+                        goal: {type: string}
+                        value: {type: integer}
+                        target: {type: integer}
+components:
+  securitySchemes:
+    session: {type: apiKey, in: cookie, name: seven_session}
