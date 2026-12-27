@@ -41,10 +41,13 @@ func (g *Goal) Validate() error {
 	return Invalid
 }
 
+var pillarIDs = []string{"food", "water", "sun", "exercise", "air", "rest", "balance", "faith"}
+
 func ValidPillar(p string) bool {
-	switch p {
-	case "food", "water", "sun", "exercise", "air", "rest", "balance", "faith":
-		return true
+	for _, id := range pillarIDs {
+		if p == id {
+			return true
+		}
 	}
 	return false
 }

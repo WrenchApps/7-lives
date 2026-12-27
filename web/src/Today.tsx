@@ -168,6 +168,13 @@ export function Today({ onExpired }: { onExpired: () => void }) {
         <Award size={19} />
         Minhas conquistas
       </a>
+      <a
+        className="ml-4 mt-4 inline-flex items-center gap-2 font-semibold text-emerald-900"
+        href="#arvore"
+      >
+        <Sprout size={19} />
+        Árvore da Vida
+      </a>
       {!editor && warning}
       {day.habits.length === 0 ? (
         <div className="first-habit">
