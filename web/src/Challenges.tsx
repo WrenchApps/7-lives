@@ -4,8 +4,8 @@ import { HabitDialog } from "./Today";
 import { pillars } from "./pillars";
 import "./challenges.css";
 
-type Challenge = { pillar: string; title: string; days: number };
-const statusText = {
+export type Challenge = { pillar: string; title: string; days: number };
+export const statusText = {
   active: "Em andamento",
   pending: "Aguardando fechamento",
   completed: "Concluído",
@@ -28,7 +28,7 @@ type Board = {
   entries: Entry[];
 };
 const active = (e: Entry) => e.status === "active" || e.status === "pending";
-const date = (value: string) => value.split("-").reverse().join("/");
+export const date = (value: string) => value.split("-").reverse().join("/");
 
 export function Challenges({ onExpired }: { onExpired: () => void }) {
   const [board, setBoard] = useState<Board>();
@@ -159,6 +159,7 @@ export function Challenges({ onExpired }: { onExpired: () => void }) {
   }
   return (
     <main className="challenges">
+      <ChallengeTabs collective={false} />
       <div className="welcome">
         <div className="eyebrow flex gap-2 items-center">
           <Flag size={16} /> Compromissos pessoais
@@ -255,7 +256,19 @@ export function Challenges({ onExpired }: { onExpired: () => void }) {
   );
 }
 
-function Heading({ challenge: c }: { challenge: Challenge }) {
+export function ChallengeTabs({ collective }: { collective: boolean }) {
+  return (
+    <nav aria-label="Tipo de desafio" className="challenge-tabs">
+      <a href="#desafios" aria-current={!collective ? "page" : undefined}>
+        Individuais
+      </a>
+      <a href="#coletivos" aria-current={collective ? "page" : undefined}>
+        Coletivos
+      </a>
+    </nav>
+  );
+}
+export function Heading({ challenge: c }: { challenge: Challenge }) {
   const [, label, Icon] = pillars.find(([key]) => key === c.pillar)!;
   return (
     <header>

@@ -7,3 +7,5 @@ Consulte o [contrato do BFF](../../../specs/003-habitos/contracts/openapi.yaml) 
 O [histórico](../../../specs/004-historico/contracts/openapi.yaml) usa o alvo vigente em cada data. O percentual considera todas as metas do período, inclusive as que ficaram sem registro. Uma data sem meta não entra no denominador. A sequência atual sempre considera todos os pilares.
 
 Os [desafios individuais](../../../specs/006-desafios-individuais/contracts/openapi.yaml) usam a migração 006 e a mesma rotina. A participação pertence ao titular do hábito. A consulta calcula as medalhas a partir do período e dos totais diários. Desistir congela o resultado daquela tentativa.
+
+Os [desafios coletivos](../../../specs/007-desafios-igreja/contracts/openapi.yaml) usam a migração 007. O [roteiro local](../../../specs/007-desafios-igreja/quickstart.md) mostra como autorizar uma conta organizadora. Use um nome de igreja público e um fuso IANA válido. Remover a autorização impede novas publicações e consultas do total de inscrições por aquela conta. O link privado pode ser encaminhado e deve ser compartilhado somente com o público pretendido.

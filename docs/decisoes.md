@@ -66,3 +66,7 @@ O nome público passa a ser **7 Lives** para permitir a escolha de um domínio d
 ## 013 — Senha de cadastro
 
 A senha deve ter 6 a 128 caracteres, com pelo menos uma letra minúscula, uma maiúscula e um símbolo ou sinal de pontuação. Números são opcionais. Esta regra substitui o mínimo de 15 caracteres da especificação 001 e preserva o login de contas existentes.
+
+## 014 — Visibilidade de desafios coletivos
+
+O organizador escolhe PUBLIC para listar o desafio no catálogo de contas autenticadas ou PRIVATE para exigir um link de convite compartilhável. A inscrição é voluntária e independe da igreja do perfil. A autorização para publicar em nome de uma igreja continua separada. O progresso e as medalhas são privados.

@@ -24,18 +24,27 @@ type ChallengeReader interface {
 type Challenges struct{ Store ChallengeReader }
 
 func (h Challenges) Execute(ctx context.Context, owner int64, date string) (Board, error) {
-	b := Board{Date: date, Catalog: domain.Catalog, Habits: []Choice{}}
-	days, err := h.Store.Range(ctx, owner, date, date)
+	b := Board{Date: date, Catalog: domain.Catalog}
+	var err error
+	b.Habits, err = choices(ctx, h.Store, owner, date)
 	if err != nil {
 		return Board{}, err
 	}
-	for _, v := range days[date] {
-		if !v.ArchiveTomorrow {
-			b.Habits = append(b.Habits, Choice{v.ID, v.Name, v.Pillar})
-		}
-	}
 	b.Entries, err = h.Store.Entries(ctx, owner, date)
 	return b, err
+}
+func choices(ctx context.Context, r Reader, owner int64, date string) ([]Choice, error) {
+	result := []Choice{}
+	days, err := r.Range(ctx, owner, date, date)
+	if err != nil {
+		return nil, err
+	}
+	for _, v := range days[date] {
+		if !v.ArchiveTomorrow {
+			result = append(result, Choice{v.ID, v.Name, v.Pillar})
+		}
+	}
+	return result, nil
 }
 
 type Joiner interface {

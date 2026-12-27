@@ -14,6 +14,10 @@ type Sessions interface {
 	Owner(context.Context, string) (int64, error)
 }
 type API struct {
+	Campaigns  usecases.Campaigns
+	Publish    usecases.Publish
+	Enroll     usecases.Enroll
+	Leave      usecases.Leave
 	Challenges usecases.Challenges
 	Join       usecases.Join
 	Withdraw   usecases.Withdraw
@@ -67,6 +71,22 @@ func (a API) execute(w http.ResponseWriter, r *http.Request) (any, error) {
 		return empty, err
 	}
 
+	var campaigns struct {
+		Calendar
+		Invite string
+	}
+	var publish struct {
+		Calendar
+		domain.Publication
+	}
+	var enroll struct {
+		Item
+		Invite string
+	}
+	var leave struct {
+		Mutation
+		Invite string
+	}
 	var read Calendar
 	var history struct {
 		Calendar
@@ -94,6 +114,18 @@ func (a API) execute(w http.ResponseWriter, r *http.Request) (any, error) {
 	var cal *Calendar
 	var edit *Mutation
 	switch r.URL.Path {
+	case "/campaigns":
+		input = &campaigns
+		cal = &campaigns.Calendar
+	case "/publish":
+		input = &publish
+		cal = &publish.Calendar
+	case "/enroll":
+		input = &enroll
+		edit = &enroll.Mutation
+	case "/leave":
+		input = &leave
+		edit = &leave.Mutation
 	case "/history":
 		input = &history
 		cal = &history.Calendar
@@ -129,7 +161,8 @@ func (a API) execute(w http.ResponseWriter, r *http.Request) (any, error) {
 	if edit != nil {
 		cal = &edit.Calendar
 	}
-	date, err := domain.LocalDate(time.Now(), cal.Zone)
+	now := time.Now()
+	date, err := domain.LocalDate(now, cal.Zone)
 	if err != nil {
 		return empty, err
 	}
@@ -137,6 +170,16 @@ func (a API) execute(w http.ResponseWriter, r *http.Request) (any, error) {
 		return empty, domain.Conflict
 	}
 	switch r.URL.Path {
+	case "/campaigns":
+		return a.Campaigns.Execute(ctx, owner, date, campaigns.Invite, now)
+	case "/publish":
+		campaigns.Invite, err = a.Publish.Execute(ctx, owner, publish.Publication, now)
+	case "/enroll":
+		campaigns.Invite = enroll.Invite
+		err = a.Enroll.Execute(ctx, owner, enroll.ID, date, enroll.Invite, now)
+	case "/leave":
+		campaigns.Invite = leave.Invite
+		err = a.Leave.Execute(ctx, owner, date, leave.Invite, now)
 	case "/history":
 		return a.History.Execute(ctx, owner, date, history.Anchor, history.Period, history.Pillar)
 	case "/join":
@@ -154,6 +197,9 @@ func (a API) execute(w http.ResponseWriter, r *http.Request) (any, error) {
 	}
 	if err != nil {
 		return empty, err
+	}
+	if campaigns.Invite != "" {
+		return a.Campaigns.Execute(ctx, owner, date, campaigns.Invite, now)
 	}
 	if r.URL.Path == "/challenges" || r.URL.Path == "/join" || r.URL.Path == "/withdraw" {
 		return a.Challenges.Execute(ctx, owner, date)
