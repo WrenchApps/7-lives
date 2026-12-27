@@ -13,7 +13,7 @@ func TestRegister(t *testing.T) {
 	f := &fake{}
 	h := New(f)
 	ctx := context.Background()
-	const password = "testes de cadastro"
+	const password = "Abcde!"
 	if h.Execute(ctx, "a@example.org", password, "x") != domain.Invalid || f.saved != "" {
 		t.Fatal("unexpected write")
 	}

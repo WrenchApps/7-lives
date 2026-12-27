@@ -8,6 +8,7 @@ import (
 	"regexp"
 	"strings"
 	"time"
+	"unicode"
 	"unicode/utf8"
 
 	"golang.org/x/crypto/argon2"
@@ -39,7 +40,10 @@ func derive(password string, salt []byte) []byte {
 }
 func NewAccount(password, confirmation string) (Account, error) {
 	n := utf8.RuneCountInString(password)
-	if n < 15 || n > 128 || password != confirmation {
+	if n < 6 || n > 128 || password != confirmation ||
+		strings.IndexFunc(password, unicode.IsLower) < 0 ||
+		strings.IndexFunc(password, unicode.IsUpper) < 0 ||
+		strings.IndexFunc(password, func(r rune) bool { return unicode.IsPunct(r) || unicode.IsSymbol(r) }) < 0 {
 		return Account{}, Invalid
 	}
 	salt := make([]byte, 16)

@@ -4,7 +4,7 @@ const url = process.env.PORTAL_URL || "http://localhost:5173";
 
 test("Hoje: criar, corrigir, editar e arquivar", async ({ page }) => {
   const email = crypto.randomUUID() + "@example.org";
-  const password = "somente para testes 333";
+  const password = "Somente para testes! 333";
   const api = page.request;
   expect(
     (

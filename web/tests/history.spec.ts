@@ -7,7 +7,7 @@ test("histórico privado, período, filtro e sequência após correção", async
   request,
 }) => {
   const email = crypto.randomUUID() + "@example.org",
-    password = "somente para testes 444";
+    password = "Somente para testes! 444";
   const api = page.request;
   const post = (path: string, data: object) =>
     api.post(url + "/api/" + path, { data });

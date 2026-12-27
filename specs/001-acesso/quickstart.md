@@ -11,7 +11,7 @@ Abra [o portal](http://localhost:5173). Na primeira execução o Docker baixa o 
 
 ## Roteiro manual
 
-1. Escolha **Criar conta**. Use um endereço fictício novo de example.org e uma senha de teste com 15 a 128 caracteres. Tente confirmar com uma senha diferente e confira o erro junto ao campo.
+1. Escolha **Criar conta**. Use um endereço fictício novo de example.org e uma senha de teste com 6 a 128 caracteres, com pelo menos uma letra minúscula, uma maiúscula e um símbolo ou sinal de pontuação. Tente confirmar com uma senha diferente e confira o erro junto ao campo.
 2. Confirme corretamente. Repita o cadastro com e-mail em caixa alta e senha diferente. A mensagem de processamento deve ser a mesma.
 3. Entre com a senha original. Atualize a página e confira o e-mail em **Meu espaço**.
 4. Clique em **Sair**. Use Voltar e atualize a página. O e-mail da conta deve permanecer oculto.

@@ -1,6 +1,6 @@
 import { test, expect, type APIRequestContext } from "@playwright/test";
 const url = process.env.PORTAL_URL || "http://localhost:5173";
-const password = "somente para testes 222";
+const password = "Somente para testes! 222";
 
 async function enter(api: APIRequestContext) {
   const email = crypto.randomUUID() + "@example.org";

@@ -16,7 +16,7 @@ import "./style.css";
 import { Profile } from "./Profile";
 import { Today } from "./Today";
 import { History } from "./History";
-import { validate } from "./validation";
+import { passwordHint, validate } from "./validation";
 
 type Mode = "login" | "register";
 type Session = { email: string; expiresAt: string };
@@ -290,7 +290,7 @@ function App() {
               name="password"
               label="Senha"
               autoComplete={signup ? "new-password" : "current-password"}
-              hint={signup ? "Use de 15 a 128 caracteres." : undefined}
+              hint={signup ? passwordHint : undefined}
               error={errors.password}
             />
             {signup && (
