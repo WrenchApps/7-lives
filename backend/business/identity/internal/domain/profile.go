@@ -1,6 +1,7 @@
 package domain
 
 import (
+	"slices"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -47,9 +48,7 @@ func (e *ProfileEdit) Validate(now time.Time) error {
 	if e.Goals != nil {
 		seen := map[string]bool{}
 		for _, g := range *e.Goals {
-			switch g {
-			case "food", "water", "sun", "exercise", "air", "rest", "balance", "faith":
-			default:
+			if !slices.Contains(pillars, g) {
 				return Invalid
 			}
 			if seen[g] {

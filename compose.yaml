@@ -20,7 +20,7 @@ services:
       - ./backend/business/habits/migrations:/habits:ro
     depends_on:
       db: {condition: service_healthy}
-    command: ["psql","-h","db","-U","seven","-v","ON_ERROR_STOP=1","-f","/migrations/002.sql","-f","/habits/003.sql"]
+    command: ["psql","-h","db","-U","seven","-v","ON_ERROR_STOP=1","-f","/migrations/002.sql","-f","/habits/003.sql","-f","/migrations/005.sql"]
   habits:
     build: ./backend/business/habits
     environment:

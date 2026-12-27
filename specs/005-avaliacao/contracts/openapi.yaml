@@ -1,0 +1,61 @@
+openapi: 3.0.3
+info: {title: 7 Lives – Avaliação privada, version: 1.0.0}
+security: [{session: []}]
+paths:
+  /api/assessment:
+    get:
+      summary: Consultar a última avaliação do titular
+      responses:
+        '200': {$ref: '#/components/responses/Assessment'}
+        '401': {description: Sessão inválida}
+    put:
+      summary: Confirmar uma avaliação e substituir integralmente a anterior
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [answers]
+              properties:
+                answers:
+                  type: array
+                  minItems: 1
+                  maxItems: 8
+                  description: Cada pilar pode aparecer uma vez. Omitir os pulados.
+                  items: {$ref: '#/components/schemas/Answer'}
+      responses:
+        '200': {$ref: '#/components/responses/Assessment'}
+        '400': {description: Respostas inválidas ou repetidas}
+        '401': {description: Sessão inválida}
+  /api/assessment/dismiss:
+    post:
+      summary: Dispensar o convite sem gravar respostas
+      responses:
+        '200': {description: Convite dispensado}
+        '401': {description: Sessão inválida}
+components:
+  securitySchemes:
+    session: {type: apiKey, in: cookie, name: seven_session}
+  schemas:
+    Answer:
+      type: object
+      additionalProperties: false
+      required: [pillar, days]
+      properties:
+        pillar: {type: string, enum: [food, water, sun, exercise, air, rest, balance, faith]}
+        days: {type: integer, minimum: 0, maximum: 7}
+  responses:
+    Assessment:
+      description: Respostas por frequência crescente. Lista vazia e data nula se ainda não respondeu.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [answers, completedAt]
+            properties:
+              completedAt: {type: string, format: date-time, nullable: true}
+              answers:
+                type: array
+                items: {$ref: '#/components/schemas/Answer'}
