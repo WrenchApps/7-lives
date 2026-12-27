@@ -74,3 +74,7 @@ O organizador escolhe PUBLIC para listar o desafio no catálogo de contas autent
 ## 015 — Planejamento dos próximos ciclos
 
 O [plano de evolução](roadmap.md) reúne as funcionalidades sociais e as propostas anteriores de evolução pessoal, saúde, espiritualidade e gestão. Vamos revisar o conjunto antes de iniciar o Android. A ordem das entregas permanece em discussão.
+
+## 016 — Gamificação antes da rede social
+
+Ajusta a sequência proposta na decisão 015. Começar pela 008 com XP, níveis e conquistas privadas, seguida da 009 com a Árvore da Vida. A rede social e o compartilhamento voluntário vêm depois. As demais propostas permanecem no [plano](roadmap.md).
