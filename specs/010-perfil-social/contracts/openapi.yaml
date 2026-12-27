@@ -1,0 +1,100 @@
+openapi: 3.0.3
+info: {title: Perfil social do 7 Lives, version: 1.0.0}
+security: [{session: []}]
+paths:
+  /api/social:
+    get:
+      summary: Consultar meu cartão
+      responses:
+        '200':
+          description: Cartão do titular ou null quando não há perfil
+          content:
+            application/json:
+              schema:
+                type: object
+                nullable: true
+                properties:
+                  handle: {type: string}
+                description: Quando presente contém todos os campos de Card
+        '401': {$ref: '#/components/responses/Unauthorized'}
+    put:
+      summary: Criar ou substituir meu perfil social
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [card, zone]
+              properties:
+                zone: {type: string, example: America/Sao_Paulo}
+                card: {$ref: '#/components/schemas/Card'}
+      responses:
+        '200': {$ref: '#/components/responses/Profile'}
+        '400': {description: Campos inválidos ou destaques não conquistados}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '409': {description: Identificador em uso}
+    delete:
+      summary: Remover somente meu perfil social
+      responses:
+        '200': {description: Perfil removido}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+  /api/social/hide:
+    post:
+      summary: Ocultar meu perfil sem alterar os campos
+      responses:
+        '200': {description: Link desativado}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+  /api/social/view:
+    post:
+      summary: Consultar um cartão publicado no 7 Lives
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [handle]
+              properties:
+                handle: {type: string}
+      responses:
+        '200': {$ref: '#/components/responses/Profile'}
+        '400': {description: Entrada inválida}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '404': {description: Perfil privado ou inexistente}
+components:
+  securitySchemes:
+    session: {type: apiKey, in: cookie, name: seven_session}
+  responses:
+    Profile:
+      description: Cartão social sem dados do cadastro pessoal
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Card'}
+    Unauthorized:
+      description: Sessão inválida ou expirada
+  schemas:
+    Card:
+      type: object
+      additionalProperties: false
+      required: [handle, name]
+      properties:
+        handle: {type: string, pattern: '^[A-Za-z0-9_]{3,24}$'}
+        name: {type: string, minLength: 1, maxLength: 60}
+        bio: {type: string, maxLength: 240}
+        church: {type: string, maxLength: 120}
+        photo: {type: string, description: Vazio ou JPEG quadrado em data URI base64 de até 256 pixels e 80 KiB decodificados}
+        pillars:
+          type: array
+          uniqueItems: true
+          items: {type: string, enum: [food, water, sun, exercise, air, rest, balance, faith]}
+        badges:
+          type: array
+          uniqueItems: true
+          maxItems: 3
+          items: {type: string, description: Nome de medalha conquistada}
+        level: {type: integer, minimum: 0, maximum: 7, description: Nível escolhido ou zero para ocultar}
+        tree: {type: integer, minimum: 0, maximum: 7, description: Fase da ilustração ou zero para ocultar}
+        public: {type: boolean, default: false}

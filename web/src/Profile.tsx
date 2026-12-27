@@ -115,6 +115,13 @@ export function Profile({ onExpired }: Props) {
           Personalize seu perfil e escolha o que quer cultivar no dia a dia.
         </p>
       </div>
+      <a
+        className="my-4 inline-flex items-center gap-2 font-semibold text-emerald-900"
+        href="#social"
+      >
+        <UserRound size={18} />
+        Perfil social
+      </a>
       <fieldset disabled={busy} className="panels">
         <div className="panel">
           <h2>

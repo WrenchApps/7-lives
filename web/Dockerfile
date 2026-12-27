@@ -5,5 +5,6 @@ RUN npm ci --no-audit
 COPY . .
 RUN npm test && npm run build
 FROM nginx:alpine
+COPY api-proxy.inc /etc/nginx/api-proxy.inc
 COPY default.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/dist /usr/share/nginx/html

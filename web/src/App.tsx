@@ -16,6 +16,7 @@ import "@fontsource/lora/500.css";
 import "./style.css";
 import { Profile } from "./Profile";
 import { Rewards } from "./Rewards";
+import { Social } from "./Social";
 import { Today } from "./Today";
 import { Campaigns } from "./Campaigns";
 import { Challenges } from "./Challenges";
@@ -217,19 +218,21 @@ function App() {
   }
 
   const Screen =
-    route === "#perfil"
-      ? Profile
-      : route === "#conquistas" || route === "#arvore"
-        ? Rewards
-        : route === "#historico"
-          ? History
-          : route === "#avaliacao"
-            ? Assessment
-            : route === "#coletivos" || route.startsWith("#coletivos/")
-              ? Campaigns
-              : route === "#desafios"
-                ? Challenges
-                : Today;
+    route === "#social" || route.startsWith("#@")
+      ? Social
+      : route === "#perfil"
+        ? Profile
+        : route === "#conquistas" || route === "#arvore"
+          ? Rewards
+          : route === "#historico"
+            ? History
+            : route === "#avaliacao"
+              ? Assessment
+              : route === "#coletivos" || route.startsWith("#coletivos/")
+                ? Campaigns
+                : route === "#desafios"
+                  ? Challenges
+                  : Today;
   const assessmentProps = {
     onExpired: () => {
       setSession(undefined);
@@ -280,7 +283,9 @@ function App() {
             </a>
             <a
               href="#perfil"
-              aria-current={Screen === Profile ? "page" : undefined}
+              aria-current={
+                Screen === Profile || Screen === Social ? "page" : undefined
+              }
             >
               Perfil
             </a>

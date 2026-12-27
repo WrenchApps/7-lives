@@ -258,6 +258,19 @@ function Crown({ stage }: { stage: number }) {
   );
 }
 
+export function TreePortrait({ stage }: { stage: number }) {
+  return (
+    <svg
+      role="img"
+      aria-label={"Árvore da Vida na fase " + stage}
+      viewBox="0 0 640 470"
+    >
+      <Landscape />
+      {stage <= 3 ? <Sapling stage={stage} /> : <Crown stage={stage} />}
+    </svg>
+  );
+}
+
 export function TreeArt({
   tree,
   stage,

@@ -1,0 +1,2 @@
+# Validação local
+Execute `docker compose up -d --build`, `docker compose run --rm test-identity` e `docker compose run --rm --build e2e`. Crie duas contas fictícias. Na primeira abra Perfil, Perfil social. Salve em privado. Publique após conferir a prévia e abra o link em outra sessão. Confira a ausência de dados pessoais, volte ao modo privado e atualize a visita. Remova o perfil social e confirme que a conta continua acessível.

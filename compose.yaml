@@ -20,7 +20,7 @@ services:
       - ./backend/business/habits/migrations:/habits:ro
     depends_on:
       db: {condition: service_healthy}
-    command: ["psql","-h","db","-U","seven","-v","ON_ERROR_STOP=1","-f","/migrations/002.sql","-f","/habits/003.sql","-f","/migrations/005.sql","-f","/habits/006.sql","-f","/habits/007.sql"]
+    command: ["psql","-h","db","-U","seven","-v","ON_ERROR_STOP=1","-f","/migrations/002.sql","-f","/habits/003.sql","-f","/migrations/005.sql","-f","/habits/006.sql","-f","/habits/007.sql","-f","/migrations/010.sql"]
   habits:
     build: ./backend/business/habits
     environment:
@@ -31,6 +31,7 @@ services:
     build: ./backend/business/identity
     environment:
       DATABASE_URL: postgres://seven:local-dev@db/seven?sslmode=disable
+      HABITS_URL: http://habits:8080
       COOKIE_SECURE: "false"
       SESSION_TTL: ${SESSION_TTL:-1h}
     depends_on:
