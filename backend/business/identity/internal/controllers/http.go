@@ -5,6 +5,7 @@ import (
 	"io"
 	"net/http"
 	"seven/identity/internal/domain"
+	"seven/identity/internal/usecases/assessment"
 	"seven/identity/internal/usecases/getprofile"
 	"seven/identity/internal/usecases/login"
 	"seven/identity/internal/usecases/logout"
@@ -14,13 +15,16 @@ import (
 )
 
 type API struct {
-	GetProfile  getprofile.Handler
-	SaveProfile saveprofile.Handler
-	Register    register.Handler
-	Login       login.Handler
-	Session     session.Handler
-	Logout      logout.Handler
-	Secure      bool
+	GetAssessment     assessment.Get
+	ConfirmAssessment assessment.Confirm
+	DismissAssessment assessment.Dismiss
+	GetProfile        getprofile.Handler
+	SaveProfile       saveprofile.Handler
+	Register          register.Handler
+	Login             login.Handler
+	Session           session.Handler
+	Logout            logout.Handler
+	Secure            bool
 }
 type credentials struct{ Email, Password, Confirmation string }
 
@@ -52,6 +56,21 @@ func (a API) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 				http.SetCookie(w, cookie)
 			}
 		}
+	case "GET /assessment":
+		result, err = a.GetAssessment.Execute(ctx, token)
+	case "POST /assessment/dismiss":
+		err = a.DismissAssessment.Execute(ctx, token)
+	case "PUT /assessment":
+		var input struct {
+			Answers []domain.Answer `json:"answers"`
+		}
+		dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 8192))
+		dec.DisallowUnknownFields()
+		if dec.Decode(&input) != nil || dec.Decode(&struct{}{}) != io.EOF {
+			err = domain.Invalid
+			break
+		}
+		result, err = a.ConfirmAssessment.Execute(ctx, token, input.Answers)
 	case "GET /profile":
 		result, err = a.GetProfile.Execute(ctx, token)
 	case "PATCH /profile":

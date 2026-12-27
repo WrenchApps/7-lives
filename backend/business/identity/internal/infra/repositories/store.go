@@ -27,7 +27,10 @@ func (s Store) Start(ctx context.Context, id int64, hash []byte, end time.Time) 
 }
 func (s Store) Current(ctx context.Context, hash []byte) (domain.Session, error) {
 	var sess domain.Session
-	err := s.DB.QueryRowContext(ctx, "SELECT email,expires_at FROM sessions JOIN accounts ON accounts.id=account_id WHERE token_hash=$1 AND expires_at>now()", hash).Scan(&sess.Email, &sess.ExpiresAt)
+	err := s.DB.QueryRowContext(ctx, `SELECT email,expires_at,a.account_id IS NULL
+	FROM sessions s JOIN accounts ON accounts.id=s.account_id
+	LEFT JOIN assessments a ON a.account_id=s.account_id
+	WHERE token_hash=$1 AND expires_at>now()`, hash).Scan(&sess.Email, &sess.ExpiresAt, &sess.InviteAssessment)
 	if err == sql.ErrNoRows {
 		err = domain.Unauthorized
 	}

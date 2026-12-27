@@ -45,10 +45,11 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [email, expiresAt]
+                required: [email, expiresAt, inviteAssessment]
                 properties:
                   email: {type: string, format: email}
                   expiresAt: {type: string, format: date-time}
+                  inviteAssessment: {type: boolean, description: Exibir convite opcional em Hoje}
         '401': {description: Sessão ausente ou expirada}
   /api/logout:
     post:

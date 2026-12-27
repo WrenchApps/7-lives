@@ -1,6 +1,6 @@
 # Especificação funcional — Avaliação inicial dos oito pilares
 
-**Identificador** `005-avaliacao` · **Criada em** 2026-12-21 · **Estado** Rascunho · **Entrega** Fase 2
+**Identificador** `005-avaliacao` · **Criada em** 2026-12-21 · **Estado** Implementada e validada localmente · **Entrega** Fase 2
 
 Quero refletir sobre meus hábitos e escolher onde começar, sem receber diagnóstico ou julgamento.
 
@@ -22,6 +22,8 @@ Quero identificar um hábito menos frequente e poder mudar minhas respostas.
 **Teste independente.** Salvar dois valores diferentes e abrir novamente.
 
 1. Dado água em cinco dias e caminhada em dois, quando concluo, então vejo exercício físico antes de água na lista por frequência crescente.
+- **FR-006** Portal web — Oferecer a avaliação em Hoje até a pessoa dispensar o convite ou concluir a avaliação. Manter o acesso pelo menu.
+- **FR-007** Portal web — Exibir um radar com marcadores para os pilares respondidos, inclusive zero dias. Preencher a área somente com as oito respostas.
 2. Dado uma avaliação salva, quando substituo dois por seis e confirmo, então ao reabrir vejo água antes de exercício físico e somente a avaliação mais recente.
 
 ### Casos de borda
@@ -38,6 +40,8 @@ Quero identificar um hábito menos frequente e poder mudar minhas respostas.
 - **FR-003** Portal web — Mostrar as frequências em dias, separar itens sem resposta e convidar à reflexão sem classificar a saúde ou a fé.
 - **FR-004** Backend · BFF web — Restringir leitura e alteração ao titular. Não disponibilizar respostas a líderes, igrejas ou participantes de desafios.
 - **FR-005** Backend · domínio — Validar uma resposta opcional por pilar. Substituir o conjunto anterior somente na confirmação válida. Ordenar itens respondidos por frequência crescente.
+- **FR-006** Portal web — Oferecer a avaliação em Hoje até a pessoa dispensar o convite ou concluir a avaliação. Manter o acesso pelo menu.
+- **FR-007** Portal web — Exibir um radar com marcadores para os pilares respondidos, inclusive zero dias. Preencher a área somente com as oito respostas.
 
 ### Entidades principais
 

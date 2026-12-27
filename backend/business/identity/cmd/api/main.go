@@ -8,6 +8,7 @@ import (
 	"os"
 	"seven/identity/internal/controllers"
 	"seven/identity/internal/infra/repositories"
+	"seven/identity/internal/usecases/assessment"
 	"seven/identity/internal/usecases/getprofile"
 	"seven/identity/internal/usecases/login"
 	"seven/identity/internal/usecases/logout"
@@ -32,6 +33,7 @@ func main() {
 	}
 	s := repositories.Store{DB: db}
 	api := controllers.API{
+		GetAssessment: assessment.Get{Store: s}, ConfirmAssessment: assessment.Confirm{Store: s}, DismissAssessment: assessment.Dismiss{Store: s},
 		Register: register.New(s), Login: login.New(s, ttl),
 		Session: session.New(s), Logout: logout.New(s),
 		GetProfile: getprofile.New(s), SaveProfile: saveprofile.New(s),

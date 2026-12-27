@@ -17,10 +17,11 @@ import "./style.css";
 import { Profile } from "./Profile";
 import { Today } from "./Today";
 import { History } from "./History";
+import { Assessment, Invitation } from "./Assessment";
 import { validate } from "./validation";
 
 type Mode = "login" | "register";
-type Session = { email: string; expiresAt: string };
+type Session = { email: string; expiresAt: string; inviteAssessment: boolean };
 const unavailable = "Não foi possível conectar. Tente novamente.";
 
 function Brand() {
@@ -213,7 +214,25 @@ function App() {
   }
 
   const Screen =
-    route === "#perfil" ? Profile : route === "#historico" ? History : Today;
+    route === "#perfil"
+      ? Profile
+      : route === "#historico"
+        ? History
+        : route === "#avaliacao"
+          ? Assessment
+          : Today;
+  const assessmentProps = {
+    onExpired: () => {
+      setSession(undefined);
+      setNotice("Sua sessão expirou. Entre novamente.");
+    },
+    onResolved: () =>
+      setSession((current) =>
+        current && current.email === session?.email
+          ? { ...current, inviteAssessment: false }
+          : current,
+      ),
+  };
   if (session)
     return (
       <div id="private">
@@ -233,6 +252,12 @@ function App() {
               Histórico
             </a>
             <a
+              href="#avaliacao"
+              aria-current={Screen === Assessment ? "page" : undefined}
+            >
+              Avaliação
+            </a>
+            <a
               href="#perfil"
               aria-current={Screen === Profile ? "page" : undefined}
             >
@@ -249,13 +274,10 @@ function App() {
             {errors.form}
           </p>
         )}
-        <Screen
-          key={session.email}
-          onExpired={() => {
-            setSession(undefined);
-            setNotice("Sua sessão expirou. Entre novamente.");
-          }}
-        />
+        {Screen === Today && session.inviteAssessment && (
+          <Invitation {...assessmentProps} />
+        )}
+        <Screen key={session.email} {...assessmentProps} />
       </div>
     );
 

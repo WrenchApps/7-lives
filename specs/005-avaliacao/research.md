@@ -1,0 +1,2 @@
+# Escolhas de implementação
+O convite aparece em Hoje para contas novas e existentes sem avaliação ou dispensa. Continua disponível até a pessoa responder ou dispensar. O menu permanece acessível. Uma única linha por titular permite trocar todas as respostas de forma atômica. O servidor ordena por frequência e depois pela ordem dos pilares. O radar marca apenas respostas presentes e não fecha uma área com dados ausentes. A lista textual é a referência acessível.

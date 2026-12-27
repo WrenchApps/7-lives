@@ -22,8 +22,9 @@ type Account struct {
 	Salt, Digest []byte
 }
 type Session struct {
-	Email     string    `json:"email"`
-	ExpiresAt time.Time `json:"expiresAt"`
+	InviteAssessment bool      `json:"inviteAssessment"`
+	Email            string    `json:"email"`
+	ExpiresAt        time.Time `json:"expiresAt"`
 }
 
 var emailPattern = regexp.MustCompile(`^[a-z0-9_+%-]+(\.[a-z0-9_+%-]+)*@[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$`)
