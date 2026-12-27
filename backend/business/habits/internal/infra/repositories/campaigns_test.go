@@ -115,6 +115,13 @@ func TestCampaignPrivacy(t *testing.T) {
 	must(s.Leave(ctx, one, date, public, now.AddDate(0, 0, 6)))
 	date = "2028-05-17"
 	now = now.AddDate(0, 0, 7)
+	for account, want := range map[int64]int{one: 445, host: 0, two: 0} {
+		a, err := s.Activity(ctx, account, date)
+		must(err)
+		if a.Rewards().XP != want {
+			t.Fatal(a)
+		}
+	}
 	if !find(one, "", public).Mine.Medal {
 		t.Fatal("lost participation")
 	}

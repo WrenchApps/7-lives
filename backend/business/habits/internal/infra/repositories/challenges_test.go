@@ -70,6 +70,13 @@ func TestChallengeLifecycle(t *testing.T) {
 			t.Fatal("completion")
 		}
 	}
+	for _, test := range []struct{ day, xp int }{{6, 295}, {7, 395}, {7, 395}} {
+		r, err := (usecases.Rewards{Store: s}).Execute(ctx, owner, day(test.day))
+		must(err)
+		if r.XP != test.xp {
+			t.Fatal(r)
+		}
+	}
 	if s.Withdraw(ctx, owner, entries[0].ID, day(7)) != domain.Conflict {
 		t.Fatal("closed")
 	}
@@ -82,6 +89,11 @@ func TestChallengeLifecycle(t *testing.T) {
 	must(s.Record(ctx, owner, id, day(7), 3))
 	must(join.Execute(ctx, owner, id, day(7), "water"))
 	must(s.Archive(ctx, owner, id, day(7)))
+	a, err := s.Activity(ctx, owner, day(14))
+	must(err)
+	if a.Rewards().XP != 430 {
+		t.Fatal(a)
+	}
 	entries = board(day(14)).Entries
 	if entries[0].Status != "incomplete" || entries[0].Completed != 1 || entries[1].Status != "withdrawn" || entries[1].Completed != 0 {
 		t.Fatal(entries)

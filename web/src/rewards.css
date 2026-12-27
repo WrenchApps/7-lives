@@ -1,0 +1,209 @@
+.rewards > a,
+.reward-heading,
+.reward-heading span,
+.reward-level,
+.level-line,
+.rewards h2,
+.badge-list li,
+.badge-list strong,
+.badge-track,
+.xp-breakdown li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.rewards > a {
+  color: #176454;
+  font-weight: 650;
+  font-size: 0.93rem;
+  width: fit-content;
+}
+.reward-heading,
+.level-line,
+.xp-breakdown li {
+  justify-content: space-between;
+}
+.reward-heading {
+  margin: 14px 0 22px;
+  flex-wrap: wrap;
+}
+.reward-heading h1 {
+  font-size: clamp(1.8rem, 4vw, 2.3rem);
+}
+.reward-heading span,
+.badge-list p,
+.xp-breakdown small,
+.xp-breakdown p,
+.badge-track span {
+  color: #536b64;
+  font-size: 0.88rem;
+}
+.reward-level {
+  gap: 26px;
+}
+.level-seal,
+.badge-symbol {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.level-seal {
+  height: 100px;
+  width: 100px;
+  color: #176454;
+  border: 5px double #96c8ac;
+  background: #f9fff9;
+}
+.level-track {
+  width: min(46%, 460px);
+  font-size: 0.94rem;
+}
+.rewards h2 {
+  font:
+    600 1.35rem "Lora",
+    serif;
+  margin: 26px 0 14px;
+}
+.rewards h2 span {
+  font:
+    600 0.83rem "DM Sans Variable",
+    sans-serif;
+  border-radius: 14px;
+  background: #e9f3eb;
+  padding: 4px 10px;
+}
+.level-line h2 {
+  font-size: 1.85rem;
+  margin: 3px 0;
+}
+.level-line strong {
+  font-size: 1.15rem;
+}
+.rewards progress {
+  display: block;
+  border: none;
+  overflow: hidden;
+  background: #e2ebe6;
+  width: 100%;
+  height: 7px;
+  border-radius: 12px;
+  accent-color: #197355;
+}
+.rewards progress::-webkit-progress-bar {
+  background: #e2ebe6;
+}
+.rewards progress::-webkit-progress-value {
+  background: #197355;
+  border-radius: 10px;
+}
+.level-track progress {
+  height: 10px;
+  margin: 6px 0 10px;
+}
+.level-track progress::-webkit-progress-bar {
+  background: #fffefa;
+}
+.reward-columns,
+.badge-list {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+  gap: 24px;
+}
+.badge-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.badge-list li,
+.xp-breakdown {
+  background: #fff;
+  border: 1px solid #dae6de;
+  border-radius: 17px;
+  padding: 18px;
+}
+.badge-list li {
+  align-items: flex-start;
+  gap: 13px;
+}
+.badge-symbol {
+  width: 44px;
+  height: 44px;
+  background: #edf4ef;
+  color: #477466;
+}
+.badge-list li > div:last-child {
+  flex: 1;
+  min-width: 0;
+}
+.badge-list h3 {
+  font-weight: 700;
+  font-size: 1.06rem;
+}
+.badge-list p {
+  margin: 4px 0 12px;
+}
+.badge-track span,
+.xp-breakdown strong {
+  white-space: nowrap;
+}
+.earned .badge-symbol {
+  color: #966412;
+  background: #fff0c6;
+}
+.earned strong {
+  font-size: 0.87rem;
+  color: #176454;
+  gap: 4px;
+}
+.xp-breakdown li {
+  font-size: 0.93rem;
+  padding: 12px 0;
+  border-bottom: 1px solid #e0eae3;
+}
+.xp-breakdown li:first-child {
+  padding-top: 0;
+}
+.xp-breakdown small {
+  display: block;
+  margin-top: 2px;
+}
+.xp-breakdown p {
+  margin-top: 14px;
+}
+@media (max-width: 950px) {
+  .reward-columns {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+@media (max-width: 650px) {
+  .badge-list {
+    grid-template-columns: 1fr;
+  }
+  .reward-level {
+    background: #e1f0e7;
+    padding: 18px;
+    gap: 12px;
+  }
+  .level-seal {
+    height: 56px;
+    width: 56px;
+  }
+  .level-seal svg {
+    width: 32px;
+  }
+  .level-track {
+    flex: 1;
+    font-size: 0.86rem;
+  }
+  .level-line h2 {
+    font-size: 1.3rem;
+  }
+  .level-line strong {
+    font-size: 0.95rem;
+  }
+  .level-line {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+}

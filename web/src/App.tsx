@@ -15,6 +15,7 @@ import "@fontsource-variable/dm-sans";
 import "@fontsource/lora/500.css";
 import "./style.css";
 import { Profile } from "./Profile";
+import { Rewards } from "./Rewards";
 import { Today } from "./Today";
 import { Campaigns } from "./Campaigns";
 import { Challenges } from "./Challenges";
@@ -218,15 +219,17 @@ function App() {
   const Screen =
     route === "#perfil"
       ? Profile
-      : route === "#historico"
-        ? History
-        : route === "#avaliacao"
-          ? Assessment
-          : route === "#coletivos" || route.startsWith("#coletivos/")
-            ? Campaigns
-            : route === "#desafios"
-              ? Challenges
-              : Today;
+      : route === "#conquistas"
+        ? Rewards
+        : route === "#historico"
+          ? History
+          : route === "#avaliacao"
+            ? Assessment
+            : route === "#coletivos" || route.startsWith("#coletivos/")
+              ? Campaigns
+              : route === "#desafios"
+                ? Challenges
+                : Today;
   const assessmentProps = {
     onExpired: () => {
       setSession(undefined);
@@ -247,7 +250,9 @@ function App() {
           <nav aria-label="Meu espaço">
             <a
               href="#hoje"
-              aria-current={Screen === Today ? "page" : undefined}
+              aria-current={
+                Screen === Today || Screen === Rewards ? "page" : undefined
+              }
             >
               Hoje
             </a>
