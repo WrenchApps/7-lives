@@ -38,7 +38,7 @@ func (s Store) Join(ctx context.Context, owner, id int64, pillar, start, end str
 
 // A total is unique per habit and date. Resolve its target as of that day.
 const score = `(SELECT count(*) FROM habit_totals r
- WHERE r.habit_id=e.habit_id AND r.recorded_on BETWEEN e.starts_on AND least(e.ends_on,$2::date)
+ WHERE r.habit_id=h.id AND r.recorded_on BETWEEN e.starts_on AND least(e.ends_on,$2::date)
  AND (h.archived_from IS NULL OR r.recorded_on<h.archived_from)
  AND r.total >= (SELECT target FROM habit_targets t WHERE t.habit_id=r.habit_id
  AND t.starts_on<=r.recorded_on ORDER BY t.starts_on DESC LIMIT 1))`

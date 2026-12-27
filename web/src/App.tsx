@@ -16,6 +16,7 @@ import "@fontsource/lora/500.css";
 import "./style.css";
 import { Profile } from "./Profile";
 import { Today } from "./Today";
+import { Campaigns } from "./Campaigns";
 import { Challenges } from "./Challenges";
 import { History } from "./History";
 import { Assessment, Invitation } from "./Assessment";
@@ -27,7 +28,7 @@ const unavailable = "Não foi possível conectar. Tente novamente.";
 
 function Brand() {
   return (
-    <div className="flex items-center gap-2 text-3xl font-bold tracking-tight">
+    <div className="flex shrink-0 items-center gap-2 text-3xl font-bold tracking-tight">
       <span className="brand">
         <Leaf size={24} />
       </span>
@@ -221,9 +222,11 @@ function App() {
         ? History
         : route === "#avaliacao"
           ? Assessment
-          : route === "#desafios"
-            ? Challenges
-            : Today;
+          : route === "#coletivos" || route.startsWith("#coletivos/")
+            ? Campaigns
+            : route === "#desafios"
+              ? Challenges
+              : Today;
   const assessmentProps = {
     onExpired: () => {
       setSession(undefined);
@@ -262,7 +265,11 @@ function App() {
             </a>
             <a
               href="#desafios"
-              aria-current={Screen === Challenges ? "page" : undefined}
+              aria-current={
+                Screen === Campaigns || Screen === Challenges
+                  ? "page"
+                  : undefined
+              }
             >
               Desafios
             </a>
@@ -286,7 +293,7 @@ function App() {
         {Screen === Today && session.inviteAssessment && (
           <Invitation {...assessmentProps} />
         )}
-        <Screen key={session.email} {...assessmentProps} />
+        <Screen key={session.email + route} {...assessmentProps} />
       </div>
     );
 

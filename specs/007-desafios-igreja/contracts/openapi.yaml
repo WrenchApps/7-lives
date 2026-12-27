@@ -1,0 +1,151 @@
+openapi: 3.0.3
+info: {title: Desafios coletivos, version: 1.0.0}
+security: [{session: []}]
+paths:
+  /api/habits/campaigns:
+    post:
+      summary: Consultar catálogo e abrir convite opcional
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [zone]
+              properties:
+                zone: {type: string, example: America/Sao_Paulo}
+                invite: {type: string, description: Chave presente no link compartilhável}
+      responses:
+        '200': {$ref: '#/components/responses/Community'}
+        '400': {description: Dados inválidos}
+        '401': {description: Sessão ausente ou expirada}
+        '409': {description: Operação incompatível com o prazo ou a autorização}
+  /api/habits/publish:
+    post:
+      summary: Publicar em uma igreja autorizada
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [zone, hostId, pillar, start, visibility]
+              properties:
+                zone: {type: string, example: America/Sao_Paulo}
+                hostId: {type: integer, minimum: 1}
+                pillar: {type: string, enum: [food, water, exercise, faith]}
+                start: {type: string, format: date}
+                visibility: {type: string, enum: [PUBLIC, PRIVATE]}
+      responses:
+        '200': {$ref: '#/components/responses/Community'}
+        '400': {description: Dados inválidos}
+        '401': {description: Sessão ausente ou expirada}
+        '409': {description: Operação incompatível com o prazo ou a autorização}
+  /api/habits/enroll:
+    post:
+      summary: Confirmar inscrição voluntária
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [zone, date, id, invite]
+              properties:
+                zone: {type: string, example: America/Sao_Paulo}
+                date: {type: string, format: date}
+                id: {type: integer, minimum: 1, description: Hábito do titular}
+                invite: {type: string, description: Chave presente no link compartilhável}
+      responses:
+        '200': {$ref: '#/components/responses/Community'}
+        '400': {description: Dados inválidos}
+        '401': {description: Sessão ausente ou expirada}
+        '409': {description: Operação incompatível com o prazo ou a autorização}
+  /api/habits/leave:
+    post:
+      summary: Encerrar a própria participação
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [zone, date, invite]
+              properties:
+                zone: {type: string, example: America/Sao_Paulo}
+                date: {type: string, format: date}
+                invite: {type: string, description: Chave presente no link compartilhável}
+      responses:
+        '200': {$ref: '#/components/responses/Community'}
+        '400': {description: Dados inválidos}
+        '401': {description: Sessão ausente ou expirada}
+        '409': {description: Operação incompatível com o prazo ou a autorização}
+components:
+  securitySchemes:
+    session: {type: apiKey, in: cookie, name: seven_session}
+  responses:
+    Community:
+      description: Catálogo aberto e campanhas do titular ou acessadas com chave válida. A campanha solicitada vem primeiro.
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [date, catalog, habits, hosts, campaigns]
+            properties:
+              date: {type: string, format: date}
+              catalog:
+                type: array
+                items:
+                  type: object
+                  required: [title, pillar, days]
+                  properties:
+                    title: {type: string}
+                    pillar: {type: string, enum: [food, water, exercise, faith]}
+                    days: {type: integer}
+              habits:
+                type: array
+                items:
+                  type: object
+                  required: [id, name, pillar]
+                  properties:
+                    id: {type: integer}
+                    name: {type: string}
+                    pillar: {type: string}
+              hosts:
+                type: array
+                items:
+                  type: object
+                  required: [id, church, zone, today]
+                  properties:
+                    id: {type: integer}
+                    church: {type: string}
+                    zone: {type: string, example: America/Sao_Paulo}
+                    today: {type: string, format: date}
+              campaigns:
+                type: array
+                items:
+                  type: object
+                  required: [invite, church, zone, pillar, visibility, start, end, open]
+                  properties:
+                    invite: {type: string, description: Chave presente no link compartilhável}
+                    church: {type: string}
+                    zone: {type: string, example: America/Sao_Paulo}
+                    pillar: {type: string, enum: [food, water, exercise, faith]}
+                    visibility: {type: string, enum: [PUBLIC, PRIVATE]}
+                    start: {type: string, format: date}
+                    end: {type: string, format: date}
+                    open: {type: boolean}
+                    count: {type: integer, description: Inscrições ativas visíveis somente ao organizador autorizado}
+                    mine:
+                      type: object
+                      description: Somente a inscrição da conta autenticada
+                      required: [habit, completed, status, medal]
+                      properties:
+                        habit: {type: string}
+                        completed: {type: integer}
+                        status: {type: string, enum: [registered, active, pending, incomplete, completed, withdrawn]}
+                        medal: {type: boolean, description: Medalha de participação}

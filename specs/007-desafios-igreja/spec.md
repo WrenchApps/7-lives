@@ -1,6 +1,6 @@
-# Especificação funcional — Desafios coletivos por igreja
+# Especificação funcional — Desafios coletivos públicos e privados
 
-**Identificador** `007-desafios-igreja` · **Criada em** 2026-12-21 · **Estado** Rascunho · **Entrega** Fase 3
+**Identificador** `007-desafios-igreja` · **Criada em** 2026-12-21 · **Estado** Implementada e validada localmente · **Entrega** Fase 3
 
 Como organizador, quero convidar minha comunidade para um desafio. Como participante, quero acompanhar meu progresso em privado.
 
@@ -8,7 +8,7 @@ Como organizador, quero convidar minha comunidade para um desafio. Como particip
 
 ### História 1 — Publicar um desafio (P1)
 
-A igreja precisa divulgar uma atividade com prazo comum.
+A igreja precisa divulgar uma atividade com prazo comum e escolher entre publicação pública e privada.
 
 **Teste independente.** Usar um organizador autorizado para uma igreja fictícia.
 
@@ -23,6 +23,9 @@ Cada pessoa decide se quer participar, independentemente do perfil.
 
 1. Dado convite válido antes do início, quando escolho um hábito compatível e confirmo, então vejo minha inscrição e as datas comuns.
 2. Dado inscrição confirmada, quando desisto antes do início, então saio da atividade sem perder meus hábitos pessoais.
+
+3. Uma campanha PUBLIC aparece no catálogo de qualquer conta autenticada. Uma PRIVATE fica fora do catálogo e exige o link para a primeira adesão. O link pode ser encaminhado.
+4. Abrir o link antes do login preserva o destino. A pessoa ainda precisa escolher o hábito e confirmar.
 
 ### História 3 — Acompanhar sem expor participantes (P3)
 
@@ -47,9 +50,11 @@ O organizador precisa acompanhar adesões sem consultar a rotina pessoal.
 - **FR-003** Backend · domínio — Exigir data futura e adotar o fuso da igreja para abrir e fechar inscrições. Usar as datas de calendário publicadas para selecionar os registros locais de cada participante.
 - **FR-004** Backend · domínio — Aceitar no máximo uma inscrição por conta e campanha. Nunca inscrever pelo perfil. Conceder participação no início a inscritos ativos e concluir após o último dia local de cada participante conforme a regra individual.
 
+- **FR-005** Portal e backend — Aplicar a decisão 014. Usar PRIVATE por padrão no formulário. Mostrar as próprias inscrições e campanhas organizadas mesmo quando privadas. Não revelar dados de campanhas privadas por identificador previsível.
+
 ### Entidades principais
 
-- Campanha — igreja promotora, organizador autorizado, modelo, datas, fuso e convite.
+- Campanha — igreja promotora, organizador autorizado, visibilidade, modelo, datas, fuso e convite.
 - Inscrição privada — participante, campanha, hábito e situação. O total conta inscrições sem desistência.
 
 ## Critérios de sucesso
@@ -59,6 +64,8 @@ O organizador precisa acompanhar adesões sem consultar a rotina pessoal.
 - **SC-001** Duas adesões e uma desistência deixam uma adesão no resumo.
 - **SC-002** Em todos os testes com organizador ou outro participante, nenhum registro individual de terceiros fica visível.
 - **SC-003** Nenhum dos convites inválidos, repetidos ou fora do prazo cria uma inscrição adicional.
+
+- **SC-004** Uma conta sem vínculo consegue aderir pelo catálogo público ou pelo convite privado. A busca sem convite não revela a campanha privada de terceiros.
 
 ## Premissas e dependências
 
