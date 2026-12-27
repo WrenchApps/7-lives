@@ -15,5 +15,7 @@ func (h Rewards) Execute(ctx context.Context, owner int64, date string) (domain.
 	if err != nil {
 		return domain.Rewards{}, err
 	}
-	return a.Rewards(), nil
+	r := a.Rewards()
+	r.Tree = a.Tree(date)
+	return r, nil
 }

@@ -27,6 +27,7 @@ type Badge struct {
 	Target int    `json:"target"`
 }
 type Rewards struct {
+	Tree    Tree       `json:"tree"`
 	XP      int        `json:"xp"`
 	Level   int        `json:"level"`
 	Name    string     `json:"name"`
@@ -92,13 +93,14 @@ func (a Activity) Rewards() Rewards {
 	return r
 }
 
+var levels = []struct {
+	name    string
+	minimum int
+}{
+	{"Semente", 0}, {"Broto", 100}, {"Planta", 300}, {"Árvore", 600}, {"Florescer", 1000}, {"Frutificar", 1500}, {"Inspirar", 2100},
+}
+
 func (r *Rewards) setLevel() {
-	levels := []struct {
-		name    string
-		minimum int
-	}{
-		{"Semente", 0}, {"Broto", 100}, {"Planta", 300}, {"Árvore", 600}, {"Florescer", 1000}, {"Frutificar", 1500}, {"Inspirar", 2100},
-	}
 	for i, l := range levels {
 		if r.XP < l.minimum {
 			r.Next = l.minimum

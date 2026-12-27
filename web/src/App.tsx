@@ -219,7 +219,7 @@ function App() {
   const Screen =
     route === "#perfil"
       ? Profile
-      : route === "#conquistas"
+      : route === "#conquistas" || route === "#arvore"
         ? Rewards
         : route === "#historico"
           ? History
@@ -298,7 +298,11 @@ function App() {
         {Screen === Today && session.inviteAssessment && (
           <Invitation {...assessmentProps} />
         )}
-        <Screen key={session.email + route} {...assessmentProps} />
+        <Screen
+          showTree={route === "#arvore"}
+          key={session.email + route}
+          {...assessmentProps}
+        />
       </div>
     );
 

@@ -24,13 +24,35 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [xp, level, name, minimum, sources, badges]
+                required: [xp, level, name, minimum, sources, badges, tree]
                 properties:
                   xp: {type: integer}
                   level: {type: integer, minimum: 1, maximum: 7}
                   name: {type: string}
                   minimum: {type: integer}
                   next: {type: integer, description: XP do próximo nível quando houver}
+                  tree:
+                    type: object
+                    required: [month, stages, branches]
+                    properties:
+                      month: {type: string, example: "2026-12"}
+                      stages:
+                        type: array
+                        minItems: 7
+                        maxItems: 7
+                        items: {type: string}
+                      branches:
+                        type: object
+                        required: [food, water, sun, exercise, air, rest, balance, faith]
+                        additionalProperties:
+                          type: object
+                          required: [total, months]
+                          properties:
+                            total: {type: integer, minimum: 0}
+                            months:
+                              type: object
+                              description: Conclusões por mês local no formato AAAA-MM. Meses ausentes têm zero novas conclusões.
+                              additionalProperties: {type: integer, minimum: 0}
                   sources:
                     type: array
                     items:

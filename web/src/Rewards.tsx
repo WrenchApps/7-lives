@@ -13,6 +13,8 @@ import {
   Trophy,
   Users,
 } from "lucide-react";
+import { LifeTree } from "./LifeTree";
+import type { Tree } from "./TreeArt";
 import "./rewards.css";
 
 const icons = {
@@ -25,6 +27,7 @@ const icons = {
   community: Users,
 };
 type Progress = {
+  tree: Tree;
   xp: number;
   level: number;
   name: string;
@@ -41,7 +44,13 @@ type Progress = {
 };
 const number = (n: number) => n.toLocaleString("pt-BR");
 
-export function Rewards({ onExpired }: { onExpired: () => void }) {
+export function Rewards({
+  onExpired,
+  showTree,
+}: {
+  onExpired: () => void;
+  showTree?: boolean;
+}) {
   const [data, setData] = useState<Progress>();
   const [failed, setFailed] = useState(false);
   async function load() {
@@ -72,7 +81,17 @@ export function Rewards({ onExpired }: { onExpired: () => void }) {
       </div>
     );
   if (!data) return <p role="status">Carregando conquistas…</p>;
-  const earned = data.badges.filter((b) => b.value >= b.target).length;
+  const medals = data.badges.filter((b) => b.value >= b.target);
+  if (showTree)
+    return (
+      <LifeTree
+        tree={data.tree}
+        level={data.level}
+        xp={data.xp}
+        earned={medals.map((b) => b.name)}
+      />
+    );
+  const earned = medals.length;
   return (
     <div className="rewards">
       <a href="#hoje">
@@ -108,6 +127,10 @@ export function Rewards({ onExpired }: { onExpired: () => void }) {
           </div>
         </div>
       </div>
+      <a href="#arvore" className="mt-4">
+        <Sprout size={19} />
+        Árvore da Vida
+      </a>
       <div className="reward-columns">
         <div>
           <h2>

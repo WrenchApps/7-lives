@@ -56,6 +56,30 @@ test("XP pessoal, correção e avaliação sem crédito repetido", async ({
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
     360,
   );
+  await link("Árvore da Vida");
+  const scene = page.locator(".life-scene");
+  await expect(scene.getByRole("button")).toHaveCount(8);
+  const exercise = scene.getByRole("button", { name: "Exercício físico" });
+  await exercise.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".life-stats")).toContainText("1 hábito cumprido");
+  await expect(page.locator(".life-history li").last()).toContainText("1");
+  for (const stage of [
+    "Broto",
+    "Planta",
+    "Árvore",
+    "Florescer",
+    "Frutificar",
+    "Inspirar",
+  ]) {
+    await click("Próxima fase");
+    await expect(page.locator(".life-phases h2")).toHaveText(stage);
+  }
+  await click("Voltar ao meu nível");
+  await expect(page.locator(".life-phases h2")).toHaveText("Semente");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    360,
+  );
   await link("Voltar para Hoje");
   await click("Desmarcar Caminhar");
   await expect(
@@ -63,6 +87,12 @@ test("XP pessoal, correção e avaliação sem crédito repetido", async ({
   ).toBeVisible();
   await link("Minhas conquistas");
   await expect(score).toHaveText("0 XP");
+  await link("Árvore da Vida");
+  await exercise.click();
+  await expect(page.locator(".life-stats")).toContainText(
+    "0 hábitos cumpridos",
+  );
+  await link("Minhas conquistas");
   for (const days of [0, 4]) {
     expect(
       (
