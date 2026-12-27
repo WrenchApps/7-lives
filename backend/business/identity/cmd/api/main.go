@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"os"
 	"seven/identity/internal/controllers"
+	"seven/identity/internal/infra/clients"
 	"seven/identity/internal/infra/repositories"
 	"seven/identity/internal/usecases/assessment"
 	"seven/identity/internal/usecases/getprofile"
@@ -15,6 +16,7 @@ import (
 	"seven/identity/internal/usecases/register"
 	"seven/identity/internal/usecases/saveprofile"
 	"seven/identity/internal/usecases/session"
+	"seven/identity/internal/usecases/social"
 	"time"
 )
 
@@ -33,6 +35,8 @@ func main() {
 	}
 	s := repositories.Store{DB: db}
 	api := controllers.API{
+		Social: social.Get{Store: s}, Visit: social.Visit{Store: s}, HideSocial: social.Hide{Store: s}, RemoveSocial: social.Remove{Store: s},
+		SaveSocial:    social.Save{Store: s, Rewards: clients.Habits{Client: &http.Client{Timeout: 5 * time.Second}, URL: os.Getenv("HABITS_URL")}},
 		GetAssessment: assessment.Get{Store: s}, ConfirmAssessment: assessment.Confirm{Store: s}, DismissAssessment: assessment.Dismiss{Store: s},
 		Register: register.New(s), Login: login.New(s, ttl),
 		Session: session.New(s), Logout: logout.New(s),

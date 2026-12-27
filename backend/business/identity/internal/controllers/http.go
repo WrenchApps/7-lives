@@ -12,9 +12,15 @@ import (
 	"seven/identity/internal/usecases/register"
 	"seven/identity/internal/usecases/saveprofile"
 	"seven/identity/internal/usecases/session"
+	"seven/identity/internal/usecases/social"
 )
 
 type API struct {
+	Social            social.Get
+	Visit             social.Visit
+	SaveSocial        social.Save
+	HideSocial        social.Hide
+	RemoveSocial      social.Remove
 	GetAssessment     assessment.Get
 	ConfirmAssessment assessment.Confirm
 	DismissAssessment assessment.Dismiss
@@ -26,6 +32,13 @@ type API struct {
 	Logout            logout.Handler
 	Secure            bool
 }
+
+func decode(w http.ResponseWriter, r *http.Request, v any, limit int64) bool {
+	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, limit))
+	dec.DisallowUnknownFields()
+	return dec.Decode(v) == nil && dec.Decode(&struct{}{}) == io.EOF
+}
+
 type credentials struct{ Email, Password, Confirmation string }
 
 func (a API) ServeHTTP(w http.ResponseWriter, r *http.Request) {
@@ -71,6 +84,31 @@ func (a API) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			break
 		}
 		result, err = a.ConfirmAssessment.Execute(ctx, token, input.Answers)
+	case "GET /social":
+		result, err = a.Social.Execute(ctx, token)
+	case "POST /social/view":
+		var input struct {
+			Handle string `json:"handle"`
+		}
+		if !decode(w, r, &input, 8192) {
+			err = domain.Invalid
+			break
+		}
+		result, err = a.Visit.Execute(ctx, token, input.Handle)
+	case "PUT /social":
+		var input struct {
+			Zone string            `json:"zone"`
+			Card domain.SocialCard `json:"card"`
+		}
+		if !decode(w, r, &input, 128*1024) {
+			err = domain.Invalid
+			break
+		}
+		result, err = a.SaveSocial.Execute(ctx, token, input.Zone, input.Card)
+	case "POST /social/hide":
+		err = a.HideSocial.Execute(ctx, token)
+	case "DELETE /social":
+		err = a.RemoveSocial.Execute(ctx, token)
 	case "GET /profile":
 		result, err = a.GetProfile.Execute(ctx, token)
 	case "PATCH /profile":
@@ -96,6 +134,10 @@ func (a API) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	switch err {
 	case nil:
+	case domain.HandleTaken:
+		w.WriteHeader(409)
+	case domain.Unavailable:
+		w.WriteHeader(404)
 	case domain.Invalid:
 		w.WriteHeader(400)
 	case domain.Unauthorized:

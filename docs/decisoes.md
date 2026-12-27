@@ -82,3 +82,7 @@ Ajusta a sequência proposta na decisão 015. Começar pela 008 com XP, níveis 
 ## 017 — Árvore da Vida pessoal
 
 A árvore acompanha os sete níveis de XP da decisão 016. Os oito ramos crescem de forma independente com os hábitos cumpridos de cada pilar. A inatividade preserva o progresso. Correções nos registros atualizam a visualização. A árvore é privada e as prévias de fases não alteram o saldo.
+
+## 018 — Perfil social opcional
+
+O perfil social começa privado e é independente do cadastro pessoal. A pessoa escolhe nome de exibição, identificador, foto, biografia, igreja, pilares favoritos e destaques. A publicação é voluntária, com prévia e link compartilhável. A decisão 017 permanece válida para a árvore pessoal. O titular pode exibir a ilustração da fase sem publicar dados dos ramos, o histórico ou o saldo de XP.

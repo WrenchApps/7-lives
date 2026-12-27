@@ -1,0 +1,291 @@
+.social > a,
+.social-visit > a,
+.social-heading,
+.social-heading span,
+.social-preview > h2,
+.social-church,
+.social-pills,
+.social-pills span,
+.social-pills button,
+.social-photo,
+.social-photo label,
+.social-check,
+.social-share,
+.social-share a,
+.social-share button,
+.social-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.social a,
+.social-visit > a,
+.social button:not(.primary),
+.social-photo label {
+  font-size: 0.93rem;
+  font-weight: 650;
+  color: #176454;
+}
+.social > a,
+.social-visit > a {
+  width: fit-content;
+}
+.social-heading {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 14px 0 22px;
+}
+.social-heading h1 {
+  font-size: clamp(1.9rem, 4vw, 2.35rem);
+}
+.social-heading span,
+.social p,
+.social small,
+.social-visit p {
+  color: #50685f;
+}
+.social p,
+.social-heading span {
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+.social-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+.social form {
+  display: grid;
+  gap: 18px;
+}
+.social fieldset,
+.social-card,
+.social-share {
+  background: #fff;
+  border: 1px solid #d9e6dc;
+  border-radius: 20px;
+  padding: 24px;
+  min-width: 0;
+}
+.social h2,
+.social-card h2 {
+  font:
+    600 1.34rem Lora,
+    serif;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+.social h3 {
+  font-weight: 700;
+  margin: 18px 0 8px;
+}
+.social fieldset > label {
+  margin: 15px 0 5px;
+}
+.social input:not([type="file"], [type="checkbox"]),
+.social textarea {
+  display: block;
+  font-weight: 400;
+  background: white;
+  border: 1px solid #bdd0c6;
+  border-radius: 11px;
+  padding: 11px 12px;
+  width: 100%;
+  height: auto;
+  margin-top: 6px;
+  resize: vertical;
+}
+.social input:focus-visible,
+.social textarea:focus-visible,
+.social-photo label:focus-within {
+  outline: 2px solid #176454;
+  outline-offset: 2px;
+}
+.social-photo {
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.social-photo label {
+  position: relative;
+  cursor: pointer;
+  background: #e5f1e8;
+  border-radius: 12px;
+  padding: 11px 14px;
+  margin: 0;
+}
+.social-photo input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  height: 100%;
+}
+.social-photo small {
+  width: 100%;
+}
+.social-check input {
+  accent-color: #176454;
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+}
+.social-pills {
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.social-pills span,
+.social .social-pills button {
+  border-radius: 20px;
+  padding: 8px 12px;
+  font-size: 0.86rem;
+  background: #edf5ee;
+  color: #225f4c;
+  font-weight: 600;
+}
+.social .social-pills button[aria-pressed="true"] {
+  background: #176454;
+  color: white;
+}
+.social .social-pills button:disabled {
+  opacity: 0.5;
+}
+.social-preview {
+  position: sticky;
+  top: 18px;
+  min-width: 0;
+}
+.social-preview > h2 {
+  margin: 0 0 12px;
+  font:
+    650 0.97rem "DM Sans Variable",
+    sans-serif;
+}
+.social-card {
+  padding: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.social-cover {
+  height: 126px;
+  background: #e1f0e7 url(/vale.svg) center 46% / cover no-repeat;
+}
+.social-avatar {
+  width: 100px;
+  height: 100px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 4px solid white;
+  margin: -57px auto 12px;
+  background: #deefe5;
+  color: #266951;
+  overflow: hidden;
+}
+.social-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.social-copy {
+  padding: 0 22px 24px;
+  text-align: center;
+}
+.social-copy h2 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+.social-copy p {
+  white-space: pre-wrap;
+  margin: 16px 0 8px;
+}
+.social-handle {
+  color: #587469;
+  margin-top: 3px;
+}
+.social-church,
+.social-copy .social-pills {
+  justify-content: center;
+  margin-top: 16px;
+}
+.social-church svg {
+  flex-shrink: 0;
+}
+.social-level {
+  margin-top: 16px;
+  font-weight: 700;
+}
+.social-medals span {
+  background: #fff2d2;
+  color: #865614;
+}
+.social-copy > svg {
+  width: 100%;
+  max-width: 290px;
+  margin: 18px auto 0;
+  border-radius: 16px;
+}
+.social-share {
+  margin-top: 16px;
+  flex-wrap: wrap;
+  padding: 16px;
+}
+.social-share a {
+  width: 100%;
+}
+.social-share input[readonly] {
+  flex: 1;
+}
+.social-share small:empty {
+  display: none;
+}
+.social-actions {
+  justify-content: space-between;
+  margin-top: 16px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.social .social-actions button:last-child,
+.social p.error {
+  color: #a23828;
+}
+.social .primary,
+.social-sync,
+.social [role="status"],
+.social [role="alert"] {
+  margin-top: 14px;
+}
+.social-visit {
+  max-width: 510px;
+  margin: 0 auto;
+}
+.social-visit > a {
+  margin-bottom: 20px;
+}
+@media (max-width: 790px) {
+  .social-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .social form {
+    display: contents;
+  }
+  .social fieldset {
+    padding: 17px;
+  }
+  .social-preview {
+    position: static;
+  }
+  .social fieldset:last-child {
+    order: 1;
+  }
+  .social-cover {
+    height: 110px;
+  }
+  .social .social-pills button {
+    font-size: 0.81rem;
+    padding: 9px;
+  }
+}
