@@ -86,3 +86,9 @@ A árvore acompanha os sete níveis de XP da decisão 016. Os oito ramos crescem
 ## 018 — Perfil social opcional
 
 O perfil social começa privado e é independente do cadastro pessoal. A pessoa escolhe nome de exibição, identificador, foto, biografia, igreja, pilares favoritos e destaques. A publicação é voluntária, com prévia e link compartilhável. A decisão 017 permanece válida para a árvore pessoal. O titular pode exibir a ilustração da fase sem publicar dados dos ramos, o histórico ou o saldo de XP.
+
+## 019 — Keycloak como provedor de identidade
+
+O 7 Lives adotará o Keycloak para autenticação no portal web e no Android. A conta interna continuará vinculando os dados de negócio e as permissões do 7 Lives. A escolha do provedor não migra as contas existentes.
+
+A [primeira entrega de acesso](../specs/001-acesso/spec.md) ainda autentica localmente. A configuração do provedor, a integração OpenID Connect e a transição das contas serão tratadas antes de desativar o login atual.

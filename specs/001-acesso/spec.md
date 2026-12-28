@@ -58,3 +58,7 @@ Preciso poder encerrar o acesso em um computador compartilhado.
 Primeira entrega, sem dependência de perfil. Adotamos e-mail e senha como hipótese inicial. Acesso social, recuperação de senha e confirmação por e-mail ficam fora desta versão.
 
 Escopo desta entrega restrito ao portal e ao backend. Android fica para outro ciclo.
+
+## Evolução da autenticação
+
+A [decisão 019](../../docs/decisoes.md) define o Keycloak como provedor de identidade para o portal e o Android. Os fluxos desta especificação descrevem o login local vigente. A mudança de provedor deve preservar o vínculo com as contas e os registros existentes.

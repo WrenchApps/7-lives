@@ -23,6 +23,15 @@ Usamos o [GitHub Spec Kit](https://github.com/github/spec-kit) com o Codex. As e
 4. Gere o plano com `$speckit-plan` e as tarefas com `$speckit-tasks`.
 5. Confira a consistência com `$speckit-analyze` antes de executar `$speckit-implement`.
 
+## Serviços locais
+
+O [Compose](compose.yaml) inicia o PostgreSQL, executa as migrações e sobe os serviços de identidade e hábitos, o BFF web com GoWrench e o portal. O serviço de migração termina após aplicar os scripts. Os serviços de testes ficam no perfil separado `test`.
+
+- Para conferir os serviços configurados, execute `docker compose --profile test config --services`.
+- Para conferir o estado dos contêineres, execute `docker compose ps -a`.
+
+O login atual é gerenciado pelo serviço de identidade do 7 Lives. O Keycloak foi escolhido na [decisão 019](docs/decisoes.md) e ainda não integra o Compose.
+
 ## Ambiente local
 
 As skills do Codex ficam em `.agents/skills/`. Para reproduzir a instalação da CLI em PowerShell com Python 3.12, execute na raiz do repositório
