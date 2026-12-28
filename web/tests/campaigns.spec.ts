@@ -1,21 +1,9 @@
+import { signup, signin } from "./oidc";
 import { test, expect } from "@playwright/test";
 const url = process.env.PORTAL_URL || "http://localhost:5173";
-const password = "Ficticia!007";
 
 test("convite antes da entrada e publicação restrita", async ({ page }) => {
-  const email = crypto.randomUUID() + "@example.org";
-  const api = page.request;
-  expect(
-    (
-      await api.post(url + "/api/register", {
-        data: { email, password, confirmation: password },
-      })
-    ).status(),
-  ).toBe(200);
-  await page.goto(url + "/#coletivos/invalido");
-  await page.locator("#email").fill(email);
-  await page.locator("#password").fill(password);
-  await page.keyboard.press("Enter");
+  await signup(page, undefined, url + "/#coletivos/invalido");
   await expect(
     page.getByText("Convite inválido ou indisponível."),
   ).toBeVisible();
@@ -38,15 +26,12 @@ if (process.env.TEST_HOST_EMAIL && process.env.TEST_HOST_PASSWORD) {
     browser,
   }) => {
     const email = process.env.TEST_HOST_EMAIL;
-    const api = page.request;
-    expect(
-      (
-        await api.post(url + "/api/login", {
-          data: { email, password: process.env.TEST_HOST_PASSWORD },
-        })
-      ).status(),
-    ).toBe(200);
-    await page.goto(url + "/#coletivos");
+    await signin(
+      page,
+      email!,
+      url + "/#coletivos",
+      process.env.TEST_HOST_PASSWORD!,
+    );
     const start = new Date(Date.now() + 3 * 86400000)
       .toISOString()
       .slice(0, 10);
@@ -75,13 +60,7 @@ if (process.env.TEST_HOST_EMAIL && process.env.TEST_HOST_PASSWORD) {
       viewport: { width: 360, height: 780 },
     });
     const address = crypto.randomUUID() + "@example.org";
-    await user.request.post(url + "/api/register", {
-      data: { email: address, password, confirmation: password },
-    });
-    await user.goto(privateURL);
-    await user.locator("#email").fill(address);
-    await user.locator("#password").fill(password);
-    await user.keyboard.press("Enter");
+    await signup(user, address, privateURL);
     const card = user.getByRole("article").filter({ hasText: "Privado" });
     await card.getByRole("button", { name: "Criar hábito" }).click();
     await user.getByLabel("Nome do hábito").fill("Minha água");
@@ -105,13 +84,7 @@ if (process.env.TEST_HOST_EMAIL && process.env.TEST_HOST_PASSWORD) {
     await expect(card).toContainText("Desistência");
     const outsider = await browser.newPage();
     const other = crypto.randomUUID() + "@example.org";
-    await outsider.request.post(url + "/api/register", {
-      data: { email: other, password, confirmation: password },
-    });
-    await outsider.request.post(url + "/api/login", {
-      data: { email: other, password },
-    });
-    await outsider.goto(url + "/#coletivos");
+    await signup(outsider, other, url + "/#coletivos");
     await expect(
       outsider.getByRole("article").filter({ hasText: "Público" }).first(),
     ).toBeVisible();

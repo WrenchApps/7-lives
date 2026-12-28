@@ -6,10 +6,9 @@ import (
 	"net/http"
 	"seven/identity/internal/domain"
 	"seven/identity/internal/usecases/assessment"
+	"seven/identity/internal/usecases/federation"
 	"seven/identity/internal/usecases/getprofile"
-	"seven/identity/internal/usecases/login"
 	"seven/identity/internal/usecases/logout"
-	"seven/identity/internal/usecases/register"
 	"seven/identity/internal/usecases/saveprofile"
 	"seven/identity/internal/usecases/session"
 	"seven/identity/internal/usecases/social"
@@ -26,8 +25,9 @@ type API struct {
 	DismissAssessment assessment.Dismiss
 	GetProfile        getprofile.Handler
 	SaveProfile       saveprofile.Handler
-	Register          register.Handler
-	Login             login.Handler
+	Begin             federation.Begin
+	Complete          federation.Complete
+	LogoutURL         string
 	Session           session.Handler
 	Logout            logout.Handler
 	Secure            bool
@@ -38,8 +38,6 @@ func decode(w http.ResponseWriter, r *http.Request, v any, limit int64) bool {
 	dec.DisallowUnknownFields()
 	return dec.Decode(v) == nil && dec.Decode(&struct{}{}) == io.EOF
 }
-
-type credentials struct{ Email, Password, Confirmation string }
 
 func (a API) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
@@ -53,21 +51,34 @@ func (a API) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	var err error
 	var result any = struct{}{}
 	switch r.Method + " " + r.URL.Path {
-	case "POST /register", "POST /login":
-		var input credentials
-		dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, 8192))
-		dec.DisallowUnknownFields()
-		if dec.Decode(&input) != nil || dec.Decode(&struct{}{}) != io.EOF {
+	case "POST /auth/start":
+		var input struct{ Register bool }
+		if !decode(w, r, &input, 1024) {
 			err = domain.Invalid
 			break
 		}
-		if r.URL.Path == "/register" {
-			err = a.Register.Execute(ctx, input.Email, input.Password, input.Confirmation)
-		} else {
-			cookie.Value, err = a.Login.Execute(ctx, input.Email, input.Password)
-			if err == nil {
-				http.SetCookie(w, cookie)
-			}
+		var target string
+		cookie.Name = "seven_flow"
+		cookie.MaxAge = 600
+		cookie.Value, target, err = a.Begin.Execute(ctx, input.Register)
+		if err == nil {
+			http.SetCookie(w, cookie)
+			result = map[string]string{"url": target}
+		}
+	case "POST /auth/complete":
+		var input struct{ State, Code string }
+		if !decode(w, r, &input, 8192) {
+			err = domain.Invalid
+			break
+		}
+		flow, e := r.Cookie("seven_flow")
+		if e != nil {
+			err = domain.Unauthorized
+			break
+		}
+		cookie.Value, err = a.Complete.Execute(ctx, flow.Value, input.State, input.Code)
+		if err == nil {
+			http.SetCookie(w, cookie)
 		}
 	case "GET /assessment":
 		result, err = a.GetAssessment.Execute(ctx, token)
@@ -125,6 +136,7 @@ func (a API) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	case "POST /logout":
 		err = a.Logout.Execute(ctx, token)
 		if err == nil {
+			result = map[string]string{"url": a.LogoutURL}
 			cookie.MaxAge = -1
 			http.SetCookie(w, cookie)
 		}

@@ -1,64 +1,18 @@
-# Especificação funcional — Cadastro e autenticação
-
-**Identificador** `001-acesso` · **Criada em** 2026-12-21 · **Estado** Implementada e validada localmente · **Entrega** MVP
-
-Quero criar uma conta e voltar ao meu espaço privado em outro momento.
-
-## Cenários de uso e testes
-
-### História 1 — Criar minha conta (P1)
-
-O cadastro abre o acesso sem exigir informações sobre saúde ou religião.
-
-**Teste independente.** Usar um endereço fictício novo e depois tentar cadastrá-lo novamente.
-
-1. Dado um endereço disponível, quando informo e-mail válido e confirmo a mesma senha, então recebo confirmação do cadastro e posso entrar.
-2. Dado uma conta existente, quando repito o cadastro com espaços externos ou letras maiúsculas no e-mail, então a conta original permanece intacta e vejo orientação para entrar sem confirmação de existência.
-
-### História 2 — Entrar e sair (P2)
-
-Preciso poder encerrar o acesso em um computador compartilhado.
-
-**Teste independente.** Com uma conta existente, entrar, sair e voltar pelo navegador.
-
-1. Dado um cadastro válido, quando entro com a senha correta, então vejo meu espaço pessoal.
-2. Dado uma sessão encerrada, quando volto à página privada, então vejo a tela de entrada sem conteúdo pessoal.
-3. Dado uma senha incorreta, quando tento entrar, então vejo o mesmo aviso de credenciais inválidas usado para endereço desconhecido.
-
-### Casos de borda
-
-- No cadastro, exigir senha de 6 a 128 caracteres, com pelo menos uma letra minúscula, uma maiúscula e um símbolo ou sinal de pontuação. Espaços são permitidos, mas não contam como símbolos. O login aceita senhas anteriores.
-- E-mail malformado ou senhas divergentes impedem o envio e mostram o campo a corrigir.
-- Se a sessão expirar, qualquer nova operação privada exige nova entrada e não altera dados.
-
+# 001 — Cadastro e autenticação com Keycloak
+Quero acessar o meu espaço no portal com uma conta confirmada.
+## Histórias e critérios de aceitação
+### P1 — Cadastro e entrada
+Ao clicar em Entrar ou Criar conta, vou para o Keycloak. Confirmo o e-mail no primeiro cadastro, entro e retorno ao destino original, inclusive convites e perfis. Falhas ou cancelamento permitem recomeçar.
+### P2 — Conta anterior
+Uma identidade nova recebe uma conta independente, mesmo que exista uma conta local com o mesmo e-mail. Os dados antigos permanecem sem vínculo. Entradas posteriores usam o emissor e o identificador do usuário no Keycloak.
+### P3 — Sair
+Ao sair, a sessão do portal é revogada e o navegador segue para o encerramento no provedor. Ao voltar sem sessão, dados privados ficam ocultos.
 ## Requisitos
-
-### Requisitos funcionais
-
-- **FR-001** Portal web — Oferecer cadastro, entrada e saída por teclado, com campos identificados e mensagens junto aos erros.
-- **FR-002** Portal web — Ocultar conteúdo privado após saída ou expiração.
-- **FR-003** Backend · BFF web — Aceitar cadastro e entrada sem sessão. Para operações privadas, identificar a conta pela sessão e rejeitar acessos sem sessão válida. Nunca devolver senhas.
-- **FR-004** Backend · domínio — Manter um cadastro por endereço após remover espaços externos e ignorar diferenças de caixa, inclusive em envios simultâneos.
-- **FR-005** Backend · domínio — Validar as credenciais e invalidar a sessão atual na saída.
-
-### Entidades principais
-
-- Conta — identidade única, e-mail e credencial privada.
-- Sessão — acesso temporário de uma conta, com início e encerramento.
-
+- FR-001 Usar o Keycloak para cadastro, confirmação, login e recuperação de senha. Manter a política da decisão 013 para senhas novas.
+- FR-002 Validar o retorno antes de iniciar sessão. Não expor tokens de identidade ao portal. Impedir reaproveitamento e troca de conta por e-mail.
+- FR-003 Restringir operações privadas ao titular. Preservar a conta interna e desativar as rotas antigas de cadastro e login.
+- FR-004 No ambiente local, capturar e-mails de teste sem enviá-los pela internet. A integração Google é futura.
+## Entidades e limites
+Conta interna, identidade externa, autorização temporária e sessão. Portal, BFF e backend nesta etapa. Android e provisionamento de produção ficam para outro ciclo.
 ## Critérios de sucesso
-
-### Resultados mensuráveis
-
-- **SC-001** Em dez tentativas repetidas com variações do mesmo e-mail, existe exatamente uma conta.
-- **SC-002** Em todos os testes de saída ou expiração, nenhuma página privada exibe dados ao voltar.
-
-## Premissas e dependências
-
-Primeira entrega, sem dependência de perfil. Adotamos e-mail e senha como hipótese inicial. Acesso social, recuperação de senha e confirmação por e-mail ficam fora desta versão.
-
-Escopo desta entrega restrito ao portal e ao backend. Android fica para outro ciclo.
-
-## Evolução da autenticação
-
-A [decisão 019](../../docs/decisoes.md) define o Keycloak como provedor de identidade para o portal e o Android. Os fluxos desta especificação descrevem o login local vigente. A mudança de provedor deve preservar o vínculo com as contas e os registros existentes.
+SC-001 O retorno válido abre uma única conta. SC-002 Repetição, estado inválido ou e-mail sem confirmação não concedem acesso. SC-003 Após logout a sessão antiga não lê dados.

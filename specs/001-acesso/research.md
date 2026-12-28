@@ -1,5 +1,2 @@
-# Decisões da entrega
-- GoWrench em modo proxy com encaminhamento explícito de Cookie e Set-Cookie. Evita duplicar o serviço de identidade.
-- Sessão opaca revogável em vez de token autocontido. Guardar somente o resumo do identificador aleatório. Prazo absoluto de uma hora, sem renovação automática.
-- Senha de 6 a 128 caracteres, com pelo menos uma letra minúscula, uma maiúscula e um símbolo ou sinal de pontuação, com espaços permitidos. Usar Argon2id com sal aleatório. O cadastro responde da mesma forma em duplicidade e sucesso.
-- A unicidade é garantida no banco para cobrir corridas entre requisições. A interface usa mensagens genéricas em falhas de autenticação.
+# Escolhas
+Authorization Code com PKCE S256, cookie temporário HttpOnly, estado e nonce. Retorno pelo fragmento para evitar colocar o código no log de acesso. Conferir assinatura, emissor, destinatário, validade e e-mail verificado. O vínculo usa exclusivamente emissor e sujeito. Credenciais do provedor permanecem fora do portal. Google será um provedor federado no Keycloak.

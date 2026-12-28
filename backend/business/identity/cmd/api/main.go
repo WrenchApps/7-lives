@@ -10,10 +10,9 @@ import (
 	"seven/identity/internal/infra/clients"
 	"seven/identity/internal/infra/repositories"
 	"seven/identity/internal/usecases/assessment"
+	"seven/identity/internal/usecases/federation"
 	"seven/identity/internal/usecases/getprofile"
-	"seven/identity/internal/usecases/login"
 	"seven/identity/internal/usecases/logout"
-	"seven/identity/internal/usecases/register"
 	"seven/identity/internal/usecases/saveprofile"
 	"seven/identity/internal/usecases/session"
 	"seven/identity/internal/usecases/social"
@@ -34,11 +33,16 @@ func main() {
 		log.Fatal(err)
 	}
 	s := repositories.Store{DB: db}
+	issuer, internal, portal := os.Getenv("OIDC_ISSUER"), os.Getenv("OIDC_INTERNAL"), os.Getenv("PORTAL_URL")
+	if issuer == "" || internal == "" || portal == "" {
+		log.Fatal("missing OIDC settings")
+	}
+	provider := clients.NewKeycloak(issuer, internal, portal)
 	api := controllers.API{
 		Social: social.Get{Store: s}, Visit: social.Visit{Store: s}, HideSocial: social.Hide{Store: s}, RemoveSocial: social.Remove{Store: s},
 		SaveSocial:    social.Save{Store: s, Rewards: clients.Habits{Client: &http.Client{Timeout: 5 * time.Second}, URL: os.Getenv("HABITS_URL")}},
 		GetAssessment: assessment.Get{Store: s}, ConfirmAssessment: assessment.Confirm{Store: s}, DismissAssessment: assessment.Dismiss{Store: s},
-		Register: register.New(s), Login: login.New(s, ttl),
+		Begin: federation.Begin{Flows: s, Provider: provider}, Complete: federation.Complete{Flows: s, Accounts: s, Provider: provider, TTL: ttl}, LogoutURL: provider.LogoutURL,
 		Session: session.New(s), Logout: logout.New(s),
 		GetProfile: getprofile.New(s), SaveProfile: saveprofile.New(s),
 		Secure: os.Getenv("COOKIE_SECURE") != "false",

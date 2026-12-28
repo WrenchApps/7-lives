@@ -89,6 +89,8 @@ O perfil social começa privado e é independente do cadastro pessoal. A pessoa 
 
 ## 019 — Keycloak como provedor de identidade
 
-O 7 Lives adotará o Keycloak para autenticação no portal web e no Android. A conta interna continuará vinculando os dados de negócio e as permissões do 7 Lives. A escolha do provedor não migra as contas existentes.
+O portal usa o Keycloak e o Android seguirá o mesmo provedor. A autenticação local da spec 001 foi substituída. A política da decisão 013 passa ao Keycloak. Cada par de emissor e sujeito identifica uma conta interna do 7 Lives, que mantém dados de negócio e permissões. Sem migração de contas ou associação por e-mail. No Compose local, o Keycloak usa uma base separada no PostgreSQL e o Mailpit recebe os e-mails de teste.
 
-A [primeira entrega de acesso](../specs/001-acesso/spec.md) ainda autentica localmente. A configuração do provedor, a integração OpenID Connect e a transição das contas serão tratadas antes de desativar o login atual.
+## 020 — Login com Google planejado
+
+Oferecer o Google como opção de entrada por meio do Keycloak. Portal e Android continuarão usando o mesmo emissor. A ativação futura exige configurar o cliente OAuth no Google, cadastrar o retorno do provedor e fornecer as credenciais ao Keycloak fora do repositório.

@@ -1,3 +1,4 @@
+import { signup } from "./oidc";
 import { test, expect } from "@playwright/test";
 
 const url = process.env.PORTAL_URL || "http://localhost:5173";
@@ -6,8 +7,6 @@ test("histórico privado, período, filtro e sequência após correção", async
   page,
   request,
 }) => {
-  const email = crypto.randomUUID() + "@example.org",
-    password = "Somente para testes! 444";
   const api = page.request;
   const post = (path: string, data: object) =>
     api.post(url + "/api/" + path, { data });
@@ -17,12 +16,7 @@ test("histórico privado, período, filtro e sequência após correção", async
   const query = { period: "week", zone };
   const path = url + "/api/habits/history";
   expect((await request.post(path, { data: query })).status()).toBe(401);
-  expect(
-    (
-      await post("register", { email, password, confirmation: password })
-    ).status(),
-  ).toBe(200);
-  expect((await post("login", { email, password })).status()).toBe(200);
+  await signup(page);
   expect(
     (await post("habits/history", { ...query, accountId: 1 })).status(),
   ).toBe(400);

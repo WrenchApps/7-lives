@@ -1,39 +1,46 @@
 openapi: 3.0.3
-info: {title: 7 Lives Web, version: 1.0.0}
+info: {title: 7 Lives Web, version: 2.0.0}
 paths:
-  /api/register:
+  /api/auth/start:
     post:
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              allOf:
-                - $ref: '#/components/schemas/Credentials'
-                - type: object
-                  required: [confirmation]
-                  properties:
-                    password:
-                      type: string
-                      minLength: 6
-                      description: Exige minúscula, maiúscula e símbolo ou pontuação.
-                    confirmation: {type: string, writeOnly: true}
+              type: object
+              additionalProperties: false
+              properties:
+                register: {type: boolean, default: false}
       responses:
-        '200': {description: Cadastro processado inclusive em duplicidade}
-        '400': {description: Dados inválidos}
-  /api/login:
+        '200':
+          description: URL do Keycloak e cookie temporário seven_flow por dez minutos
+          headers:
+            Set-Cookie: {schema: {type: string}}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Redirect'}
+        '400': {description: Formato inválido}
+  /api/auth/complete:
     post:
+      security: [{flow: []}]
       requestBody:
         required: true
         content:
           application/json:
-            schema: {$ref: '#/components/schemas/Credentials'}
+            schema:
+              type: object
+              required: [state, code]
+              additionalProperties: false
+              properties:
+                state: {type: string, minLength: 1}
+                code: {type: string, minLength: 1, writeOnly: true}
       responses:
         '200':
           description: Sessão criada
           headers:
             Set-Cookie: {schema: {type: string}}
-        '401': {description: Credenciais inválidas}
+        '401': {description: Retorno inválido, expirado ou já utilizado}
         '400': {description: Formato inválido}
   /api/session:
     get:
@@ -56,17 +63,20 @@ paths:
       security: [{session: []}]
       responses:
         '200':
-          description: Sessão encerrada
+          description: Sessão encerrada no portal e URL para sair do Keycloak
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Redirect'}
           headers:
             Set-Cookie: {schema: {type: string}}
         '401': {description: Sessão inválida}
 components:
   securitySchemes:
+    flow: {type: apiKey, in: cookie, name: seven_flow}
     session: {type: apiKey, in: cookie, name: seven_session}
   schemas:
-    Credentials:
+    Redirect:
       type: object
-      required: [email, password]
+      required: [url]
       properties:
-        email: {type: string, format: email, maxLength: 254}
-        password: {type: string, minLength: 1, maxLength: 128, writeOnly: true}
+        url: {type: string, format: uri}

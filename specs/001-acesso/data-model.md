@@ -1,3 +1,2 @@
 # Modelo
-Conta privada: identificador, e-mail normalizado único e credencial derivada com sal próprio. Sem dados de perfil. A tentativa duplicada não altera a conta.
-Sessão: resumo único do segredo, conta obrigatória, criação e expiração. Uma conta admite várias sessões. A leitura exige prazo vigente. A saída remove a sessão atual. Registros expirados podem ser removidos na próxima entrada.
+accounts.id permanece estável. external_identities vincula emissor e sujeito à conta. A senha é exclusiva do provedor. O e-mail é um dado de contato sem restrição de unicidade na base do portal. oidc_flows guarda estado efêmero, nonce e verificador PKCE associados ao hash do cookie temporário. sessions permanece a fonte de autorização do portal. O provedor possui banco e credenciais próprios.

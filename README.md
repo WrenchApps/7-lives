@@ -30,7 +30,9 @@ O [Compose](compose.yaml) inicia o PostgreSQL, executa as migrações e sobe os 
 - Para conferir os serviços configurados, execute `docker compose --profile test config --services`.
 - Para conferir o estado dos contêineres, execute `docker compose ps -a`.
 
-O login atual é gerenciado pelo serviço de identidade do 7 Lives. O Keycloak foi escolhido na [decisão 019](docs/decisoes.md) e ainda não integra o Compose.
+Execute `docker compose up -d --build`. Abra o [portal](http://localhost:5173), escolha **Criar conta** e confirme um e-mail fictício no [Mailpit](http://localhost:8025) usando o mesmo navegador. Use localhost para que a URL coincida com o retorno cadastrado. Contas locais anteriores precisam de novo cadastro e os dados antigos ficam separados.
+
+O [Keycloak](http://localhost:8080) usa uma base própria no PostgreSQL. O Compose importa o [realm seven](infrastructure/keycloak/seven-realm.json) quando ele ainda não existe. As credenciais iniciais locais são `admin` e `admin-local-only`. Para personalizar, defina `KC_BOOTSTRAP_ADMIN_PASSWORD` e `KC_DB_PASSWORD` antes da primeira execução. Use apenas dados fictícios. Veja o [roteiro de testes](specs/001-acesso/quickstart.md).
 
 ## Ambiente local
 

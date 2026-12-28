@@ -1,28 +1,11 @@
-import { test, expect, type APIRequestContext } from "@playwright/test";
+import { signup, signin, signout } from "./oidc";
+import { test, expect } from "@playwright/test";
 const url = process.env.PORTAL_URL || "http://localhost:5173";
-const password = "Somente para testes! 222";
-
-async function enter(api: APIRequestContext) {
-  const email = crypto.randomUUID() + "@example.org";
-  expect(
-    (
-      await api.post(url + "/api/register", {
-        data: { email, password, confirmation: password },
-      })
-    ).status(),
-  ).toBe(200);
-  expect(
-    (
-      await api.post(url + "/api/login", { data: { email, password } })
-    ).status(),
-  ).toBe(200);
-  return email;
-}
 
 test("perfil opcional, preferências e remoção após entrar novamente", async ({
   page,
 }) => {
-  const email = await enter(page.request);
+  const email = await signup(page);
   await page.goto(url + "/#perfil");
   const save = page.getByRole("button", { name: "Salvar alterações" });
   const reminders = page.getByRole("switch");
@@ -52,10 +35,8 @@ test("perfil opcional, preferências e remoção após entrar novamente", async 
   await expect(page.locator("#church")).toHaveValue("Comunidade de Teste");
   await save.click();
   await expect(page.getByRole("status")).toContainText("Perfil salvo");
-  await page.getByRole("button", { name: "Sair" }).click();
-  await page.locator("#email").fill(email);
-  await page.locator("#password").fill(password);
-  await page.getByRole("button", { name: "Entrar" }).click();
+  await signout(page);
+  await signin(page, email, url + "/#perfil");
   await expect(reminders).toBeChecked();
   await expect(page.locator("#district")).toHaveValue("Distrito de Teste");
   await expect(page.locator("#birthDate")).toHaveValue("2000-02-29");
@@ -78,14 +59,15 @@ test("perfil opcional, preferências e remoção após entrar novamente", async 
 
 test("apenas a sessão determina o perfil e erros não alteram dados", async ({
   page,
-  request,
+  browser,
 }) => {
+  const other = await browser.newPage();
   const path = url + "/api/profile";
   const a = page.request,
-    b = request;
+    b = other.request;
   expect((await a.get(path)).status()).toBe(401);
   expect((await a.patch(path, { data: { name: "Ana" } })).status()).toBe(401);
-  const email = await enter(a);
+  const email = await signup(page);
   const saved = {
     name: "Ana",
     birthDate: "2000-01-02",
@@ -95,7 +77,7 @@ test("apenas a sessão determina o perfil e erros não alteram dados", async ({
     reminders: true,
   };
   expect((await a.patch(path, { data: saved })).status()).toBe(200);
-  await enter(b);
+  await signup(other);
   expect((await (await b.get(path)).json()).name).toBe("");
   expect((await b.get(path + "?email=" + email)).status()).toBe(400);
   expect((await b.patch(path, { data: { name: "Bia", email } })).status()).toBe(
