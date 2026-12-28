@@ -122,3 +122,9 @@ Na entrega 028, cada igreja terá um `id` interno permanente e um `external_id` 
 Ao reencontrar o mesmo slug, atualizar nome, endereço, cidade, estado e coordenadas disponíveis no registro existente. Preservar o ID e os vínculos. Se a fonte alterar o slug, confirmar a correspondência antes de substituir o identificador externo. A primeira versão dispensa hash de nome e endereço.
 
 Consultar primeiro o catálogo local no PostgreSQL. A importação sob demanda depende de confirmar um meio autorizado de obter os dados da fonte oficial. A escolha da igreja continua opcional, privada por padrão e sem comprovação de membresia.
+
+## 026 — Acesso ao mapa oficial de igrejas (planejado)
+
+Complementa a decisão 025. Oferecer a ação **Buscar no mapa oficial** junto à seleção de igreja. Abrir o [mapa do Encontre uma Igreja](https://igrejas.adventistas.org/#mapa) em nova aba, mantendo o formulário do 7 Lives aberto e os dados preenchidos.
+
+O site oficial respondeu com `X-Frame-Options: SAMEORIGIN`, que impede sua incorporação por iframe no domínio do 7 Lives. O link serve para consulta. Ao voltar, a pessoa seleciona a igreja no catálogo local. O clique no mapa externo não transfere nome ou endereço ao portal. Reavaliar a incorporação e o retorno da seleção se a fonte oferecer integração autorizada.
