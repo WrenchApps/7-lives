@@ -125,6 +125,15 @@ Consultar primeiro o catálogo local no PostgreSQL. A importação sob demanda d
 
 ## 026 — Acesso ao mapa oficial de igrejas (planejado)
 
-Complementa a decisão 025. Oferecer a ação **Buscar no mapa oficial** junto à seleção de igreja. Abrir o [mapa do Encontre uma Igreja](https://igrejas.adventistas.org/#mapa) em nova aba, mantendo o formulário do 7 Lives aberto e os dados preenchidos.
+Complementa a decisão 025. Como alternativa temporária até a integração prevista na decisão 027, oferecer a ação **Buscar no mapa oficial** junto à seleção de igreja. Abrir o [mapa do Encontre uma Igreja](https://igrejas.adventistas.org/#mapa) em nova aba, mantendo o formulário do 7 Lives aberto e os dados preenchidos.
 
 O site oficial respondeu com `X-Frame-Options: SAMEORIGIN`, que impede sua incorporação por iframe no domínio do 7 Lives. O link serve para consulta. Ao voltar, a pessoa seleciona a igreja no catálogo local. O clique no mapa externo não transfere nome ou endereço ao portal. Reavaliar a incorporação e o retorno da seleção se a fonte oferecer integração autorizada.
+
+## 027 — Mapa integrado e catálogo compartilhado de igrejas (proposta para a entrega 028)
+
+Esta proposta substitui a prioridade original da decisão 026. A experiência preferida é pesquisar e selecionar a igreja dentro do 7 Lives. O link externo permanece como alternativa temporária.
+
+- **Catálogo compartilhado.** Criar o domínio `backend/business/churches/` em Go com PostgreSQL. O portal e o futuro aplicativo Android consultarão o mesmo catálogo por seus respectivos BFFs.
+- **Fonte oficial.** Investigar com a Divisão Sul-Americana (DSA) a disponibilidade de uma API ou exportação e a autorização para consultar, armazenar, atualizar e exibir os dados. A disponibilidade e as condições de uso ainda precisam ser confirmadas.
+- **Atualização.** Consultar primeiro a base local. Se a fonte autorizada permitir, importar sob demanda igrejas ausentes e sincronizar periodicamente os registros conforme a decisão 025. Se a fonte estiver indisponível, manter a pesquisa local.
+- **Mapa web.** Avaliar Leaflet com um provedor de mapas baseado em OpenStreetMap, respeitando as condições de uso e atribuição. Permitir pesquisar por nome ou cidade, localizar igrejas próximas com permissão da pessoa e selecionar um marcador para conferir nome e endereço antes de confirmar.

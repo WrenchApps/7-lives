@@ -62,4 +62,6 @@ Escopo desta entrega restrito ao portal e ao backend. Android fica para outro ci
 
 Conforme a [decisão 025](../../docs/decisoes.md), o campo livre de igreja dará lugar à seleção opcional de uma igreja do catálogo. O perfil guardará o ID interno da igreja. A pessoa poderá remover a seleção e alterações de nome ou endereço manterão o vínculo. A escolha permanece privada por padrão e não comprova membresia.
 
-Pela [decisão 026](../../docs/decisoes.md), **Buscar no mapa oficial** abrirá o [Encontre uma Igreja](https://igrejas.adventistas.org/#mapa) em nova aba. Ao retornar, a pessoa deverá encontrar o formulário preenchido como antes e poderá buscar e selecionar a igreja no catálogo local.
+A [proposta 027](../../docs/decisoes.md) prioriza a seleção no mapa do 7 Lives. A pessoa poderá buscar por nome ou cidade, abrir um marcador, conferir nome e endereço e confirmar a igreja no formulário. Se permitir o uso da localização, poderá buscar igrejas próximas. Recusar a permissão mantém a busca manual disponível.
+
+Como alternativa temporária da [decisão 026](../../docs/decisoes.md), **Buscar no mapa oficial** abrirá o [Encontre uma Igreja](https://igrejas.adventistas.org/#mapa) em nova aba. Ao retornar, a pessoa deverá encontrar o formulário preenchido como antes e poderá buscar e selecionar a igreja no catálogo local.
