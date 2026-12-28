@@ -29,7 +29,7 @@ func TestChallengeLifecycle(t *testing.T) {
 	ctx := context.Background()
 	var owner int64
 	must(db.QueryRow("INSERT INTO accounts(email,salt,digest) VALUES($1,'','') RETURNING id", rand.Text()+"@example.org").Scan(&owner))
-	defer db.Exec("DELETE FROM accounts WHERE id=$1", owner)
+	defer cleanupAccount(t, db, owner)
 	s := repositories.Store{DB: db}
 	join := usecases.Join{Store: s}
 	board := func(date string) usecases.Board {

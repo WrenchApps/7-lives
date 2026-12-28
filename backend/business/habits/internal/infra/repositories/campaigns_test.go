@@ -42,7 +42,9 @@ func TestCampaignPrivacy(t *testing.T) {
 		return id
 	}
 	host, one, two := account(), account(), account()
-	defer db.Exec("DELETE FROM accounts WHERE id IN ($1,$2,$3)", host, one, two)
+	defer cleanupAccount(t, db, host)
+	defer cleanupAccount(t, db, one)
+	defer cleanupAccount(t, db, two)
 	var id int64
 	must(db.QueryRow("INSERT INTO campaign_hosts(account_id,church,zone) VALUES($1,'Exemplo','America/Sao_Paulo') RETURNING id", host).Scan(&id))
 	defer db.Exec("DELETE FROM campaigns WHERE host_id=$1", id)

@@ -48,10 +48,20 @@ func (s Store) Range(ctx context.Context, account int64, start, end string) (dom
 }
 
 func (s Store) Create(ctx context.Context, account int64, date string, g domain.Goal) error {
-	_, err := s.DB.ExecContext(ctx, `
- WITH created AS (INSERT INTO habits(account_id,name,pillar,unit) VALUES($1,$2,$3,$4) RETURNING id)
+	// A session may have been resolved just before account removal.
+	result, err := s.DB.ExecContext(ctx, `
+ WITH created AS (
+ INSERT INTO habits(account_id,name,pillar,unit)
+ SELECT id,$2,$3,$4 FROM accounts WHERE id=$1 FOR KEY SHARE RETURNING id)
  INSERT INTO habit_targets(habit_id,starts_on,target) SELECT id,$5::date,$6 FROM created`,
 		account, g.Name, g.Pillar, g.Unit, date, g.Target)
+	if err != nil {
+		return err
+	}
+	n, err := result.RowsAffected()
+	if err == nil && n == 0 {
+		return domain.Unauthorized
+	}
 	return err
 }
 

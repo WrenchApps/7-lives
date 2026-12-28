@@ -27,7 +27,7 @@ func TestRoutine(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer db.Exec("DELETE FROM accounts WHERE id=$1", owner)
+	defer cleanupAccount(t, db, owner)
 	s := repositories.Store{DB: db}
 	ctx := context.Background()
 	const today = "2026-12-31"

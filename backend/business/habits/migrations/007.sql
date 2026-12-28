@@ -1,6 +1,6 @@
 CREATE TABLE IF NOT EXISTS campaign_hosts (
     id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    account_id bigint NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+    account_id bigint NOT NULL,
     church text NOT NULL,
     zone text NOT NULL,
     UNIQUE(account_id, church)
@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS campaigns (
 );
 CREATE TABLE IF NOT EXISTS campaign_members (
     invite text NOT NULL REFERENCES campaigns(invite) ON DELETE CASCADE,
-    account_id bigint NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+    account_id bigint NOT NULL,
     habit_id bigint NOT NULL REFERENCES habits(id) ON DELETE CASCADE,
     withdrawn_score integer,
     withdrew_before_start boolean NOT NULL DEFAULT false,

@@ -4,7 +4,7 @@ Execute `docker compose up -d --build` e cadastre uma conta fictícia organizado
 ```sql
 INSERT INTO campaign_hosts(account_id,church,zone)
 SELECT id,'Igreja Exemplo','America/Sao_Paulo' FROM accounts JOIN external_identities ON accounts.id=external_identities.account_id
-WHERE subject='SUBSTITUA_PELO_ID_DO_USUARIO_NO_KEYCLOAK' AND issuer='http://localhost:8080/realms/seven' ON CONFLICT DO NOTHING;
+WHERE subject='SUBSTITUA_PELO_ID_DO_USUARIO_NO_KEYCLOAK' AND issuer='http://localhost:8080/realms/seven' FOR KEY SHARE OF accounts ON CONFLICT DO NOTHING;
 ```
 
 Abra Desafios e escolha Coletivos. Publique uma campanha futura de cada tipo. Em outra sessão, confira o catálogo público e abra o link privado. Crie ou escolha um hábito compatível e confirme. Confira o total na conta organizadora e teste a saída. Execute `docker compose run --rm test-habits` e `docker compose run --rm --build e2e`.

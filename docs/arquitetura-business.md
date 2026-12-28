@@ -115,3 +115,9 @@ O bootstrap passa a implementação concreta a `createhabit.NewHandler`. Como o 
 Mantenha arquivos `*_test.go` junto da implementação. Teste as invariantes no domínio e use implementações em memória das interfaces nos testes do handler. No exemplo, verifique se uma entrada inválida impede a gravação, se uma falha de persistência retorna erro e se uma criação válida devolve o identificador.
 
 Cubra os repositórios e clientes com testes de integração. Verifique o mapeamento das entidades para o banco e a conversão dos DTOs de cada serviço externo.
+
+## Referências entre domínios
+
+Conforme a [decisão 024](decisoes.md), mantenha FKs internas. Para cada referência externa, documente a origem do identificador, a validação na escrita e o tratamento de remoção. Teste identificadores inválidos, acesso por outro titular e limpeza dos dados. Mantenha unicidade, campos obrigatórios e verificações locais.
+
+Avalie o plano das consultas representativas com `EXPLAIN (ANALYZE, BUFFERS)` em ambiente de teste. O comando executa a consulta. Confira índices existentes, inclusive os compostos que começam pela coluna consultada, antes de criar outros. Verifique o custo de exclusões em cascata com volumes realistas.
