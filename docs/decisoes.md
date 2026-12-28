@@ -108,3 +108,9 @@ Complementa a decisão 021. As mensagens de erro dos campos do Keycloak devem ap
 ## 023 — Seguidores e conexões
 
 A [011](../specs/011-conexoes/spec.md) complementa a decisão 018. A busca usa nome social e identificador. Perfis públicos permitem seguir imediatamente. Perfis privados podem habilitar pedidos pelo identificador exato e aprovar cada seguidor. O cartão compartilhado mantém a seleção da pessoa. Bloquear desfaz relações e pedidos nas duas direções. O feed continua na 012.
+
+## 024 — Integridade referencial por domínio
+
+Complementa as decisões 006 e 008. Manter chaves estrangeiras entre tabelas do mesmo domínio. Entre domínios independentes, usar identificadores lógicos e atribuir à aplicação a validação da referência e o tratamento da exclusão. Hoje a fronteira acompanha as aplicações de negócio em `backend/business/`. As tabelas sociais pertencem a Identidade e as campanhas pertencem a Hábitos.
+
+A migração 013 retira as três referências físicas de Hábitos para Identidade. O objetivo é reduzir o acoplamento do esquema. Não há ganho de desempenho medido. Escolher índices conforme as consultas, revisar o volume das exclusões em cascata e investigar gargalos com planos de execução antes de flexibilizar outras garantias.

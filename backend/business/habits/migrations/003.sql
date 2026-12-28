@@ -1,6 +1,6 @@
 CREATE TABLE IF NOT EXISTS habits (
     id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    account_id bigint NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+    account_id bigint NOT NULL,
     name varchar(100) NOT NULL,
     pillar text NOT NULL,
     unit text NOT NULL,
