@@ -22,3 +22,8 @@ Preparação e fundação antes das histórias. T003 e T004 podem avançar em pa
 - [x] T010 [US1] Validar OIDC no backend/business/identity e integrar web/src/App.tsx
 - [x] T011 [US2] Isolar identidades com o mesmo e-mail em backend/business/identity
 - [x] T012 [US3] Testar retorno, recuperação de sessão e saída em web/tests/access.spec.ts
+
+## Tema e entrada direta
+- [x] T013 [US4] Criar tema por cliente em keycloak/ e integrar ao compose.yaml
+- [x] T014 [US4] Iniciar OIDC automaticamente em web/src/App.tsx e preservar retorno
+- [x] T015 [US4] Validar layouts, falhas e sessão em web/tests/access.spec.ts

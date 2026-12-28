@@ -1,0 +1,177 @@
+@import "tailwindcss" source("./");
+:root {
+  font-family: "DM Sans Variable", sans-serif;
+  background: #fffefa;
+  color: #163e36;
+}
+main {
+  display: grid;
+  grid-template-columns: 48% minmax(0, 1fr);
+  padding: 16px;
+  min-height: 100svh;
+}
+aside {
+  background: #d8eddf url(./vale.svg) center bottom/cover no-repeat;
+  border-radius: 26px;
+  padding: clamp(28px, 4vw, 72px);
+}
+.brand {
+  background: #196553;
+  color: white;
+  border-radius: 50% 50% 50% 12%;
+  padding: 9px;
+}
+aside p,
+h1 {
+  font:
+    500 clamp(30px, 3.2vw, 58px)/1.23 Lora,
+    serif;
+  letter-spacing: -0.045em;
+}
+aside p {
+  margin-top: 10vh;
+}
+article {
+  display: grid;
+  place-items: center;
+  padding: 40px 7%;
+  overflow-wrap: anywhere;
+}
+.kcLoginClass {
+  width: min(100%, 398px);
+  min-width: 0;
+}
+#kc-header,
+#kc-locale {
+  display: none;
+}
+h1 {
+  font-size: clamp(28px, 3vw, 40px);
+  margin-bottom: 24px;
+}
+label {
+  display: block;
+  font-size: 0.93rem;
+  font-weight: 650;
+  margin: 16px 0 7px;
+}
+input:not([type="checkbox"], [type="radio"], [type="hidden"]),
+select,
+textarea {
+  background: white;
+  border: 1px solid #a6bfb4;
+  border-radius: 12px;
+  padding: 13px;
+  width: 100%;
+  color: inherit;
+}
+input[type="submit"],
+button[type="submit"] {
+  width: 100%;
+  background: #196553 !important;
+  color: white !important;
+  font-weight: 700;
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 22px;
+  cursor: pointer;
+}
+input[type="submit"]:hover {
+  background: #104b3e !important;
+}
+a {
+  color: #14624e;
+  font-weight: 650;
+  text-underline-offset: 4px;
+}
+a:hover {
+  text-decoration: underline;
+}
+:focus-visible {
+  outline: 3px solid #35826b;
+  outline-offset: 3px;
+}
+.kcInputGroup {
+  position: relative;
+}
+.kcInputGroup button {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 46px;
+  cursor: pointer;
+}
+.kcInputGroup input {
+  padding-right: 48px !important;
+}
+.kcInputGroup button::after {
+  content: "";
+  display: block;
+  margin: auto;
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  mask: url("./eye.svg") center/contain no-repeat;
+}
+.kcFormSettingClass {
+  text-align: right;
+  font-size: 0.91rem;
+  margin-top: 12px;
+}
+#kc-info,
+.kcAlertClass,
+.instruction,
+#kc-registration,
+#kc-info-message {
+  margin-top: 22px;
+  color: #536961;
+}
+#kc-registration {
+  text-align: center;
+}
+.kcInputErrorMessageClass,
+.alert-error,
+.kcAlertClass.alert-error {
+  color: #a13424;
+  font-size: 0.94rem;
+}
+.required {
+  color: #a13424;
+}
+main[data-layout="android"] {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 470px;
+  margin: auto;
+  padding: 24px;
+}
+[data-layout="android"] aside {
+  background: none;
+  padding: 0 0 32px;
+}
+[data-layout="android"] article {
+  display: block;
+  padding: 0;
+}
+[data-layout="android"] input {
+  min-height: 52px;
+}
+@media (max-width: 760px) {
+  main[data-layout="web"] {
+    display: block;
+    padding: 12px;
+  }
+  aside {
+    padding: 24px;
+    background-position: center 64%;
+    min-height: 146px;
+  }
+  aside p {
+    display: none;
+  }
+  article {
+    padding: 36px 12px;
+  }
+}

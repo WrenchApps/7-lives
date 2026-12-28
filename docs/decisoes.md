@@ -94,3 +94,9 @@ O portal usa o Keycloak e o Android seguirá o mesmo provedor. A autenticação 
 ## 020 — Login com Google planejado
 
 Oferecer o Google como opção de entrada por meio do Keycloak. Portal e Android continuarão usando o mesmo emissor. A ativação futura exige configurar o cliente OAuth no Google, cadastrar o retorno do provedor e fornecer as credenciais ao Keycloak fora do repositório.
+
+## 021 — Entrada direta e tema por cliente
+
+O portal inicia a autenticação no Keycloak quando a sessão está ausente ou expirada e após a saída. O destino original é preservado durante o login. Falhas permitem uma nova tentativa manual para evitar redirecionamentos em ciclo.
+
+O projeto `keycloak/` usa Keycloakify, React, TypeScript, Vite e Tailwind. O mesmo tema no realm seven compartilha formulários e escolhe a apresentação pelo cliente informado pelo Keycloak. O seven-web é responsivo até no celular. O seven-android usa um layout compacto. O identificador do cliente serve para apresentação e não concede permissões.

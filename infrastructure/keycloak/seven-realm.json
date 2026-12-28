@@ -14,8 +14,7 @@
   "passwordPolicy": "length(6) and maxLength(128) and lowerCase(1) and upperCase(1) and specialChars(1)",
   "internationalizationEnabled": true,
   "supportedLocales": [
-    "pt-BR",
-    "en"
+    "pt-BR"
   ],
   "defaultLocale": "pt-BR",
   "smtpServer": {
@@ -51,6 +50,22 @@
         "web-origins",
         "acr"
       ]
+    },
+    {
+      "clientId": "seven-android",
+      "name": "7 Lives Android",
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "implicitFlowEnabled": false,
+      "redirectUris": [
+        "org.sevenlives.android:/oauth2redirect"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
     }
-  ]
+  ],
+  "loginTheme": "seven"
 }

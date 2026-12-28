@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { ArrowRight, Leaf, LogOut, ShieldCheck } from "lucide-react";
+import { Leaf, LogOut } from "lucide-react";
 import "@fontsource-variable/dm-sans";
 import "@fontsource/lora/500.css";
 import "./style.css";
@@ -27,7 +27,7 @@ function Brand() {
   );
 }
 
-function App({ message }: { message: string }) {
+function App({ message, callback }: { message: string; callback: boolean }) {
   const [route, setRoute] = useState(location.hash);
   useEffect(() => {
     const navigate = () => setRoute(location.hash);
@@ -38,7 +38,8 @@ function App({ message }: { message: string }) {
   const [session, setSession] = useState<Session>();
   const [busy, setBusy] = useState(true);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [notice, setNotice] = useState(message);
+  const redirecting = useRef(false);
+  const awaitingSession = useRef(callback);
   const generation = useRef(0);
 
   async function refresh() {
@@ -51,6 +52,13 @@ function App({ message }: { message: string }) {
         : undefined;
       if (ticket === generation.current) {
         setSession(current);
+        if (!current) {
+          if (!awaitingSession.current) return void enter();
+          if (!message)
+            setErrors({
+              form: "Não foi possível iniciar a sessão. Verifique se os cookies estão habilitados.",
+            });
+        } else awaitingSession.current = false;
         if (current)
           document.getElementById("private")?.removeAttribute("hidden");
       }
@@ -92,26 +100,30 @@ function App({ message }: { message: string }) {
     const timer = window.setTimeout(
       () => {
         setSession(undefined);
-        setNotice("Sua sessão expirou. Entre novamente.");
+        void enter();
       },
       Date.parse(session.expiresAt) - Date.now(),
     );
     return () => clearTimeout(timer);
   }, [session]);
 
-  async function enter(register: boolean) {
+  async function enter() {
+    if (redirecting.current) return;
+    redirecting.current = true;
+    generation.current++;
     setBusy(true);
     setErrors({});
     try {
       const res = await fetch("/api/auth/start", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ register }),
+        body: JSON.stringify({ register: false }),
       });
       if (!res.ok) throw Error();
       sessionStorage.setItem("returnTo", location.hash);
-      location.assign((await res.json()).url);
+      location.replace((await res.json()).url);
     } catch {
+      redirecting.current = false;
       setErrors({ form: unavailable });
       setBusy(false);
     }
@@ -124,8 +136,8 @@ function App({ message }: { message: string }) {
       const response = await fetch("/api/logout", { method: "POST" });
       if (!response.ok && response.status !== 401) throw Error();
       setSession(undefined);
-      if (response.ok) location.assign((await response.json()).url);
-      setNotice("Você saiu da sua conta.");
+      if (response.ok) location.replace((await response.json()).url);
+      else void enter();
     } catch {
       setErrors({ form: "Não foi possível sair. Tente novamente." });
     } finally {
@@ -152,7 +164,7 @@ function App({ message }: { message: string }) {
   const assessmentProps = {
     onExpired: () => {
       setSession(undefined);
-      setNotice("Sua sessão expirou. Entre novamente.");
+      void enter();
     },
     onResolved: () =>
       setSession((current) =>
@@ -227,54 +239,25 @@ function App({ message }: { message: string }) {
       </div>
     );
 
+  if (busy || (!message && !errors.form)) return null;
   return (
-    <main>
-      <aside>
+    <article>
+      <section>
         <Brand />
-        <div className="message">
-          <p>
-            Pequenos hábitos.
-            <br />
-            Uma vida em equilíbrio.
-          </p>
-        </div>
-      </aside>
-      <article>
-        <section>
-          <h1>Boas-vindas!</h1>
-          <p className="subtitle">
-            Entre para acompanhar seus hábitos e suas conquistas.
-          </p>
-          {notice && <p role="status">{notice}</p>}
-          {errors.form && (
-            <p role="alert" className="error">
-              {errors.form}
-            </p>
-          )}
-          <button
-            className="primary"
-            disabled={busy}
-            onClick={() => void enter(false)}
-          >
-            Entrar <ArrowRight size={19} />
-          </button>
-          <p className="switch">
-            Ainda não tem uma conta?{" "}
-            <button disabled={busy} onClick={() => void enter(true)}>
-              Criar conta
-            </button>
-          </p>
-        </section>
-        <footer>
-          <ShieldCheck size={17} /> Acesso privado · 7 Lives
-        </footer>
-      </article>
-    </main>
+        <p role="alert" className="error">
+          {errors.form || message}
+        </p>
+        <button className="primary" onClick={() => void enter()}>
+          Tentar novamente
+        </button>
+      </section>
+    </article>
   );
 }
 
+const callback = location.pathname === "/auth/callback";
 void completeLogin().then((message) =>
   createRoot(document.getElementById("root")!).render(
-    <App message={message} />,
+    <App message={message} callback={callback} />,
   ),
 );

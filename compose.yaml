@@ -25,7 +25,7 @@ services:
     image: axllent/mailpit:v1.27.8
     ports: ["127.0.0.1:8025:8025"]
   keycloak:
-    image: quay.io/keycloak/keycloak:26.8.4
+    build: ./keycloak
     command: ["start-dev", "--import-realm"]
     ports: ["127.0.0.1:8080:8080"]
     environment:

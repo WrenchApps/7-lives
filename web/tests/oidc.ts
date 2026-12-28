@@ -7,7 +7,7 @@ export async function signup(
   destination = url,
 ) {
   await page.goto(destination);
-  await page.getByRole("button", { name: "Criar conta" }).click();
+  await page.locator("#kc-registration a").click();
   await page.locator("#email").fill(email);
   for (const id of ["firstName", "lastName"])
     if (await page.locator("#" + id).count())
@@ -43,7 +43,6 @@ export async function signin(
   secret = password,
 ) {
   await page.goto(destination);
-  await page.getByRole("button", { name: "Entrar" }).click();
   await page.locator("#username").fill(email);
   await page.locator("#password").fill(secret);
   await page.keyboard.press("Enter");
@@ -52,5 +51,5 @@ export async function signin(
 export async function signout(page: Page) {
   await page.getByRole("button", { name: "Sair", exact: true }).click();
   await page.locator("#kc-logout").click();
-  await expect(page.getByRole("button", { name: "Entrar" })).toBeVisible();
+  await expect(page.locator("#username")).toBeVisible();
 }
