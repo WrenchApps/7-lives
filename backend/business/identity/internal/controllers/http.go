@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"seven/identity/internal/domain"
 	"seven/identity/internal/usecases/assessment"
+	"seven/identity/internal/usecases/connections"
 	"seven/identity/internal/usecases/federation"
 	"seven/identity/internal/usecases/getprofile"
 	"seven/identity/internal/usecases/logout"
@@ -15,6 +16,8 @@ import (
 )
 
 type API struct {
+	Contacts          connections.List
+	ChangeContact     connections.Change
 	Social            social.Get
 	Visit             social.Visit
 	SaveSocial        social.Save
@@ -95,6 +98,20 @@ func (a API) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			break
 		}
 		result, err = a.ConfirmAssessment.Execute(ctx, token, input.Answers)
+	case "POST /social/connections":
+		var input struct{ List, Query string }
+		if !decode(w, r, &input, 1024) {
+			err = domain.Invalid
+			break
+		}
+		result, err = a.Contacts.Execute(ctx, token, input.List, input.Query)
+	case "POST /social/change":
+		var input struct{ Action, Handle string }
+		if !decode(w, r, &input, 1024) {
+			err = domain.Invalid
+			break
+		}
+		err = a.ChangeContact.Execute(ctx, token, input.Action, input.Handle)
 	case "GET /social":
 		result, err = a.Social.Execute(ctx, token)
 	case "POST /social/view":

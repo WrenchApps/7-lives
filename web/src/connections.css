@@ -1,0 +1,110 @@
+.connections {
+  max-width: 880px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.connections a,
+.connections-link,
+.connections li span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #196553;
+  font-weight: 650;
+}
+.connections-link {
+  margin-bottom: 18px;
+}
+.connections h1 {
+  margin: 16px 0 10px;
+}
+.connections p,
+.connections small {
+  color: #50685f;
+  line-height: 1.55;
+}
+.connection-tabs,
+.connection-actions,
+.connections li,
+.connection-panel form > div {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.connection-tabs {
+  margin: 24px 0 16px;
+}
+.connections button:not(.primary) {
+  background: #e9f4ed;
+  color: #185a49;
+  padding: 10px 14px;
+  border-radius: 22px;
+  font-weight: 650;
+  font-size: 0.9rem;
+}
+.connections button[aria-pressed="true"],
+.connections button:not(.primary):hover {
+  color: white;
+  background: #196553;
+}
+.connection-panel {
+  background: white;
+  border: 1px solid #d9e6dc;
+  border-radius: 20px;
+  padding: clamp(16px, 4vw, 28px);
+}
+.connection-panel label {
+  margin-top: 0;
+}
+.connection-panel input {
+  flex: 1;
+  min-width: min(220px, 100%);
+}
+.connection-panel .primary {
+  margin: 0;
+  width: auto;
+  padding-inline: 18px;
+}
+.connection-panel small {
+  display: block;
+  margin-top: 10px;
+}
+.connections li {
+  justify-content: space-between;
+  border-top: 1px solid #d9e6dc;
+  padding: 16px 0;
+}
+.connections li > div {
+  min-width: 0;
+}
+.connections li a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.connection-actions button:last-child:not(:only-child) {
+  color: #953623;
+  background: #fff1ed;
+}
+.connection-empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 32px 0;
+  color: #50685f;
+}
+.connection-panel p:not(:empty) {
+  margin: 16px 0;
+}
+.connection-panel [role="alert"] {
+  color: #953623;
+}
+@media (max-width: 520px) {
+  .connection-panel .primary {
+    width: 100%;
+  }
+  .connections button:not(.primary) {
+    padding: 10px;
+    font-size: 0.84rem;
+  }
+}

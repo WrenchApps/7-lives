@@ -104,3 +104,7 @@ O projeto `keycloak/` usa Keycloakify, React, TypeScript, Vite e Tailwind. O mes
 ## 022 — Mensagens de validação e conclusão do cadastro (planejado)
 
 Complementa a decisão 021. As mensagens de erro dos campos do Keycloak devem aparecer em português do Brasil. Ao concluir o cadastro, a pessoa deve poder abrir a página inicial do 7 Lives por um link explícito.
+
+## 023 — Seguidores e conexões
+
+A [011](../specs/011-conexoes/spec.md) complementa a decisão 018. A busca usa nome social e identificador. Perfis públicos permitem seguir imediatamente. Perfis privados podem habilitar pedidos pelo identificador exato e aprovar cada seguidor. O cartão compartilhado mantém a seleção da pessoa. Bloquear desfaz relações e pedidos nas duas direções. O feed continua na 012.

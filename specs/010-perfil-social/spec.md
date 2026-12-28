@@ -19,11 +19,11 @@ Ao salvar como público, recebo um link para outras contas do 7 Lives. O link pr
 - FR-001 Não criar perfil automaticamente. Um por conta. Identificador de 3 a 24 letras latinas sem acento, números ou sublinhados, sem distinguir maiúsculas. Nome de 1 a 60 caracteres, bio até 240 e igreja até 120. Impedir duplicatas inclusive em gravações concorrentes.
 - FR-002 Iniciar privado com campos opcionais vazios. Permitir substituir e remover a foto. Não importar dados pessoais implicitamente. A edição social não altera o perfil pessoal.
 - FR-003 Exibir somente os campos sociais escolhidos. Nunca expor e-mail, nascimento, distrito, avaliações, rotina, XP, histórico ou medalhas não selecionadas. Conferir conquistas ao salvar. Atualizar os destaques compartilhados somente ao salvar o perfil novamente.
-- FR-004 Exigir sessão para visitas. A visibilidade pública alcança outras contas. O link não concede acesso a perfis privados. O titular pode revisar e revogar a publicação.
+- FR-004 Exigir sessão para visitas. A visibilidade pública alcança outras contas. O link por si só não concede acesso a perfis privados. A [011](../011-conexoes/spec.md) permite autorizar seguidores e bloqueia visitas nos dois sentidos. O titular pode revisar e revogar a publicação.
 - FR-005 Tratar identificador ocupado, foto inválida, sessão expirada e falhas de rede. Manter o formulário disponível para correções.
 
 ## Entidades e dependências
-Identidade social, visibilidade e destaques voluntários. Usa as entregas 001, 002, 008 e 009. Portal e backend neste ciclo. Seguidores, feed, busca, Android e moderação ficam para ciclos posteriores.
+Identidade social, visibilidade e destaques voluntários. Usa as entregas 001, 002, 008 e 009. Portal e backend neste ciclo. Seguidores e busca fazem parte da 011. Feed, Android e moderação ficam para ciclos posteriores.
 
 ## Critérios de sucesso
 - SC-001 Duas contas disputando o mesmo identificador resultam em um único titular.

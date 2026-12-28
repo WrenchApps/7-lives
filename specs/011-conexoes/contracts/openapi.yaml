@@ -1,0 +1,63 @@
+openapi: 3.0.3
+info: {title: Conexões do 7 Lives, version: 1.0.0}
+security: [{session: []}]
+paths:
+  /api/social/connections:
+    post:
+      summary: Buscar perfis ou consultar uma lista da conta autenticada
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [list]
+              properties:
+                list: {type: string, enum: [search, followers, following, incoming, sent, blocked]}
+                query: {type: string, description: Obrigatório em search com 2 a 60 caracteres sem o @ inicial. Vazio nas demais listas.}
+      responses:
+        '200':
+          description: Contatos ordenados por identificador. Busca limitada a 30 com correspondência exata primeiro.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  additionalProperties: false
+                  required: [name, handle, public, following, pending]
+                  properties:
+                    name: {type: string}
+                    handle: {type: string}
+                    public: {type: boolean}
+                    following: {type: boolean}
+                    pending: {type: boolean, description: Pedido enviado pela conta autenticada}
+        '400': {description: Consulta inválida}
+        '401': {description: Sessão inválida}
+        '404': {description: Perfil social próprio ausente}
+  /api/social/change:
+    post:
+      summary: Alterar uma conexão da conta autenticada
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [action, handle]
+              properties:
+                action:
+                  type: string
+                  enum: [follow, unfollow, accept, decline, remove, block, unblock]
+                  description: follow solicita acesso a perfil privado e unfollow também cancela um pedido enviado.
+                handle: {type: string, pattern: '^[a-zA-Z0-9_]{3,24}$'}
+      responses:
+        '200': {description: Alteração concluída}
+        '400': {description: Ação ou identificador inválido}
+        '401': {description: Sessão inválida}
+        '404': {description: Perfil ou conexão indisponível}
+components:
+  securitySchemes:
+    session: {type: apiKey, in: cookie, name: seven_session}

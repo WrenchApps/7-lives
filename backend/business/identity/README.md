@@ -5,3 +5,5 @@ O serviço atende exclusivamente ao BFF. A inicialização em cmd/api conecta as
 Veja o [contrato de acesso](../../../specs/001-acesso/contracts/openapi.yaml), o [contrato de perfil](../../../specs/002-perfil/contracts/openapi.yaml) e o [guia de testes](../../../specs/001-acesso/quickstart.md).
 
 O [perfil social](../../../specs/010-perfil-social/spec.md) usa a migração 010 e o [contrato do BFF web](../../../specs/010-perfil-social/contracts/openapi.yaml). Configure HABITS_URL com a URL interna do serviço de hábitos para verificar os destaques durante a gravação. O Compose fornece esse valor. Ocultar e remover o cartão não dependem desse serviço. A visita exige uma sessão válida.
+
+As [conexões](../../../specs/011-conexoes/contracts/openapi.yaml) usam a migração 012. A consulta de cartão também exige essa migração para conferir bloqueios e seguidores aprovados.

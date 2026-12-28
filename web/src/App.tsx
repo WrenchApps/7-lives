@@ -6,6 +6,7 @@ import "@fontsource/lora/500.css";
 import "./style.css";
 import { Profile } from "./Profile";
 import { Rewards } from "./Rewards";
+import { Connections } from "./Connections";
 import { Social } from "./Social";
 import { Today } from "./Today";
 import { Campaigns } from "./Campaigns";
@@ -146,21 +147,23 @@ function App({ message, callback }: { message: string; callback: boolean }) {
   }
 
   const Screen =
-    route === "#social" || route.startsWith("#@")
-      ? Social
-      : route === "#perfil"
-        ? Profile
-        : route === "#conquistas" || route === "#arvore"
-          ? Rewards
-          : route === "#historico"
-            ? History
-            : route === "#avaliacao"
-              ? Assessment
-              : route === "#coletivos" || route.startsWith("#coletivos/")
-                ? Campaigns
-                : route === "#desafios"
-                  ? Challenges
-                  : Today;
+    route === "#conexoes" || route.startsWith("#conexoes/")
+      ? Connections
+      : route === "#social" || route.startsWith("#@")
+        ? Social
+        : route === "#perfil"
+          ? Profile
+          : route === "#conquistas" || route === "#arvore"
+            ? Rewards
+            : route === "#historico"
+              ? History
+              : route === "#avaliacao"
+                ? Assessment
+                : route === "#coletivos" || route.startsWith("#coletivos/")
+                  ? Campaigns
+                  : route === "#desafios"
+                    ? Challenges
+                    : Today;
   const assessmentProps = {
     onExpired: () => {
       setSession(undefined);
@@ -212,7 +215,11 @@ function App({ message, callback }: { message: string; callback: boolean }) {
             <a
               href="#perfil"
               aria-current={
-                Screen === Profile || Screen === Social ? "page" : undefined
+                Screen === Profile ||
+                Screen === Social ||
+                Screen === Connections
+                  ? "page"
+                  : undefined
               }
             >
               Perfil
