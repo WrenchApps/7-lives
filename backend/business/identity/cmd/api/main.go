@@ -10,6 +10,7 @@ import (
 	"seven/identity/internal/infra/clients"
 	"seven/identity/internal/infra/repositories"
 	"seven/identity/internal/usecases/assessment"
+	"seven/identity/internal/usecases/connections"
 	"seven/identity/internal/usecases/federation"
 	"seven/identity/internal/usecases/getprofile"
 	"seven/identity/internal/usecases/logout"
@@ -39,6 +40,7 @@ func main() {
 	}
 	provider := clients.NewKeycloak(issuer, internal, portal)
 	api := controllers.API{
+		Contacts: connections.List{Store: s}, ChangeContact: connections.Change{Store: s},
 		Social: social.Get{Store: s}, Visit: social.Visit{Store: s}, HideSocial: social.Hide{Store: s}, RemoveSocial: social.Remove{Store: s},
 		SaveSocial:    social.Save{Store: s, Rewards: clients.Habits{Client: &http.Client{Timeout: 5 * time.Second}, URL: os.Getenv("HABITS_URL")}},
 		GetAssessment: assessment.Get{Store: s}, ConfirmAssessment: assessment.Confirm{Store: s}, DismissAssessment: assessment.Dismiss{Store: s},

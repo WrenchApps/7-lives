@@ -16,6 +16,7 @@ Cada especificação cobre a jornada no portal, o BFF web e as regras de negóci
 | Fase 4 | [008 — Gamificação pessoal](008-gamificacao/spec.md) | [Revisão](008-gamificacao/checklists/requirements.md) |
 | Fase 4 | [009 — Árvore da Vida](009-arvore-da-vida/spec.md) | [Revisão](009-arvore-da-vida/checklists/requirements.md) |
 | Fase 5 | [010 — Perfil social](010-perfil-social/spec.md) | [Revisão](010-perfil-social/checklists/requirements.md) |
+| Fase 5 | [011 — Seguidores e conexões](011-conexoes/spec.md) | [Revisão](011-conexoes/checklists/requirements.md) |
 
 Comece pelo acesso. Perfil e hábitos podem avançar em paralelo depois dele. O histórico usa os registros de hábitos. A avaliação é opcional e independe dos desafios.
 

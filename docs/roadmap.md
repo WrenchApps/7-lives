@@ -1,6 +1,6 @@
 # Plano de evolução do 7 Lives
 
-As [entregas 001 a 007](../specs/README.md) já estão na branch principal. As próximas fases reúnem as duas propostas de produto. A numeração e a ordem são sugestões para discussão. A prioridade confirmada é iniciar pela gamificação e depois pela Árvore da Vida. Os números identificam propostas. Incluir bloqueio, denúncia e moderação antes de liberar o feed ao público.
+As [entregas 001 a 010](../specs/README.md) já estão na branch principal. A [011](../specs/011-conexoes/spec.md) inclui bloqueios. Denúncias e moderação devem estar disponíveis antes de liberar o feed ao público. A ordem das próximas entregas é uma proposta para discussão.
 
 ## Fase 4 — Gamificação e evolução visual
 
@@ -14,7 +14,7 @@ As [entregas 001 a 007](../specs/README.md) já estão na branch principal. As p
 | Nº | Funcionalidade | Primeira entrega proposta |
 | --- | --- | --- |
 | 010 | Perfil social | Escolher foto, nome de usuário, biografia e visibilidade. Mostrar igreja e pilares favoritos apenas por escolha explícita. |
-| 011 | Seguidores e conexões | Seguir, aceitar ou recusar pedidos em perfis privados e remover seguidores. |
+| 011 | Seguidores e conexões | Buscar pessoas, seguir, gerenciar pedidos privados, remover seguidores e bloquear ou desbloquear contas. |
 | 012 | Feed e publicações | Publicar textos e fotos com público escolhido. Ver em ordem cronológica as publicações permitidas das contas seguidas. |
 | 013 | Interações | Curtir, incentivar, comentar, sinalizar apoio em oração, salvar e compartilhar respeitando o público original. |
 | 014 | Central de notificações | Reunir solicitações, interações e convites, com controle por categoria. |
@@ -24,7 +24,7 @@ As [entregas 001 a 007](../specs/README.md) já estão na branch principal. As p
 
 | Nº | Funcionalidade | Primeira entrega proposta |
 | --- | --- | --- |
-| 016 | Bloqueio, denúncias e moderação | Bloquear contatos, denunciar perfis e conteúdo e permitir que moderadores analisem denúncias. |
+| 016 | Denúncias e moderação | Denunciar perfis e conteúdo e permitir que moderadores analisem denúncias. |
 | 017 | Lembretes personalizados | Escolher horários para hábitos, oração, descanso, início de desafios e resumo semanal. |
 | 018 | Painel de evolução pessoal | Comparar meses e avaliações dos oito pilares, visualizar consistência no calendário e rever conquistas. |
 | 019 | Planejamento semanal | Escolher em quais dias cumprir cada hábito e considerar esses dias nas metas e sequências. |

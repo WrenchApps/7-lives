@@ -17,27 +17,32 @@ var handlePattern = regexp.MustCompile("^[a-z0-9_]{3,24}$")
 
 // Only fields explicitly chosen for the social card may cross this boundary.
 type SocialCard struct {
-	Handle  string   `json:"handle"`
-	Name    string   `json:"name"`
-	Bio     string   `json:"bio"`
-	Photo   string   `json:"photo"`
-	Church  string   `json:"church"`
-	Pillars []string `json:"pillars"`
-	Badges  []string `json:"badges"`
-	Level   int      `json:"level"`
-	Tree    int      `json:"tree"`
-	Public  bool     `json:"public"`
+	Handle   string   `json:"handle"`
+	Name     string   `json:"name"`
+	Bio      string   `json:"bio"`
+	Photo    string   `json:"photo"`
+	Church   string   `json:"church"`
+	Pillars  []string `json:"pillars"`
+	Badges   []string `json:"badges"`
+	Level    int      `json:"level"`
+	Tree     int      `json:"tree"`
+	Requests bool     `json:"requests,omitempty"`
+	Public   bool     `json:"public"`
 }
 type Highlights struct {
 	Level  int
 	Earned []string
 }
 
+func ValidHandle(s string) bool       { return handlePattern.MatchString(s) }
 func NormalizeHandle(s string) string { return strings.ToLower(strings.TrimSpace(s)) }
 
 func (c *SocialCard) Validate() error {
 	c.Handle = NormalizeHandle(c.Handle)
-	if !handlePattern.MatchString(c.Handle) {
+	if c.Public {
+		c.Requests = false
+	}
+	if !ValidHandle(c.Handle) {
 		return Invalid
 	}
 	for field, limit := range map[*string]int{&c.Name: 60, &c.Bio: 240, &c.Church: 120} {

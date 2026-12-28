@@ -48,7 +48,7 @@ paths:
         '401': {$ref: '#/components/responses/Unauthorized'}
   /api/social/view:
     post:
-      summary: Consultar um cartão publicado no 7 Lives
+      summary: Consultar cartão público ou privado autorizado para o seguidor
       requestBody:
         required: true
         content:
@@ -63,7 +63,7 @@ paths:
         '200': {$ref: '#/components/responses/Profile'}
         '400': {description: Entrada inválida}
         '401': {$ref: '#/components/responses/Unauthorized'}
-        '404': {description: Perfil privado ou inexistente}
+        '404': {description: Perfil indisponível para esta conta ou inexistente}
 components:
   securitySchemes:
     session: {type: apiKey, in: cookie, name: seven_session}
@@ -98,3 +98,4 @@ components:
         level: {type: integer, minimum: 0, maximum: 7, description: Nível escolhido ou zero para ocultar}
         tree: {type: integer, minimum: 0, maximum: 7, description: Fase da ilustração ou zero para ocultar}
         public: {type: boolean, default: false}
+        requests: {type: boolean, default: false, description: Permitir pedidos pelo identificador exato quando privado. Ignorado se público.}

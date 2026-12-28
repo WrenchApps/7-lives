@@ -25,6 +25,7 @@ type Card = {
   level: number;
   tree: number;
   public: boolean;
+  requests?: boolean;
 };
 type Rewards = {
   level: number;
@@ -257,8 +258,8 @@ export function Social({ onExpired }: { onExpired: () => void }) {
         return;
       }
       if (action === "hide") {
-        setSaved((prev) => prev && { ...prev, public: false });
-        setDraft({ ...draft, public: false });
+        setSaved((prev) => prev && { ...prev, public: false, requests: false });
+        setDraft({ ...draft, public: false, requests: false });
         setNotice("Perfil privado. O link está desativado.");
         return;
       }
@@ -301,6 +302,7 @@ export function Social({ onExpired }: { onExpired: () => void }) {
           Voltar para Hoje
         </a>
         <ProfileCard card={draft} />
+        <a href={"#conexoes/" + draft.handle}>Gerenciar conexão</a>
       </div>
     );
   const options = Array.from(new Set([...earned, ...draft.badges]));
@@ -331,6 +333,11 @@ export function Social({ onExpired }: { onExpired: () => void }) {
           )}
         </span>
       </div>
+      {saved && (
+        <a className="connections-link" href="#conexoes">
+          Conexões e pedidos →
+        </a>
+      )}
       <div className="social-layout">
         <form
           onSubmit={(e) => {
@@ -533,11 +540,28 @@ export function Social({ onExpired }: { onExpired: () => void }) {
             </label>
             <p>
               {draft.public
-                ? "Qualquer pessoa com conta no 7 Lives e o link poderá ver o cartão da prévia."
+                ? "Seu cartão ficará acessível por link e na busca pelo nome ou @usuário."
                 : saved?.public
-                  ? "O perfil continua público até você salvar ou escolher Tornar privado agora."
-                  : "Somente você pode ver este perfil. O link fica indisponível."}
+                  ? "Ao tornar privado, você remove seguidores e pedidos anteriores."
+                  : "Somente seguidores aprovados podem ver o cartão privado."}
             </p>
+            {!draft.public && (
+              <>
+                <label className="social-check">
+                  <input
+                    type="checkbox"
+                    checked={!!draft.requests}
+                    onChange={(e) => update({ requests: e.target.checked })}
+                  />
+                  Receber pedidos de seguidores
+                </label>
+                <p>
+                  Quem buscar seu @usuário exato verá seu nome social e poderá
+                  pedir acesso ao cartão. Desativar esta opção remove seus
+                  seguidores e pedidos recebidos.
+                </p>
+              </>
+            )}
             {warning}
             {notice && <p role="status">{notice}</p>}
             <button className="primary" type="submit">
