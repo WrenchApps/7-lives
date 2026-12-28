@@ -100,3 +100,7 @@ Oferecer o Google como opção de entrada por meio do Keycloak. Portal e Android
 O portal inicia a autenticação no Keycloak quando a sessão está ausente ou expirada e após a saída. O destino original é preservado durante o login. Falhas permitem uma nova tentativa manual para evitar redirecionamentos em ciclo.
 
 O projeto `keycloak/` usa Keycloakify, React, TypeScript, Vite e Tailwind. O mesmo tema no realm seven compartilha formulários e escolhe a apresentação pelo cliente informado pelo Keycloak. O seven-web é responsivo até no celular. O seven-android usa um layout compacto. O identificador do cliente serve para apresentação e não concede permissões.
+
+## 022 — Mensagens de validação e conclusão do cadastro (planejado)
+
+Complementa a decisão 021. As mensagens de erro dos campos do Keycloak devem aparecer em português do Brasil. Ao concluir o cadastro, a pessoa deve poder abrir a página inicial do 7 Lives por um link explícito.

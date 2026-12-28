@@ -27,3 +27,7 @@ Preparação e fundação antes das histórias. T003 e T004 podem avançar em pa
 - [x] T013 [US4] Criar tema por cliente em keycloak/ e integrar ao compose.yaml
 - [x] T014 [US4] Iniciar OIDC automaticamente em web/src/App.tsx e preservar retorno
 - [x] T015 [US4] Validar layouts, falhas e sessão em web/tests/access.spec.ts
+
+## Validação e conclusão do cadastro
+- [ ] T016 [US5] Corrigir as mensagens de erro dos campos do Keycloak que ainda aparecem em inglês e testar a validação em pt-BR.
+- [ ] T017 [US5] Incluir o link **Ir para a página inicial do 7 Lives** na tela de conclusão do cadastro e testar o destino.
