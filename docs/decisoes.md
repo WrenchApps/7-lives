@@ -114,3 +114,11 @@ A [011](../specs/011-conexoes/spec.md) complementa a decisão 018. A busca usa n
 Complementa as decisões 006 e 008. Manter chaves estrangeiras entre tabelas do mesmo domínio. Entre domínios independentes, usar identificadores lógicos e atribuir à aplicação a validação da referência e o tratamento da exclusão. Hoje a fronteira acompanha as aplicações de negócio em `backend/business/`. As tabelas sociais pertencem a Identidade e as campanhas pertencem a Hábitos.
 
 A migração 013 retira as três referências físicas de Hábitos para Identidade. O objetivo é reduzir o acoplamento do esquema. Não há ganho de desempenho medido. Escolher índices conforme as consultas, revisar o volume das exclusões em cascata e investigar gargalos com planos de execução antes de flexibilizar outras garantias.
+
+## 025 — Identificação das igrejas no catálogo (planejado)
+
+Na entrega 028, cada igreja terá um `id` interno permanente e um `external_id` único com o slug da página no [Encontre uma Igreja](https://igrejas.adventistas.org/pt/). Por exemplo, na [ficha da Central de São Paulo](https://igrejas.adventistas.org/igreja/central-paulistana), o slug é `central-paulistana`. O perfil usará `church_id` como referência lógica ao ID interno, conforme a decisão 024.
+
+Ao reencontrar o mesmo slug, atualizar nome, endereço, cidade, estado e coordenadas disponíveis no registro existente. Preservar o ID e os vínculos. Se a fonte alterar o slug, confirmar a correspondência antes de substituir o identificador externo. A primeira versão dispensa hash de nome e endereço.
+
+Consultar primeiro o catálogo local no PostgreSQL. A importação sob demanda depende de confirmar um meio autorizado de obter os dados da fonte oficial. A escolha da igreja continua opcional, privada por padrão e sem comprovação de membresia.

@@ -57,3 +57,7 @@ Quero rever minhas escolhas sem perder os demais campos.
 Requer [acesso](../001-acesso/spec.md). O perfil é opcional. Guardar preferências não inclui enviar mensagens nem vincular a pessoa a uma igreja.
 
 Escopo desta entrega restrito ao portal e ao backend. Android fica para outro ciclo.
+
+## Evolução prevista na entrega 028
+
+Conforme a [decisão 025](../../docs/decisoes.md), o campo livre de igreja dará lugar à seleção opcional de uma igreja do catálogo. O perfil guardará o ID interno da igreja. A pessoa poderá remover a seleção e alterações de nome ou endereço manterão o vínculo. A escolha permanece privada por padrão e não comprova membresia.
