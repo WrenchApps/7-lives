@@ -48,7 +48,7 @@ O painel depende de guardar avaliações sucessivas. A [avaliação atual](../sp
 | Nº | Funcionalidade | Primeira entrega proposta |
 | --- | --- | --- |
 | 027 | Organizadores e permissões | Conceder e revogar autorização para publicar campanhas pela igreja sem editar o banco manualmente. |
-| 028 | Cadastro e gestão de igrejas | Manter nome, distrito e fuso das organizações. Preservar a participação por convite ou catálogo da [decisão 014](decisoes.md). |
+| 028 | Cadastro e gestão de igrejas | Compartilhar o catálogo entre web e Android. Priorizar busca por nome, cidade ou proximidade e seleção no mapa integrado. Avaliar API ou exportação autorizada da DSA, importação sob demanda e sincronização periódica. Manter distrito e fuso. Preservar a participação por convite ou catálogo da decisão 014. Ver [decisões 025 a 027](decisoes.md). |
 | 029 | Comunidades e grupos | Criar espaços para igrejas, jovens, famílias, amigos e grupos de interesse, com convites, publicações e desafios. |
 | 030 | Eventos e ações de saúde | Divulgar encontros, caminhadas e outras ações e confirmar presença. |
 | 031 | Painel administrativo | Reunir gestão de permissões, moderação e revisão de conteúdo com acesso por função. |
