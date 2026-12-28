@@ -1,55 +1,23 @@
 import { test, expect } from "@playwright/test";
 
 const url = process.env.PORTAL_URL || "http://localhost:5173";
-const password = "Abcde!";
-test("cadastro, duplicidade, entrada, retorno e saída", async ({ page }) => {
-  const email = "pessoa" + Date.now() + "@example.org";
-  await page.goto(url);
-  await page.getByRole("button", { name: "Criar conta" }).click();
-  await page.locator("#email").fill("erro");
-  await page.locator("#password").fill(password);
-  await page.locator("#confirmation").fill("outro");
-  await page.keyboard.press("Enter");
-  await expect(page.getByText("Digite um e-mail válido.")).toBeVisible();
-  await expect(page.getByText("As senhas precisam ser iguais.")).toBeVisible();
-  await page.locator("#email").fill(email);
-  await page.locator("#confirmation").fill(password);
-  await page.keyboard.press("Enter");
-  await expect(page.getByRole("status")).toContainText("Cadastro processado");
-  const duplicate = await page.request.post(url + "/api/register", {
-    data: {
-      email: " " + email.toUpperCase() + " ",
-      password: password + "x",
-      confirmation: password + "x",
-    },
-  });
-  expect(duplicate.status()).toBe(200);
-  await page.locator("#email").fill(email);
-  await page.locator("#password").fill(password + "x");
-  await page.keyboard.press("Enter");
-  await expect(page.getByRole("alert")).toHaveText(
-    "E-mail ou senha inválidos.",
-  );
-  await page.locator("#password").fill(password);
-  await page.keyboard.press("Enter");
+import { signup, signin, signout } from "./oidc";
+test("cadastro, confirmação, saída e retorno pelo Keycloak", async ({
+  page,
+}) => {
+  for (const path of ["login", "register"])
+    expect((await page.request.post(url + "/api/" + path)).status()).toBe(404);
+  const email = await signup(page);
+  await page.reload();
   await expect(page.getByText(email)).toBeVisible();
-  await page.goto(url + "/espaco");
-  await expect(page.getByText(email)).toBeVisible();
-  const cookie = (await page.context().cookies(url + "/api/session")).find(
-    (c) => c.name === "seven_session",
-  );
-  expect(cookie?.httpOnly).toBe(true);
-  await page.getByRole("button", { name: "Sair" }).click();
-  await expect(page.getByRole("status")).toContainText("Você saiu");
-  await page.goBack();
-  await expect(page.getByRole("button", { name: "Entrar" })).toBeEnabled();
-  await expect(page.getByText(email)).toHaveCount(0);
-  const old = await page.request.get(url + "/api/session", {
-    headers: { Cookie: "seven_session=" + cookie?.value },
-  });
-  expect(old.status()).toBe(401);
+  expect(
+    (await page.context().cookies()).find((c) => c.name === "seven_session")
+      ?.httpOnly,
+  ).toBe(true);
+  await signout(page);
+  expect((await page.request.get(url + "/api/session")).status()).toBe(401);
+  await signin(page, email);
 });
-
 test("expiração oculta dados mesmo sem interação em tela pequena", async ({
   page,
 }) => {
@@ -74,12 +42,34 @@ test("expiração oculta dados mesmo sem interação em tela pequena", async ({
   );
   await page.goto(url + "/#perfil");
   await expect(page.getByText(email)).toBeVisible();
-  await expect(
-    page.getByText("Sua sessão expirou. Entre novamente."),
-  ).toBeVisible();
+  await expect(page.locator("#username")).toBeVisible();
+  await expect(page.locator("main")).toHaveAttribute("data-layout", "web");
   await expect(page.getByText(email)).toHaveCount(0);
   await expect(page.getByText("Olá, Ana!")).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
     360,
   );
+});
+
+test("layout do Android depende do cliente e permite recuperar a senha", async ({
+  page,
+}) => {
+  await page.goto(url);
+  await expect(page.locator("#username")).toBeVisible();
+  await expect(page.locator("#kc-login")).toHaveValue("Entrar");
+  const auth = new URL(page.url());
+  auth.searchParams.set("client_id", "seven-android");
+  auth.searchParams.set(
+    "redirect_uri",
+    "org.sevenlives.android:/oauth2redirect",
+  );
+  await page.goto(auth.href);
+  await expect(page.locator("main")).toHaveAttribute("data-layout", "android");
+  await page.locator('a[href*="reset-credentials"]').click();
+  await expect(page.locator("#kc-reset-password-form")).toBeVisible();
+});
+test("retorno cancelado deixa tentar novamente sem ciclo", async ({ page }) => {
+  await page.goto(url + "/auth/callback#error=access_denied");
+  await page.getByRole("button", { name: "Tentar novamente" }).click();
+  await expect(page.locator("#username")).toBeVisible();
 });

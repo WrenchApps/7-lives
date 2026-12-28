@@ -1,3 +1,4 @@
+import { signup } from "./oidc";
 import { test, expect } from "@playwright/test";
 
 const url = process.env.PORTAL_URL || "http://localhost:5173";
@@ -6,9 +7,6 @@ test("desafios privados, adesão, registro em Hoje e desistência", async ({
   page,
   request,
 }) => {
-  const email = crypto.randomUUID() + "@example.org",
-    password = "Conta!Teste";
-  const data = { email, password, confirmation: password };
   const api = page.request;
   expect(
     (
@@ -17,13 +15,7 @@ test("desafios privados, adesão, registro em Hoje e desistência", async ({
       })
     ).status(),
   ).toBe(401);
-  expect((await api.post(url + "/api/register", { data })).status()).toBe(200);
-  expect(
-    (
-      await api.post(url + "/api/login", { data: { email, password } })
-    ).status(),
-  ).toBe(200);
-  await page.goto(url + "/#desafios");
+  await signup(page, undefined, url + "/#desafios");
   const water = page.getByRole("article").filter({ hasText: "Hidratação" });
   const button = (name: string) =>
     page.getByRole("button", { name, exact: true });

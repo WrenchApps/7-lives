@@ -86,3 +86,21 @@ A árvore acompanha os sete níveis de XP da decisão 016. Os oito ramos crescem
 ## 018 — Perfil social opcional
 
 O perfil social começa privado e é independente do cadastro pessoal. A pessoa escolhe nome de exibição, identificador, foto, biografia, igreja, pilares favoritos e destaques. A publicação é voluntária, com prévia e link compartilhável. A decisão 017 permanece válida para a árvore pessoal. O titular pode exibir a ilustração da fase sem publicar dados dos ramos, o histórico ou o saldo de XP.
+
+## 019 — Keycloak como provedor de identidade
+
+O portal usa o Keycloak e o Android seguirá o mesmo provedor. A autenticação local da spec 001 foi substituída. A política da decisão 013 passa ao Keycloak. Cada par de emissor e sujeito identifica uma conta interna do 7 Lives, que mantém dados de negócio e permissões. Sem migração de contas ou associação por e-mail. No Compose local, o Keycloak usa uma base separada no PostgreSQL e o Mailpit recebe os e-mails de teste.
+
+## 020 — Login com Google planejado
+
+Oferecer o Google como opção de entrada por meio do Keycloak. Portal e Android continuarão usando o mesmo emissor. A ativação futura exige configurar o cliente OAuth no Google, cadastrar o retorno do provedor e fornecer as credenciais ao Keycloak fora do repositório.
+
+## 021 — Entrada direta e tema por cliente
+
+O portal inicia a autenticação no Keycloak quando a sessão está ausente ou expirada e após a saída. O destino original é preservado durante o login. Falhas permitem uma nova tentativa manual para evitar redirecionamentos em ciclo.
+
+O projeto `keycloak/` usa Keycloakify, React, TypeScript, Vite e Tailwind. O mesmo tema no realm seven compartilha formulários e escolhe a apresentação pelo cliente informado pelo Keycloak. O seven-web é responsivo até no celular. O seven-android usa um layout compacto. O identificador do cliente serve para apresentação e não concede permissões.
+
+## 022 — Mensagens de validação e conclusão do cadastro (planejado)
+
+Complementa a decisão 021. As mensagens de erro dos campos do Keycloak devem aparecer em português do Brasil. Ao concluir o cadastro, a pessoa deve poder abrir a página inicial do 7 Lives por um link explícito.

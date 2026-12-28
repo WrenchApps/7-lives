@@ -1,28 +1,15 @@
+import { signup } from "./oidc";
 import { test, expect } from "@playwright/test";
 const url = process.env.PORTAL_URL || "http://localhost:5173";
 test("perfil opcional, prévia, publicação por link e revogação", async ({
   page,
   browser,
 }) => {
-  const password = "Perfil!010";
   const owner = crypto.randomUUID() + "@example.org",
     other = crypto.randomUUID() + "@example.org";
   const api = page.request;
   const handle = "ana_" + crypto.randomUUID().slice(0, 8);
-  for (const email of [owner, other]) {
-    expect(
-      (
-        await api.post(url + "/api/register", {
-          data: { email, password, confirmation: password },
-        })
-      ).status(),
-    ).toBe(200);
-  }
-  expect(
-    (
-      await api.post(url + "/api/login", { data: { email: owner, password } })
-    ).status(),
-  ).toBe(200);
+  await signup(page, owner);
   expect(
     (
       await api.patch(url + "/api/profile", {
@@ -83,10 +70,7 @@ test("perfil opcional, prévia, publicação por link e revogação", async ({
   const visitor = await browser.newPage({
     viewport: { width: 360, height: 780 },
   });
-  await visitor.goto(link);
-  await visitor.locator("#email").fill(other);
-  await visitor.locator("#password").fill(password);
-  await visitor.keyboard.press("Enter");
+  await signup(visitor, other, link);
   const card = visitor.locator(".social-card");
   await expect(card).toContainText("Ana Silva");
   await expect(card).toContainText("Primeiros passos");

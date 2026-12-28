@@ -1,24 +1,10 @@
+import { signup } from "./oidc";
 import { test, expect } from "@playwright/test";
 
 const url = process.env.PORTAL_URL || "http://localhost:5173";
 
 test("Hoje: criar, corrigir, editar e arquivar", async ({ page }) => {
-  const email = crypto.randomUUID() + "@example.org";
-  const password = "Somente para testes! 333";
-  const api = page.request;
-  expect(
-    (
-      await api.post(url + "/api/register", {
-        data: { email, password, confirmation: password },
-      })
-    ).status(),
-  ).toBe(200);
-  expect(
-    (
-      await api.post(url + "/api/login", { data: { email, password } })
-    ).status(),
-  ).toBe(200);
-  await page.goto(url);
+  await signup(page);
   const button = (name: string) =>
     page.getByRole("button", { name, exact: true });
   const dialog = page.getByRole("dialog");

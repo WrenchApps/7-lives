@@ -1,3 +1,4 @@
+import { signup } from "./oidc";
 import { test, expect } from "@playwright/test";
 const url = process.env.PORTAL_URL || "http://localhost:5173";
 test("convite, omissões, zero, revisão, cancelamento e nova avaliação", async ({
@@ -6,27 +7,14 @@ test("convite, omissões, zero, revisão, cancelamento e nova avaliação", asyn
 }) => {
   const api = page.request;
   const path = url + "/api/assessment";
-  const email = crypto.randomUUID() + "@example.org",
-    password = "Somente para testes! 555";
+
   const button = (name: string) =>
     page.getByRole("button", { name, exact: true });
   const click = async (name: string) => button(name).click();
   const assessment = () =>
     page.getByRole("link", { name: "Avaliação", exact: true }).click();
   expect((await request.get(path)).status()).toBe(401);
-  expect(
-    (
-      await api.post(url + "/api/register", {
-        data: { email, password, confirmation: password },
-      })
-    ).status(),
-  ).toBe(200);
-  expect(
-    (
-      await api.post(url + "/api/login", { data: { email, password } })
-    ).status(),
-  ).toBe(200);
-  await page.goto(url);
+  await signup(page);
   await page.getByRole("link", { name: "Iniciar avaliação" }).click();
   for (let i = 0; i < 8; i++) await click("Pular");
   await expect(button("Confirmar avaliação")).toHaveCount(0);

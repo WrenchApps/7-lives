@@ -9,18 +9,6 @@ import (
 
 type Store struct{ DB *sql.DB }
 
-func (s Store) Create(ctx context.Context, email string, a domain.Account) error {
-	_, err := s.DB.ExecContext(ctx, "INSERT INTO accounts(email,salt,digest) VALUES($1,$2,$3) ON CONFLICT(email) DO NOTHING", email, a.Salt, a.Digest)
-	return err
-}
-func (s Store) Find(ctx context.Context, email string) (domain.Account, error) {
-	var a domain.Account
-	err := s.DB.QueryRowContext(ctx, "SELECT id,salt,digest FROM accounts WHERE email=$1", email).Scan(&a.ID, &a.Salt, &a.Digest)
-	if err == sql.ErrNoRows {
-		return domain.Account{}, nil
-	}
-	return a, err
-}
 func (s Store) Start(ctx context.Context, id int64, hash []byte, end time.Time) error {
 	_, err := s.DB.ExecContext(ctx, "WITH expired AS (DELETE FROM sessions WHERE expires_at<=now()) INSERT INTO sessions(account_id,token_hash,expires_at) VALUES($1,$2,$3)", id, hash, end)
 	return err

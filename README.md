@@ -23,6 +23,17 @@ Usamos o [GitHub Spec Kit](https://github.com/github/spec-kit) com o Codex. As e
 4. Gere o plano com `$speckit-plan` e as tarefas com `$speckit-tasks`.
 5. Confira a consistência com `$speckit-analyze` antes de executar `$speckit-implement`.
 
+## Serviços locais
+
+O [Compose](compose.yaml) inicia o PostgreSQL, executa as migrações e sobe os serviços de identidade e hábitos, o BFF web com GoWrench e o portal. O serviço de migração termina após aplicar os scripts. Os serviços de testes ficam no perfil separado `test`.
+
+- Para conferir os serviços configurados, execute `docker compose --profile test config --services`.
+- Para conferir o estado dos contêineres, execute `docker compose ps -a`.
+
+Execute `docker compose up -d --build`. Abra o [portal](http://localhost:5173), aguarde a entrada automática no Keycloak e escolha **Cadastre-se** e confirme um e-mail fictício no [Mailpit](http://localhost:8025) usando o mesmo navegador. Use localhost para que a URL coincida com o retorno cadastrado. Contas locais anteriores precisam de novo cadastro e os dados antigos ficam separados.
+
+O [Keycloak](http://localhost:8080) usa uma base própria no PostgreSQL. O Compose importa o [realm seven](infrastructure/keycloak/seven-realm.json) quando ele ainda não existe. As credenciais iniciais locais são `admin` e `admin-local-only`. Para personalizar, defina `KC_BOOTSTRAP_ADMIN_PASSWORD` e `KC_DB_PASSWORD` antes da primeira execução. Use apenas dados fictícios. Veja o [roteiro de testes](specs/001-acesso/quickstart.md).
+
 ## Ambiente local
 
 As skills do Codex ficam em `.agents/skills/`. Para reproduzir a instalação da CLI em PowerShell com Python 3.12, execute na raiz do repositório
@@ -34,3 +45,5 @@ py -3.12 -m venv .venv
 ```
 
 A integração padrão é `codex`. Os scripts do projeto usam PowerShell.
+
+Consulte o [projeto do tema 7 Lives](keycloak/README.md) para atualizar um realm local existente e validar a apresentação por cliente.

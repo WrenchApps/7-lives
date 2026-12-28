@@ -1,3 +1,4 @@
+import { signup } from "./oidc";
 import { test, expect } from "@playwright/test";
 const url = process.env.PORTAL_URL || "http://localhost:5173";
 
@@ -6,24 +7,12 @@ test("XP pessoal, correção e avaliação sem crédito repetido", async ({
   request,
 }) => {
   const api = page.request;
-  const email = crypto.randomUUID() + "@example.org",
-    password = "Testes!008";
+
   const endpoint = url + "/api/habits/rewards";
   expect(
     (await request.post(endpoint, { data: { zone: "UTC" } })).status(),
   ).toBe(401);
-  expect(
-    (
-      await api.post(url + "/api/register", {
-        data: { email, password, confirmation: password },
-      })
-    ).status(),
-  ).toBe(200);
-  expect(
-    (
-      await api.post(url + "/api/login", { data: { email, password } })
-    ).status(),
-  ).toBe(200);
+  await signup(page);
   expect(
     (await api.post(endpoint, { data: { zone: "UTC", account: 1 } })).status(),
   ).toBe(400);

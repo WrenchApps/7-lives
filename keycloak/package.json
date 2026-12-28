@@ -1,0 +1,25 @@
+{
+  "name": "seven-login",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build && keycloakify build"
+  },
+  "dependencies": {
+    "react": "^18",
+    "react-dom": "^18",
+    "keycloakify": "^11",
+    "@fontsource-variable/dm-sans": "^5",
+    "@fontsource/lora": "^5",
+    "lucide-react": "^0.468.0"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "vite": "^6",
+    "@vitejs/plugin-react": "^4",
+    "tailwindcss": "^4",
+    "@tailwindcss/vite": "^4"
+  }
+}

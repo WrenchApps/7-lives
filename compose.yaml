@@ -11,6 +11,43 @@ services:
       test: ["CMD", "pg_isready", "-U", "seven", "-h", "127.0.0.1"]
       interval: 2s
       retries: 20
+  keycloak-db:
+    image: postgres:17-alpine
+    environment:
+      PGPASSWORD: local-dev
+      KC_DB_PASSWORD: ${KC_DB_PASSWORD:-keycloak-local-db}
+    volumes:
+      - ./infrastructure/keycloak/database.sql:/database.sql:ro
+    depends_on:
+      db: {condition: service_healthy}
+    command: ["psql","-h","db","-U","seven","-v","ON_ERROR_STOP=1","-f","/database.sql"]
+  mailpit:
+    image: axllent/mailpit:v1.27.8
+    ports: ["127.0.0.1:8025:8025"]
+  keycloak:
+    build: ./keycloak
+    command: ["start-dev", "--import-realm"]
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://db:5432/seven_keycloak
+      KC_DB_USERNAME: seven_keycloak
+      KC_DB_PASSWORD: ${KC_DB_PASSWORD:-keycloak-local-db}
+      KC_HOSTNAME: http://localhost:8080
+      KC_HEALTH_ENABLED: "true"
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_BOOTSTRAP_ADMIN_PASSWORD:-admin-local-only}
+    volumes:
+      - ./infrastructure/keycloak/seven-realm.json:/opt/keycloak/data/import/seven-realm.json:ro
+    depends_on:
+      keycloak-db: {condition: service_completed_successfully}
+      mailpit: {condition: service_started}
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q '200 OK' <&3"]
+      interval: 5s
+      timeout: 4s
+      start_period: 90s
+      retries: 12
   migrate:
     image: postgres:17-alpine
     environment:
@@ -20,7 +57,7 @@ services:
       - ./backend/business/habits/migrations:/habits:ro
     depends_on:
       db: {condition: service_healthy}
-    command: ["psql","-h","db","-U","seven","-v","ON_ERROR_STOP=1","-f","/migrations/002.sql","-f","/habits/003.sql","-f","/migrations/005.sql","-f","/habits/006.sql","-f","/habits/007.sql","-f","/migrations/010.sql"]
+    command: ["psql","-h","db","-U","seven","-v","ON_ERROR_STOP=1","-f","/migrations/002.sql","-f","/habits/003.sql","-f","/migrations/005.sql","-f","/habits/006.sql","-f","/habits/007.sql","-f","/migrations/010.sql","-f","/migrations/011.sql"]
   habits:
     build: ./backend/business/habits
     environment:
@@ -31,11 +68,15 @@ services:
     build: ./backend/business/identity
     environment:
       DATABASE_URL: postgres://seven:local-dev@db/seven?sslmode=disable
+      OIDC_ISSUER: http://localhost:8080/realms/seven
+      OIDC_INTERNAL: http://keycloak:8080/realms/seven
+      PORTAL_URL: http://localhost:5173
       HABITS_URL: http://habits:8080
       COOKIE_SECURE: "false"
       SESSION_TTL: ${SESSION_TTL:-1h}
     depends_on:
       migrate: {condition: service_completed_successfully}
+      keycloak: {condition: service_healthy}
   bff:
     build: "https://github.com/WrenchApps/GoWrench.git#79720059d5086e5d24478e1afa5960946a5a21ce"
     environment:
@@ -76,7 +117,8 @@ services:
       context: ./web
       dockerfile: Dockerfile.e2e
     environment:
-      PORTAL_URL: http://web
+      PORTAL_URL: http://localhost:5173
+      RELAY_LOCALHOST: 'true'
     depends_on: [web]
 volumes:
   data:
