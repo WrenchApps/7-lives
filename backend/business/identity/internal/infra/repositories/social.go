@@ -14,7 +14,7 @@ func (s Store) Social(ctx context.Context, hash []byte, handle string) (*domain.
 	err := s.DB.QueryRowContext(ctx, `SELECT p.card FROM sessions s
  LEFT JOIN social_profiles p ON
  ($2='' AND p.account_id=s.account_id) OR
- ($2<>'' AND p.handle=$2
+ ($2<>'' AND p.handle=$2 AND NOT p.suspended
  AND (p.card->>'public'='true' OR EXISTS (
  SELECT FROM social_follows f WHERE f.follower=s.account_id AND f.target=p.account_id AND f.accepted))
  AND NOT EXISTS (SELECT FROM social_blocks b WHERE (b.owner,b.target) IN ((s.account_id,p.account_id),(p.account_id,s.account_id))))

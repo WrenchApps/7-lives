@@ -1,0 +1,155 @@
+.social-row,
+.flag-action button,
+.community-center h2,
+.community-center label,
+.share-achievement {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.social-row {
+  gap: 10px 16px;
+  margin: 12px 0;
+}
+.interactions {
+  border-top: 1px solid #dfebe5;
+  margin-top: 16px;
+  padding-top: 3px;
+}
+.interactions button:not(.primary),
+.flag-action button {
+  color: #286252;
+  font-weight: 650;
+  font-size: 0.88rem;
+}
+.interactions button:disabled {
+  opacity: 0.55;
+}
+.interactions button[aria-pressed="true"],
+.reaction-options button:hover {
+  background: #d8ede2;
+  border-radius: 12px;
+}
+.reaction-options,
+.thread > div,
+.preview-panel {
+  border-radius: 15px;
+  background: #f1f7f3;
+  padding: 14px;
+}
+.reaction-options button {
+  padding: 6px 8px;
+}
+.thread > div {
+  margin-top: 10px;
+}
+.thread .reply {
+  margin-left: 24px;
+  border-left: 3px solid #acd8bf;
+}
+.thread p,
+.preview-panel p {
+  white-space: pre-wrap;
+}
+.thread textarea {
+  margin: 12px 0;
+  border: 1px solid #bfd6ca;
+  border-radius: 14px;
+  padding: 12px;
+}
+.thread .social-row {
+  margin-bottom: 0;
+}
+.feed .feed-actions {
+  flex-wrap: wrap;
+}
+.flag-action {
+  max-width: 100%;
+}
+.flag-action select {
+  max-width: 100%;
+  min-width: 0;
+}
+.feed .achievement-card {
+  background: linear-gradient(105deg, #ffedc9, #e1f3dc);
+  padding: 24px;
+  color: #164c40;
+  gap: 18px;
+}
+.achievement-card strong {
+  font:
+    500 1.35rem Lora,
+    serif;
+  display: block;
+  margin-top: 4px;
+}
+.achievement-card svg {
+  flex-shrink: 0;
+}
+.share-achievement {
+  width: fit-content;
+  margin: 15px 0;
+  font-weight: 650;
+  color: #196553;
+}
+.community-center {
+  max-width: 800px;
+  margin: auto;
+}
+.community-center .feed-title {
+  margin: 18px 0;
+  flex-wrap: wrap;
+}
+.community-center h1 {
+  font-size: clamp(1.65rem, 5vw, 2.25rem);
+}
+.community-center label {
+  margin: 6px 0;
+  cursor: pointer;
+}
+.community-center input {
+  width: 18px;
+  height: 18px;
+  accent-color: #176454;
+}
+.community-center .alert-item {
+  display: block;
+  border-bottom: 1px solid #dceae2;
+  padding: 16px;
+  font-weight: 500;
+}
+.community-center .alert-item[data-new="true"] {
+  background: #edf7f0;
+  border-left: 4px solid #167354;
+  font-weight: 700;
+}
+.community-center article {
+  margin: 16px 0;
+}
+.invite-contact {
+  margin-top: 12px;
+}
+.invite-contact input {
+  padding: 8px;
+  border: 1px solid #bdd3c6;
+  border-radius: 10px;
+}
+@media (max-width: 620px) {
+  .social-row {
+    gap: 12px;
+  }
+  .community-center .feed-box {
+    padding: 14px;
+  }
+  .thread .reply {
+    margin-left: 12px;
+  }
+  .feed .achievement-card {
+    padding: 16px;
+    gap: 10px;
+  }
+  .achievement-card strong {
+    font-size: 1.1rem;
+  }
+}

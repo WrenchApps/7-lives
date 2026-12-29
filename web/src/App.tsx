@@ -1,3 +1,4 @@
+import { CommunityCenter } from "./CommunityCenter";
 import { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Leaf, LogOut } from "lucide-react";
@@ -148,25 +149,32 @@ function App({ message, callback }: { message: string; callback: boolean }) {
   }
 
   const Screen =
-    !route || route === "#inicio" || route.startsWith("#posts/")
-      ? Feed
-      : route === "#conexoes" || route.startsWith("#conexoes/")
-        ? Connections
-        : route === "#social" || route.startsWith("#@")
-          ? Social
-          : route === "#perfil"
-            ? Profile
-            : route === "#conquistas" || route === "#arvore"
-              ? Rewards
-              : route === "#historico"
-                ? History
-                : route === "#avaliacao"
-                  ? Assessment
-                  : route === "#coletivos" || route.startsWith("#coletivos/")
-                    ? Campaigns
-                    : route === "#desafios"
-                      ? Challenges
-                      : Today;
+    route === "#notificacoes" || route === "#moderacao"
+      ? CommunityCenter
+      : !route ||
+          route === "#inicio" ||
+          route.startsWith("#posts/") ||
+          route === "#salvos" ||
+          route === "#compartilhar" ||
+          /^#publicacao\/[1-9]\d*$/.test(route)
+        ? Feed
+        : route === "#conexoes" || route.startsWith("#conexoes/")
+          ? Connections
+          : route === "#social" || route.startsWith("#@")
+            ? Social
+            : route === "#perfil"
+              ? Profile
+              : route === "#conquistas" || route === "#arvore"
+                ? Rewards
+                : route === "#historico"
+                  ? History
+                  : route === "#avaliacao"
+                    ? Assessment
+                    : route === "#coletivos" || route.startsWith("#coletivos/")
+                      ? Campaigns
+                      : route === "#desafios"
+                        ? Challenges
+                        : Today;
   const assessmentProps = {
     onExpired: () => {
       setSession(undefined);
@@ -187,7 +195,11 @@ function App({ message, callback }: { message: string; callback: boolean }) {
           <nav aria-label="Meu espaço">
             <a
               href="#inicio"
-              aria-current={Screen === Feed ? "page" : undefined}
+              aria-current={
+                Screen === Feed || Screen === CommunityCenter
+                  ? "page"
+                  : undefined
+              }
             >
               Início
             </a>

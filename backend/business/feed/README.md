@@ -10,22 +10,28 @@ Para S3, configure `MEDIA_PROVIDER=s3`, `MEDIA_BUCKET`, `MEDIA_REGION` e, se nec
 
 O navegador reduz a foto a JPEG de até 1280 px. O backend aceita JPEG de até 1 MiB e 1600 px por lado, decodifica e regrava a imagem descartando metadados. O BFF transporta base64 em JSON. A tabela guarda a chave, e o navegador solicita a imagem sob demanda. A remoção revoga o acesso imediatamente. A cada minuto o serviço tenta limpar até 100 mídias excluídas, sem perfil ou com upload interrompido há uma hora. Falhas de remoção são tentadas novamente.
 
-## Revisão administrativa local
+## Interações e notificações
 
-A denúncia oculta a publicação para quem a enviou. Somente operadores autorizados devem revisar a fila no banco em ambiente restrito. Antes de liberar ao público, definir responsáveis e um fluxo de revisão das fotos. A interface de moderação fica na 016.
+Cada pessoa pode trocar ou retirar sua reação. Excluir um comentário remove suas respostas. Salvos e links continuam sujeitos às permissões atuais. A central mostra até 100 eventos recentes ainda disponíveis, filtrados pelas preferências. Marcar como lida grava a data de leitura da central. Não há envio por push ou e-mail.
 
-```sql
-SELECT f.id, f.body, f.event, f.photo_key IS NOT NULL AS has_photo,
-       count(*) AS reports, min(r.created_at) AS first_report
-FROM feed_posts f JOIN feed_reports r ON r.post_id=f.id
-WHERE f.state='live'
-GROUP BY f.id ORDER BY first_report;
-```
+## Moderação pelo portal
 
-Para suspender o conteúdo para todos após revisão, use uma consulta parametrizada com o ID confirmado. A suspensão preserva os dados para revisão.
+Nenhuma conta recebe permissão automaticamente. Antes da abertura pública, designe responsáveis. No banco da aplicação, um administrador pode conceder acesso após o primeiro login. Substitua o emissor e o identificador do usuário pelos valores confirmados no Keycloak do ambiente.
 
 ```sql
-UPDATE feed_posts SET state='hidden' WHERE id=$1 AND state='live';
+INSERT INTO feed_moderators(account_id)
+SELECT account_id FROM external_identities
+WHERE issuer='http://localhost:8080/realms/seven' AND subject='<ID do usuário>'
+ON CONFLICT DO NOTHING;
 ```
 
-O autor pode excluir uma publicação suspensa pela API. Para restaurar após revisão, altere apenas o estado hidden para live. A denúncia continua a ocultar o conteúdo para quem denunciou.
+Acesse [Moderação no portal local](http://localhost:5173/#moderacao). A fila exibe até 30 denúncias pendentes por vez. O moderador não revisa o próprio conteúdo nem a denúncia que enviou. Manter ou ocultar encerra as denúncias abertas do mesmo alvo e registra a decisão, a conta responsável e a data. Ocultar um perfil restringe a participação social.
+
+Para revogar a permissão, use o mesmo par de identificadores.
+
+```sql
+DELETE FROM feed_moderators WHERE account_id IN (
+  SELECT account_id FROM external_identities
+  WHERE issuer='http://localhost:8080/realms/seven' AND subject='<ID do usuário>'
+);
+```

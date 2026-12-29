@@ -1,3 +1,4 @@
+import { FlagButton } from "./Interactions";
 import { useEffect, useState } from "react";
 import {
   ArrowLeft,
@@ -302,6 +303,7 @@ export function Social({ onExpired }: { onExpired: () => void }) {
           Voltar para Hoje
         </a>
         <ProfileCard card={draft} />
+        <FlagButton kind="profile" handle={draft.handle} expire={onExpired} />
         <a href={"#posts/" + draft.handle}>Ver publicações</a>
         <a href={"#conexoes/" + draft.handle}>Gerenciar conexão</a>
       </div>

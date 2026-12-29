@@ -7,8 +7,11 @@ test("feed com foto, conquista e revogação entre duas contas", async ({
   request,
 }) => {
   const visitor = await browser.newPage();
-  const post = (p: Page, path: string, data: object) =>
-    p.request.post(url + "/api/" + path, { data });
+  // As duas sessões compartilham o limite de cinco requisições por segundo.
+  const post = async (p: Page, path: string, data: object) => {
+    await new Promise((resolve) => setTimeout(resolve, 250));
+    return p.request.post(url + "/api/" + path, { data });
+  };
   const button = (name: string) =>
     page.getByRole("button", { name, exact: true });
   expect(
@@ -55,6 +58,10 @@ test("feed com foto, conquista e revogação entre duas contas", async ({
   await button("Conquista").click();
   await page.getByLabel("Escolha uma conquista").selectOption({ index: 1 });
   await button("Publicar").click();
+  expect(
+    (await (await post(page, "feed/list", {})).json()).posts,
+  ).toHaveLength(0);
+  await button("Confirmar publicação").click();
   await expect(page.getByAltText("Foto da publicação")).toBeVisible();
   await expect(page.locator("article .feed-medal")).toContainText(
     "Árvore da Vida",
@@ -72,7 +79,27 @@ test("feed com foto, conquista e revogação entre duas contas", async ({
   ).toBe(true);
   await visitor.reload();
   await expect(visitor.getByText("Um dia de cada vez")).toBeVisible();
+  await visitor.locator("article .feed-picture").scrollIntoViewIfNeeded();
   await expect(visitor.getByAltText("Foto da publicação")).toBeVisible();
+  const action = (name: RegExp) => visitor.getByRole("button", { name });
+  await action(/Reagir/).click();
+  await action(/Estou orando/).click();
+  await expect(action(/Estou orando.*1/)).toBeVisible();
+  await action(/^Salvar$/).click();
+  await expect(action(/^Salvo$/)).toBeVisible();
+  await action(/Comentários/).click();
+  await visitor.getByLabel("Comentário", { exact: true }).fill("Que alegria!");
+  await action(/^Comentar$/).click();
+  await expect(visitor.getByText("Que alegria!")).toBeVisible();
+  expect((await post(visitor, "feed/queue", {})).status()).toBe(403);
+  await page.goto(url + "/#notificacoes");
+  const alert = page.getByRole("link", { name: /comentou/ });
+  await expect(alert).toBeVisible();
+  await button("Marcar todas como lidas").click();
+  await expect(page.getByText(/Recentes · 0 novas/)).toBeVisible();
+  await alert.click();
+  await expect(button("Comentários · 1")).toBeVisible();
+  await page.goto(url + "/#inicio");
   await button("Editar").click();
   await page.locator("article textarea").fill("Caminho de esperança");
   await page.locator("article select").selectOption("public");
@@ -90,6 +117,11 @@ test("feed com foto, conquista e revogação entre duas contas", async ({
   expect(
     (await post(visitor, "social/change", { action: "block", handle })).ok(),
   ).toBe(true);
+  for (const query of [{ saved: true }, { post: id }]) {
+    expect(
+      (await (await post(visitor, "feed/list", query)).json()).posts,
+    ).toHaveLength(0);
+  }
   expect((await post(visitor, "feed/photo", { id })).status()).toBe(404);
   expect(
     (await post(visitor, "social/change", { action: "unblock", handle })).ok(),

@@ -103,6 +103,9 @@ export function Rewards({
           <Lock size={14} /> Só você vê este progresso
         </span>
       </div>
+      <a className="share-achievement" href="#compartilhar">
+        Compartilhar conquista →
+      </a>
       <div className="welcome reward-level">
         <div className="level-seal">
           <Award size={54} strokeWidth={1.5} />

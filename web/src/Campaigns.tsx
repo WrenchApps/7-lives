@@ -1,3 +1,4 @@
+import { Invite } from "./CommunityCenter";
 import { useEffect, useState } from "react";
 import { Award, Copy, Globe, Lock, Plus, Trophy, Users } from "lucide-react";
 import {
@@ -369,6 +370,9 @@ export function Campaigns({ onExpired }: { onExpired: () => void }) {
                   <p>Inscrições encerradas</p>
                 )}
                 {c.open && <Share invite={c.invite} />}
+                {c.open && c.count !== undefined && (
+                  <Invite invite={c.invite} expire={onExpired} />
+                )}
               </article>
             );
           })}

@@ -18,6 +18,10 @@ Cada especificação cobre a jornada no portal, o BFF web e as regras de negóci
 | Fase 5 | [010 — Perfil social](010-perfil-social/spec.md) | [Revisão](010-perfil-social/checklists/requirements.md) |
 | Fase 5 | [011 — Seguidores e conexões](011-conexoes/spec.md) | [Revisão](011-conexoes/checklists/requirements.md) |
 | Fase 5 | [012 — Feed de eventos e publicações](012-feed/spec.md) | [Revisão](012-feed/checklists/requirements.md) |
+| Fase 5 | [013 — Interações sociais](013-interacoes/spec.md) | [Revisão](013-interacoes/checklists/requirements.md) |
+| Fase 5 | [014 — Central de notificações](014-notificacoes/spec.md) | [Revisão](014-notificacoes/checklists/requirements.md) |
+| Fase 5 | [015 — Cartões de conquistas](015-cartoes/spec.md) | [Revisão](015-cartoes/checklists/requirements.md) |
+| Fase 6 | [016 — Denúncias e moderação](016-moderacao/spec.md) | [Revisão](016-moderacao/checklists/requirements.md) |
 
 Comece pelo acesso. Perfil e hábitos podem avançar em paralelo depois dele. O histórico usa os registros de hábitos. A avaliação é opcional e independe dos desafios.
 

@@ -1,6 +1,6 @@
 # Plano de evolução do 7 Lives
 
-As [entregas 001 a 011](../specs/README.md) já estão na branch principal. A [011](../specs/011-conexoes/spec.md) inclui bloqueios. Denúncias e moderação devem estar disponíveis antes de liberar o feed ao público. A ordem das próximas entregas é uma proposta para discussão.
+As [entregas 001 a 016](../specs/README.md) cobrem o portal e o backend até a moderação do feed. Antes de liberar o feed ao público, [designar responsáveis pela fila de denúncias](../backend/business/feed/README.md). A ordem das próximas entregas é uma proposta para discussão.
 
 ## Fase 4 — Gamificação e evolução visual
 

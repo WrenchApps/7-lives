@@ -15,26 +15,32 @@ var (
 )
 
 type Viewer struct {
-	Account int64
-	Ref     string
-	Public  bool
+	Moderator bool
+	Account   int64
+	Ref       string
+	Public    bool
 }
 type Post struct {
-	ID       int64     `json:"id"`
-	Name     string    `json:"name"`
-	Handle   string    `json:"handle"`
-	Text     string    `json:"text"`
-	Event    string    `json:"event"`
-	Audience string    `json:"audience"`
-	Photo    bool      `json:"photo"`
-	Mine     bool      `json:"mine"`
-	Created  time.Time `json:"created"`
+	Reaction  string    `json:"reaction"`
+	Reactions int       `json:"reactions"`
+	Comments  int       `json:"comments"`
+	Saved     bool      `json:"saved"`
+	ID        int64     `json:"id"`
+	Name      string    `json:"name"`
+	Handle    string    `json:"handle"`
+	Text      string    `json:"text"`
+	Event     string    `json:"event"`
+	Audience  string    `json:"audience"`
+	Photo     bool      `json:"photo"`
+	Mine      bool      `json:"mine"`
+	Created   time.Time `json:"created"`
 }
 type Page struct {
-	Posts   []Post `json:"posts"`
-	Next    int64  `json:"next"`
-	Profile bool   `json:"profile"`
-	Public  bool   `json:"public"`
+	Moderator bool   `json:"moderator"`
+	Posts     []Post `json:"posts"`
+	Next      int64  `json:"next"`
+	Profile   bool   `json:"profile"`
+	Public    bool   `json:"public"`
 }
 type Draft struct {
 	Text     string `json:"text"`

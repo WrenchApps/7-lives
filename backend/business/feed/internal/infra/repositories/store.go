@@ -12,9 +12,9 @@ type Store struct{ DB *sql.DB }
 func (s Store) Viewer(ctx context.Context, token string) (domain.Viewer, error) {
 	var v domain.Viewer
 	hash := sha256.Sum256([]byte(token))
-	err := s.DB.QueryRowContext(ctx, `SELECT s.account_id,coalesce(p.feed_ref::text,''),coalesce(p.card->>'public'='true',false)
- FROM sessions s LEFT JOIN social_profiles p USING(account_id)
- WHERE s.token_hash=$1 AND s.expires_at>now()`, hash[:]).Scan(&v.Account, &v.Ref, &v.Public)
+	err := s.DB.QueryRowContext(ctx, `SELECT EXISTS(SELECT FROM feed_moderators WHERE account_id=s.account_id),s.account_id,coalesce(p.feed_ref::text,''),coalesce(p.card->>'public'='true',false)
+ FROM sessions s LEFT JOIN social_profiles p ON p.account_id=s.account_id AND NOT p.suspended
+ WHERE s.token_hash=$1 AND s.expires_at>now()`, hash[:]).Scan(&v.Moderator, &v.Account, &v.Ref, &v.Public)
 	if err == sql.ErrNoRows {
 		err = domain.Unauthorized
 	}
@@ -24,18 +24,24 @@ func (s Store) Viewer(ctx context.Context, token string) (domain.Viewer, error) 
 // Every read, including a direct photo request, checks current access.
 const visible = ` FROM feed_posts f JOIN social_profiles p ON p.feed_ref=f.author
  LEFT JOIN social_follows r ON r.follower=$1 AND r.target=p.account_id AND r.accepted
- WHERE f.state='live'
+ WHERE f.state='live' AND NOT p.suspended
  AND (p.account_id=$1 OR r.target IS NOT NULL OR (p.card->>'public'='true' AND f.audience='public'))
  AND NOT EXISTS(SELECT FROM social_blocks WHERE (owner,target) IN (($1,p.account_id),(p.account_id,$1)))
  AND NOT EXISTS(SELECT FROM feed_reports WHERE post_id=f.id AND reporter=$1)`
 
-func (s Store) List(ctx context.Context, v domain.Viewer, before int64, handle string) (domain.Page, error) {
+func (s Store) List(ctx context.Context, v domain.Viewer, q domain.Query) (domain.Page, error) {
 	const size = 10
-	page := domain.Page{Posts: []domain.Post{}, Profile: v.Ref != "", Public: v.Public}
-	rows, err := s.DB.QueryContext(ctx, `SELECT f.id,p.card->>'name',p.handle,f.body,f.event,f.audience,f.photo_key IS NOT NULL,p.account_id=$1,f.created_at`+visible+`
+	page := domain.Page{Moderator: v.Moderator, Posts: []domain.Post{}, Profile: v.Ref != "", Public: v.Public}
+	rows, err := s.DB.QueryContext(ctx, `SELECT f.id,p.card->>'name',p.handle,f.body,f.event,f.audience,f.photo_key IS NOT NULL,p.account_id=$1,f.created_at,
+ coalesce((SELECT kind FROM feed_reactions WHERE post_id=f.id AND actor=$5::uuid),''),
+ (SELECT count(*) FROM feed_reactions x JOIN social_profiles a ON a.feed_ref=x.actor WHERE x.post_id=f.id AND `+actorVisible+`),
+ (SELECT count(*) FROM feed_comments c JOIN social_profiles a ON a.feed_ref=c.actor WHERE c.post_id=f.id AND `+commentVisible+`),
+ EXISTS(SELECT FROM feed_bookmarks WHERE post_id=f.id AND actor=$5::uuid)`+visible+`
  AND ($2::bigint=0 OR f.id<$2)
- AND CASE WHEN $3='' THEN p.account_id=$1 OR r.target IS NOT NULL ELSE p.handle=$3 END
- ORDER BY f.id DESC LIMIT $4`, v.Account, before, handle, size+1)
+ AND CASE WHEN $6::bigint>0 THEN f.id=$6
+ WHEN $7::boolean THEN EXISTS(SELECT FROM feed_bookmarks WHERE post_id=f.id AND actor=$5::uuid)
+ WHEN $3='' THEN p.account_id=$1 OR r.target IS NOT NULL ELSE p.handle=$3 END
+ ORDER BY f.id DESC LIMIT $4`, v.Account, q.Before, q.Handle, size+1, sql.NullString{String: v.Ref, Valid: v.Ref != ""}, q.Post, q.Saved)
 	if err != nil {
 		return page, err
 	}
@@ -46,7 +52,7 @@ func (s Store) List(ctx context.Context, v domain.Viewer, before int64, handle s
 			break
 		}
 		var p domain.Post
-		if err = rows.Scan(&p.ID, &p.Name, &p.Handle, &p.Text, &p.Event, &p.Audience, &p.Photo, &p.Mine, &p.Created); err != nil {
+		if err = rows.Scan(&p.ID, &p.Name, &p.Handle, &p.Text, &p.Event, &p.Audience, &p.Photo, &p.Mine, &p.Created, &p.Reaction, &p.Reactions, &p.Comments, &p.Saved); err != nil {
 			return page, err
 		}
 		page.Posts = append(page.Posts, p)
@@ -65,7 +71,7 @@ func (s Store) Insert(ctx context.Context, v domain.Viewer, d domain.Draft, even
 	var id int64
 	err := s.DB.QueryRowContext(ctx, `INSERT INTO feed_posts(author,body,audience,event,photo_key,state)
  SELECT feed_ref,$2,$3,$4,NULLIF($5,''),CASE WHEN $5='' THEN 'live' ELSE 'upload' END
- FROM social_profiles WHERE feed_ref=$1 AND ($3='followers' OR card->>'public'='true') RETURNING id`, v.Ref, d.Text, d.Audience, event, key).Scan(&id)
+ FROM social_profiles WHERE feed_ref=$1 AND NOT suspended AND ($3='followers' OR card->>'public'='true') RETURNING id`, v.Ref, d.Text, d.Audience, event, key).Scan(&id)
 	if err == sql.ErrNoRows {
 		err = domain.Forbidden
 	}
@@ -90,7 +96,7 @@ func (s Store) Edit(ctx context.Context, v domain.Viewer, id int64, d domain.Dra
  AND ($4='followers' OR p.card->>'public'='true') AND ($3<>'' OR f.event<>'' OR f.photo_key IS NOT NULL)`, id, v.Ref, d.Text, d.Audience))
 }
 func (s Store) Report(ctx context.Context, v domain.Viewer, id int64) error {
-	return changed(s.DB.ExecContext(ctx, "INSERT INTO feed_reports(post_id,reporter) SELECT f.id,$1"+visible+" AND f.id=$2 AND p.account_id<>$1 ON CONFLICT DO NOTHING", v.Account, id))
+	return s.Flag(ctx, v, domain.Flag{Kind: "post", ID: id, Reason: "Conteúdo inadequado"})
 }
 func (s Store) Remove(ctx context.Context, v domain.Viewer, id int64) error {
 	return changed(s.DB.ExecContext(ctx, "UPDATE feed_posts SET state='removed' WHERE id=$1 AND author=$2 AND state IN ('live','hidden')", id, v.Ref))

@@ -37,7 +37,7 @@ func (s Store) Contacts(ctx context.Context, hash []byte, list, query string) ([
  LEFT JOIN social_follows incoming ON incoming.target=$1 AND incoming.follower=p.account_id
  LEFT JOIN social_blocks mine ON mine.owner=$1 AND mine.target=p.account_id
  LEFT JOIN social_blocks theirs ON theirs.target=$1 AND theirs.owner=p.account_id
- WHERE p.account_id<>$1 AND CASE
+ WHERE p.account_id<>$1 AND (NOT p.suspended OR $2='blocked') AND CASE
  WHEN $2='blocked' THEN mine.target IS NOT NULL
  WHEN mine.target IS NOT NULL OR theirs.target IS NOT NULL THEN false
  WHEN $2='followers' THEN incoming.accepted IS TRUE
@@ -76,7 +76,7 @@ func (s Store) ChangeContact(ctx context.Context, hash []byte, action, handle st
 	}
 	// Serialize both directions, including concurrent changes of visibility.
 	rows, err := tx.QueryContext(ctx, `SELECT account_id,coalesce(card->>'public'='true',false),coalesce(card->>'requests'='true',false)
- FROM social_profiles WHERE account_id=$1 OR handle=$2 ORDER BY account_id FOR UPDATE`, me, handle)
+ FROM social_profiles WHERE (account_id=$1 OR handle=$2) AND (NOT suspended OR $3 IN ('unblock','unfollow','remove','decline')) ORDER BY account_id FOR UPDATE`, me, handle, action)
 	if err != nil {
 		return err
 	}

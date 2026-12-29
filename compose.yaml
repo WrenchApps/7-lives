@@ -58,7 +58,7 @@ services:
       - ./backend/business/feed/migrations:/feed:ro
     depends_on:
       db: {condition: service_healthy}
-    command: ["psql","-h","db","-U","seven","-v","ON_ERROR_STOP=1","-f","/migrations/002.sql","-f","/habits/003.sql","-f","/migrations/005.sql","-f","/habits/006.sql","-f","/habits/007.sql","-f","/migrations/010.sql","-f","/migrations/011.sql","-f","/migrations/012.sql","-f","/habits/013.sql","-f","/feed/014.sql"]
+    command: ["psql","-h","db","-U","seven","-v","ON_ERROR_STOP=1","-f","/migrations/002.sql","-f","/habits/003.sql","-f","/migrations/005.sql","-f","/habits/006.sql","-f","/habits/007.sql","-f","/migrations/010.sql","-f","/migrations/011.sql","-f","/migrations/012.sql","-f","/habits/013.sql","-f","/feed/014.sql","-f","/migrations/015.sql","-f","/feed/016.sql"]
   habits:
     build: ./backend/business/habits
     environment:

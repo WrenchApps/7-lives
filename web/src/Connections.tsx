@@ -67,7 +67,8 @@ export function Connections({ onExpired }: { onExpired: () => void }) {
     }
   }
   useEffect(() => {
-    if (initial) void load("search", initial);
+    if (location.hash === "#conexoes/pedidos/recebidos") void load("incoming");
+    else if (initial) void load("search", initial);
   }, []);
   async function change(person: Contact, action: Action) {
     if (
