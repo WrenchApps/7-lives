@@ -12,15 +12,16 @@ import (
 )
 
 type Reader interface {
-	List(context.Context, domain.Viewer, int64, string) (domain.Page, error)
+	List(context.Context, domain.Viewer, domain.Query) (domain.Page, error)
 }
 type List struct{ Store Reader }
 
-func (h List) Execute(ctx context.Context, v domain.Viewer, before int64, handle string) (domain.Page, error) {
-	if before < 0 || len(handle) > 24 || strings.ContainsRune(handle, 0) {
+func (h List) Execute(ctx context.Context, v domain.Viewer, q domain.Query) (domain.Page, error) {
+	if q.Before < 0 || q.Post < 0 || len(q.Handle) > 24 || strings.ContainsRune(q.Handle, 0) {
 		return domain.Page{}, domain.Invalid
 	}
-	return h.Store.List(ctx, v, before, strings.ToLower(handle))
+	q.Handle = strings.ToLower(q.Handle)
+	return h.Store.List(ctx, v, q)
 }
 
 type Rewards interface {

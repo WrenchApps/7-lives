@@ -29,7 +29,18 @@ func main() {
 		log.Fatal(err)
 	}
 	rewards := clients.Habits{URL: os.Getenv("HABITS_URL"), Client: &http.Client{Timeout: 6 * time.Second}}
-	api := controllers.API{Sessions: store, List: usecases.List{Store: store}, Events: usecases.Events{Source: rewards},
+	api := controllers.API{
+		Interact:    usecases.Interact{Store: store},
+		Thread:      usecases.Thread{Store: store},
+		Invite:      usecases.Invite{Store: store},
+		Preferences: usecases.Preferences{Store: store},
+		Read:        usecases.Read{Store: store},
+		Inbox:       usecases.Inbox{Store: store},
+		Flag:        usecases.Flag{Store: store},
+		Queue:       usecases.Queue{Store: store},
+		Review:      usecases.Review{Store: store},
+		Evidence:    usecases.Evidence{Store: store, Files: files},
+		Sessions:    store, List: usecases.List{Store: store}, Events: usecases.Events{Source: rewards},
 		Create: usecases.Create{Store: store, Files: files, Rewards: rewards}, Photo: usecases.Photo{Store: store, Files: files},
 		Edit: usecases.Edit{Store: store}, Remove: usecases.Remove{Store: store}, Report: usecases.Report{Store: store}}
 	go func() {

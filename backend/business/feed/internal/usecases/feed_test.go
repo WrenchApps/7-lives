@@ -69,13 +69,13 @@ func TestPersistenceAndCursor(t *testing.T) {
 	must(jpeg.Encode(&buf, image.NewRGBA(image.Rect(0, 0, 20, 20)), nil))
 	buf.WriteString("private metadata")
 	must(create.Execute(ctx, v, "", usecases.Upload{Draft: draft, Photo: buf.Bytes()}))
-	first, err := s.List(ctx, v, 0, "")
+	first, err := s.List(ctx, v, domain.Query{})
 	must(err)
 	if len(first.Posts) != 10 || first.Next == 0 || !first.Posts[0].Photo {
 		t.Fatal("first page")
 	}
 	must(create.Execute(ctx, v, "", usecases.Upload{Draft: draft}))
-	last, err := s.List(ctx, v, first.Next, "")
+	last, err := s.List(ctx, v, domain.Query{Before: first.Next})
 	must(err)
 	if len(last.Posts) != 1 || last.Posts[0].ID >= first.Next || last.Next != 0 {
 		t.Fatal("cursor")

@@ -1,5 +1,5 @@
 openapi: 3.0.3
-info: {title: Feed do 7 Lives, version: 1.0.0}
+info: {title: Feed do 7 Lives, version: 1.1.0}
 security: [{session: []}]
 paths:
   /api/feed/list:
@@ -149,6 +149,270 @@ paths:
         '413': {description: Corpo acima do limite}
         '429': {description: Muitas requisições}
         '500': {description: Falha interna}
+  /api/feed/interact:
+    post:
+      summary: Reagir, salvar ou modificar comentário próprio
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Interaction'
+      responses:
+        '200':
+          description: Operação concluída
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Empty'
+        '400':
+          description: Dados inválidos
+        '401':
+          description: Sessão inválida
+        '403':
+          description: Sem autorização
+        '404':
+          description: Indisponível
+        '429':
+          description: Muitas requisições
+  /api/feed/thread:
+    post:
+      summary: Ler comentários visíveis
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ID'
+      responses:
+        '200':
+          description: Operação concluída
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Comment'
+        '400':
+          description: Dados inválidos
+        '401':
+          description: Sessão inválida
+        '403':
+          description: Sem autorização
+        '404':
+          description: Indisponível
+        '429':
+          description: Muitas requisições
+  /api/feed/notifications:
+    post:
+      summary: Consultar a central
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Empty'
+      responses:
+        '200':
+          description: Operação concluída
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Inbox'
+        '400':
+          description: Dados inválidos
+        '401':
+          description: Sessão inválida
+        '403':
+          description: Sem autorização
+        '404':
+          description: Indisponível
+        '429':
+          description: Muitas requisições
+  /api/feed/preferences:
+    post:
+      summary: Substituir preferências de notificações
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Preferences'
+      responses:
+        '200':
+          description: Operação concluída
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Empty'
+        '400':
+          description: Dados inválidos
+        '401':
+          description: Sessão inválida
+        '403':
+          description: Sem autorização
+        '404':
+          description: Indisponível
+        '429':
+          description: Muitas requisições
+  /api/feed/read:
+    post:
+      summary: Marcar todas como lidas
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Empty'
+      responses:
+        '200':
+          description: Operação concluída
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Empty'
+        '400':
+          description: Dados inválidos
+        '401':
+          description: Sessão inválida
+        '403':
+          description: Sem autorização
+        '404':
+          description: Indisponível
+        '429':
+          description: Muitas requisições
+  /api/feed/invite:
+    post:
+      summary: Convidar seguidor para desafio
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Invite'
+      responses:
+        '200':
+          description: Operação concluída
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Empty'
+        '400':
+          description: Dados inválidos
+        '401':
+          description: Sessão inválida
+        '403':
+          description: Sem autorização
+        '404':
+          description: Indisponível
+        '429':
+          description: Muitas requisições
+  /api/feed/flag:
+    post:
+      summary: Denunciar perfil por handle ou conteúdo por id
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Flag'
+      responses:
+        '200':
+          description: Operação concluída
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Empty'
+        '400':
+          description: Dados inválidos
+        '401':
+          description: Sessão inválida
+        '403':
+          description: Sem autorização
+        '404':
+          description: Indisponível
+        '429':
+          description: Muitas requisições
+  /api/feed/queue:
+    post:
+      summary: Listar denúncias para moderação
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Empty'
+      responses:
+        '200':
+          description: Operação concluída
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Case'
+        '400':
+          description: Dados inválidos
+        '401':
+          description: Sessão inválida
+        '403':
+          description: Sem autorização
+        '404':
+          description: Indisponível
+        '429':
+          description: Muitas requisições
+  /api/feed/review:
+    post:
+      summary: Decidir denúncia pelo id do caso
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Review'
+      responses:
+        '200':
+          description: Operação concluída
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Empty'
+        '400':
+          description: Dados inválidos
+        '401':
+          description: Sessão inválida
+        '403':
+          description: Sem autorização
+        '404':
+          description: Indisponível
+        '429':
+          description: Muitas requisições
+  /api/feed/evidence:
+    post:
+      summary: Consultar foto pelo id do caso aberto
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ID'
+      responses:
+        '200':
+          description: Operação concluída
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Image'
+        '400':
+          description: Dados inválidos
+        '401':
+          description: Sessão inválida
+        '403':
+          description: Sem autorização
+        '404':
+          description: Indisponível
+        '429':
+          description: Muitas requisições
 components:
   securitySchemes:
     session: {type: apiKey, in: cookie, name: seven_session}
@@ -157,6 +421,8 @@ components:
       type: object
       additionalProperties: false
       properties:
+        saved: {type: boolean}
+        post: {type: integer, format: int64}
         before: {type: integer, format: int64, minimum: 0, default: 0}
         handle: {type: string, maxLength: 24, description: Vazio para mural próprio e pessoas seguidas}
     ID:
@@ -210,6 +476,7 @@ components:
         next: {type: integer, format: int64, description: Usar em before. Zero indica fim.}
         profile: {type: boolean, description: Titular possui perfil social}
         public: {type: boolean, description: Perfil do titular é público}
+        moderator: {type: boolean}
         posts:
           type: array
           maxItems: 10
@@ -226,3 +493,204 @@ components:
               photo: {type: boolean}
               mine: {type: boolean}
               created: {type: string, format: date-time}
+              reaction:
+                type: string
+              reactions:
+                type: integer
+                format: int64
+              comments:
+                type: integer
+                format: int64
+              saved:
+                type: boolean
+    Empty:
+      type: object
+      additionalProperties: false
+      properties: {}
+    Interaction:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: integer
+          format: int64
+        action:
+          type: string
+          enum:
+          - react
+          - save
+          - unsave
+          - comment
+          - edit
+          - delete
+        text:
+          type: string
+          maxLength: 600
+          description: Comentário ou reação (like, clap, strength, prayer, inspire ou vazio para retirar).
+        parent:
+          type: integer
+          format: int64
+        comment:
+          type: integer
+          format: int64
+      required:
+      - id
+      - action
+    Comment:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: integer
+          format: int64
+        parent:
+          type: integer
+          format: int64
+        handle:
+          type: string
+        name:
+          type: string
+        text:
+          type: string
+        mine:
+          type: boolean
+        created:
+          type: string
+          format: date-time
+      required:
+      - id
+      - parent
+      - handle
+      - name
+      - text
+      - mine
+      - created
+    Preferences:
+      type: object
+      additionalProperties: false
+      properties:
+        requests:
+          type: boolean
+        interactions:
+          type: boolean
+        invites:
+          type: boolean
+      required:
+      - requests
+      - interactions
+      - invites
+    Alert:
+      type: object
+      additionalProperties: false
+      properties:
+        kind:
+          type: string
+        actor:
+          type: string
+        post:
+          type: integer
+          format: int64
+        invite:
+          type: string
+        created:
+          type: string
+          format: date-time
+        unread:
+          type: boolean
+      required:
+      - kind
+      - actor
+      - post
+      - invite
+      - created
+      - unread
+    Inbox:
+      type: object
+      additionalProperties: false
+      properties:
+        preferences:
+          $ref: '#/components/schemas/Preferences'
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Alert'
+      required:
+      - preferences
+      - items
+    Invite:
+      type: object
+      additionalProperties: false
+      properties:
+        handle:
+          type: string
+        invite:
+          type: string
+      required:
+      - handle
+      - invite
+    Flag:
+      type: object
+      additionalProperties: false
+      properties:
+        kind:
+          type: string
+          enum:
+          - profile
+          - comment
+          - post
+        id:
+          type: integer
+          format: int64
+        handle:
+          type: string
+        reason:
+          type: string
+          maxLength: 300
+      required:
+      - kind
+      - reason
+    Case:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: integer
+          format: int64
+        kind:
+          type: string
+        handle:
+          type: string
+        reason:
+          type: string
+        text:
+          type: string
+        photo:
+          type: boolean
+        created:
+          type: string
+          format: date-time
+        avatar:
+          type: string
+      required:
+      - id
+      - kind
+      - handle
+      - reason
+      - text
+      - photo
+      - created
+    Review:
+      type: object
+      additionalProperties: false
+      properties:
+        id:
+          type: integer
+          format: int64
+        decision:
+          type: string
+          enum:
+          - keep
+          - hide
+      required:
+      - id
+      - decision

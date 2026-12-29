@@ -1,3 +1,6 @@
+import { request, failure } from "./communityApi";
+import { Actions, AchievementCard, FlagButton } from "./Interactions";
+import { Bell, Bookmark, ShieldCheck } from "lucide-react";
 import { useEffect, useState, useRef } from "react";
 import {
   ArrowRight,
@@ -10,12 +13,15 @@ import {
   Leaf,
   X,
   Send,
-  Flag,
   Compass,
 } from "lucide-react";
 import "./feed.css";
 
-type Post = {
+export type Post = {
+  reaction: string;
+  reactions: number;
+  comments: number;
+  saved: boolean;
   id: number;
   handle: string;
   name: string;
@@ -26,37 +32,15 @@ type Post = {
   photo: boolean;
   created: string;
 };
-type Page = { posts: Post[]; next: number; profile: boolean; public: boolean };
+type Page = {
+  moderator: boolean;
+  posts: Post[];
+  next: number;
+  profile: boolean;
+  public: boolean;
+};
 type Achievement = { id: string; label: string };
 const zone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
-async function request<T>(
-  path: string,
-  body: unknown,
-  expire: () => void,
-): Promise<T> {
-  const res = await fetch("/api/feed/" + path, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-    cache: "no-store",
-  });
-  if (res.status === 401) expire();
-  if (res.status === 403)
-    throw Error(
-      "Confira se o perfil social e a visibilidade permitem esta publicação.",
-    );
-  if (res.status === 404)
-    throw Error("Publicação indisponível. Atualize o mural.");
-  if (res.status === 400 || res.status === 413)
-    throw Error("Confira o texto, a foto e a conquista selecionada.");
-  if (!res.ok) throw Error("Serviço indisponível. Tente novamente.");
-  return res.json();
-}
-function failure(e: unknown) {
-  return e instanceof Error && !(e instanceof TypeError)
-    ? e.message
-    : "Não foi possível conectar. Tente novamente.";
-}
 async function jpeg(file: File) {
   if (
     !["image/jpeg", "image/png", "image/webp"].includes(file.type) ||
@@ -142,6 +126,10 @@ function Editor({ post, isPublic, expire, done, cancel }: EditorProps) {
   const [event, setEvent] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [preview, setPreview] = useState(false);
+  useEffect(() => {
+    if (!post && location.hash === "#compartilhar") void events();
+  }, []);
   const eventLabel = post?.event || options?.find((o) => o.id === event)?.label;
   async function events() {
     if (options) {
@@ -162,6 +150,10 @@ function Editor({ post, isPublic, expire, done, cancel }: EditorProps) {
     }
   }
   async function submit() {
+    if (!post && eventLabel && !preview) {
+      setPreview(true);
+      return;
+    }
     setBusy(true);
     setError("");
     try {
@@ -175,6 +167,7 @@ function Editor({ post, isPublic, expire, done, cancel }: EditorProps) {
       setText("");
       setPhoto("");
       setOptions(undefined);
+      setPreview(false);
       setEvent("");
       setAudience("followers");
       done();
@@ -192,7 +185,43 @@ function Editor({ post, isPublic, expire, done, cancel }: EditorProps) {
         void submit();
       }}
     >
-      <fieldset disabled={busy}>
+      {preview && (
+        <div className="preview-panel">
+          <strong>Prévia da publicação</strong>
+          <p>{text}</p>
+          {photo && (
+            <img src={"data:image/jpeg;base64," + photo} alt="Foto escolhida" />
+          )}
+          <AchievementCard label={eventLabel || ""} />
+          <p>
+            Visível para{" "}
+            {audience === "public" ? "todos no 7 Lives" : "seus seguidores"}.
+          </p>
+          <div className="social-row">
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => setPreview(false)}
+            >
+              Voltar à edição
+            </button>
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => {
+                setEvent("");
+                setPreview(false);
+              }}
+            >
+              Cancelar compartilhamento
+            </button>
+            <button disabled={busy} className="primary">
+              Confirmar publicação
+            </button>
+          </div>
+        </div>
+      )}
+      <fieldset hidden={preview} disabled={busy || preview}>
         <textarea
           aria-label="Texto da publicação"
           maxLength={2000}
@@ -296,14 +325,18 @@ function Editor({ post, isPublic, expire, done, cancel }: EditorProps) {
             {post ? "Salvar" : "Publicar"}
           </button>
         </div>
-        {error && <p role="alert">{error}</p>}
       </fieldset>
+      {error && <p role="alert">{error}</p>}
     </form>
   );
 }
 
 export function Feed({ onExpired }: { onExpired: () => void }) {
-  const handle = location.hash.split("/")[1] || "";
+  const route = location.hash;
+  const handle = route.startsWith("#posts/") ? route.slice(7) : "";
+  const saved = route === "#salvos";
+  const post = route.startsWith("#publicacao/") ? Number(route.slice(12)) : 0;
+  const home = !saved && !post && !handle;
   const [page, setPage] = useState<Page>();
   const [editing, setEditing] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -316,7 +349,11 @@ export function Feed({ onExpired }: { onExpired: () => void }) {
     setBusy(true);
     setError("");
     try {
-      const data = await request<Page>("list", { before, handle }, onExpired);
+      const data = await request<Page>(
+        "list",
+        { before, handle, saved, post },
+        onExpired,
+      );
       if (current !== ticket.current) return;
       setPage((old) =>
         before && old
@@ -347,19 +384,12 @@ export function Feed({ onExpired }: { onExpired: () => void }) {
     return () => observer.disconnect();
   }, [page, busy, error, editing]);
   async function act(p: Post) {
-    if (
-      !confirm(
-        p.mine
-          ? "Excluir esta publicação e sua foto?"
-          : "Denunciar e ocultar esta publicação para você?",
-      )
-    )
-      return;
+    if (!confirm("Excluir esta publicação e sua foto?")) return;
     setError("");
     setNotice("");
     setBusy(true);
     try {
-      await request(p.mine ? "remove" : "report", { id: p.id }, onExpired);
+      await request("remove", { id: p.id }, onExpired);
       setPage(
         (old) =>
           old && {
@@ -367,11 +397,7 @@ export function Feed({ onExpired }: { onExpired: () => void }) {
             posts: old.posts.filter((post) => post.id !== p.id),
           },
       );
-      setNotice(
-        p.mine
-          ? "Publicação excluída."
-          : "Denúncia enviada. Publicação ocultada.",
-      );
+      setNotice("Publicação excluída.");
     } catch (e) {
       setError(failure(e));
     } finally {
@@ -382,9 +408,17 @@ export function Feed({ onExpired }: { onExpired: () => void }) {
     <div className="feed">
       <div className="feed-banner">
         <div>
-          <h1>{handle ? "@" + handle : "Comunidade"}</h1>
+          <h1>
+            {saved
+              ? "Salvos"
+              : post
+                ? "Publicação"
+                : handle
+                  ? "@" + handle
+                  : "Comunidade"}
+          </h1>
           <p>
-            {handle
+            {!home
               ? "Publicações disponíveis para você"
               : "Compartilhe o caminho com quem você segue."}
           </p>
@@ -393,7 +427,7 @@ export function Feed({ onExpired }: { onExpired: () => void }) {
       <div className="feed-grid">
         <div className="feed-column">
           {page &&
-            !handle &&
+            home &&
             (page.profile ? (
               <Editor
                 isPublic={page.public}
@@ -468,27 +502,54 @@ export function Feed({ onExpired }: { onExpired: () => void }) {
               ) : (
                 <>
                   {p.text && <p className="feed-text">{p.text}</p>}
-                  {p.event && (
-                    <div className="feed-medal">
-                      <Medal />
-                      {p.event}
-                    </div>
-                  )}
+                  {p.event && <AchievementCard label={p.event} />}
                   {p.photo && <Photo id={p.id} expire={onExpired} />}
+                  <Actions
+                    key={[
+                      p.id,
+                      p.saved,
+                      p.reaction,
+                      p.comments,
+                      p.reactions,
+                    ].join(":")}
+                    post={p}
+                    profile={!!page?.profile}
+                    expire={onExpired}
+                    onUnsave={() => {
+                      if (saved)
+                        setPage(
+                          (old) =>
+                            old && {
+                              ...old,
+                              posts: old.posts.filter((x) => x.id !== p.id),
+                            },
+                        );
+                    }}
+                  />
                   <div className="feed-actions">
                     {p.mine && (
                       <button onClick={() => setEditing(p.id)}>Editar</button>
                     )}
-                    <button disabled={busy} onClick={() => void act(p)}>
-                      {p.mine ? (
-                        "Excluir"
-                      ) : (
-                        <>
-                          <Flag size={14} />
-                          Denunciar
-                        </>
-                      )}
-                    </button>
+                    {p.mine ? (
+                      <button disabled={busy} onClick={() => void act(p)}>
+                        Excluir
+                      </button>
+                    ) : (
+                      <FlagButton
+                        kind="post"
+                        id={p.id}
+                        expire={onExpired}
+                        done={() =>
+                          setPage(
+                            (old) =>
+                              old && {
+                                ...old,
+                                posts: old.posts.filter((x) => x.id !== p.id),
+                              },
+                          )
+                        }
+                      />
+                    )}
                   </div>
                 </>
               )}
@@ -499,12 +560,12 @@ export function Feed({ onExpired }: { onExpired: () => void }) {
             <div className="feed-empty">
               <UsersRound size={32} />
               <h3>
-                {handle
+                {!home
                   ? "Nenhuma publicação disponível"
                   : "Seu mural está começando"}
               </h3>
               <p>
-                {handle
+                {!home
                   ? "Volte mais tarde para conferir as novidades."
                   : "Suas publicações e as de quem você segue aparecerão aqui."}
               </p>
@@ -522,7 +583,21 @@ export function Feed({ onExpired }: { onExpired: () => void }) {
         </div>
         <div className="feed-box feed-shortcuts">
           <h2>Meu espaço</h2>
-          {handle && (
+          <a href="#notificacoes">
+            <Bell size={18} />
+            Notificações
+          </a>
+          <a href="#salvos">
+            <Bookmark size={18} />
+            Salvos
+          </a>
+          {page?.moderator && (
+            <a href="#moderacao">
+              <ShieldCheck size={18} />
+              Moderação
+            </a>
+          )}
+          {!home && (
             <a href="#inicio">
               <ArrowRight size={18} />
               Voltar ao início

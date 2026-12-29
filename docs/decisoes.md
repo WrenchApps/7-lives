@@ -143,3 +143,9 @@ Esta proposta substitui a prioridade original da decisão 026. A experiência pr
 A [spec 012](../specs/012-feed/spec.md) torna o feed a tela inicial e mantém Hoje para hábitos. O mural reúne publicações próprias e de perfis seguidos. O compartilhamento de eventos exige seleção e confirmação. A audiência começa em seguidores e o perfil privado impede compartilhamento público. Bloqueios valem também para fotos.
 
 O serviço de feed usa o contrato de armazenamento do GoWrench. Iniciar em volume privado local e permitir configurar S3 sem mudar as regras de negócio. As fotos das publicações ficam fora do PostgreSQL. A migração de objetos existentes deve ser planejada separadamente da troca de provedor. Os avatares da 010 continuam no formato atual.
+
+## 029 — Interações, notificações, conquistas e moderação
+
+Entregar as specs 013 a 016 juntas no portal e backend. Elas ampliam a decisão 028. As interações e os links respeitam o público atual da publicação. O cartão de conquista exige confirmação explícita. A central consulta os eventos ainda visíveis no PostgreSQL e permite desativar categorias.
+
+A revisão pelo portal substitui a consulta manual da fila da 012. A permissão é explícita por conta e limitada à análise de denúncias. A suspensão de um perfil social preserva o acesso pessoal aos hábitos.
