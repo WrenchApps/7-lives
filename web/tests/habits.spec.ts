@@ -4,7 +4,7 @@ import { test, expect } from "@playwright/test";
 const url = process.env.PORTAL_URL || "http://localhost:5173";
 
 test("Hoje: criar, corrigir, editar e arquivar", async ({ page }) => {
-  await signup(page);
+  await signup(page, undefined, url + "/#hoje");
   const button = (name: string) =>
     page.getByRole("button", { name, exact: true });
   const dialog = page.getByRole("dialog");

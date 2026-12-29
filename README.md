@@ -13,6 +13,8 @@ Para testar o acesso local, execute `docker compose up --build -d` na raiz e abr
 - [backend/](backend/) — aplicações de negócio em Go com PostgreSQL e APIs REST para Android e web.
 - [Histórico de decisões](docs/decisoes.md) — decisões sobre o projeto e o desenvolvimento.
 
+O [feed](specs/012-feed/quickstart.md) abre na aba Início. Para publicar, crie um perfil social. A aba Hoje continua disponível sem perfil social. Veja o [guia de fotos e armazenamento](backend/business/feed/README.md).
+
 ## Como trabalhar com as especificações
 
 Usamos o [GitHub Spec Kit](https://github.com/github/spec-kit) com o Codex. As especificações ficam em `specs/` e são escritas em português do Brasil.
@@ -25,7 +27,7 @@ Usamos o [GitHub Spec Kit](https://github.com/github/spec-kit) com o Codex. As e
 
 ## Serviços locais
 
-O [Compose](compose.yaml) inicia o PostgreSQL, executa as migrações e sobe os serviços de identidade e hábitos, o BFF web com GoWrench e o portal. O serviço de migração termina após aplicar os scripts. Os serviços de testes ficam no perfil separado `test`.
+O [Compose](compose.yaml) inicia o PostgreSQL, executa as migrações e sobe os serviços de identidade, hábitos e feed, o BFF web com GoWrench e o portal. O serviço de migração termina após aplicar os scripts. Os serviços de testes ficam no perfil separado `test`.
 
 - Para conferir os serviços configurados, execute `docker compose --profile test config --services`.
 - Para conferir o estado dos contêineres, execute `docker compose ps -a`.

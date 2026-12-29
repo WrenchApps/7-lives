@@ -34,7 +34,7 @@ test("histórico privado, período, filtro e sequência após correção", async
     })
   ).json();
   expect(created.streak).toBe(0);
-  await page.goto(url);
+  await page.getByRole("link", { name: "Hoje", exact: true }).click();
   await page.getByRole("button", { name: "Concluir Reflexão" }).click();
   await expect(page.getByText("1 dia seguido", { exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Histórico" }).click();

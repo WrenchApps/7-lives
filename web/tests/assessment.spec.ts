@@ -14,7 +14,7 @@ test("convite, omissões, zero, revisão, cancelamento e nova avaliação", asyn
   const assessment = () =>
     page.getByRole("link", { name: "Avaliação", exact: true }).click();
   expect((await request.get(path)).status()).toBe(401);
-  await signup(page);
+  await signup(page, undefined, url + "/#hoje");
   await page.getByRole("link", { name: "Iniciar avaliação" }).click();
   for (let i = 0; i < 8; i++) await click("Pular");
   await expect(button("Confirmar avaliação")).toHaveCount(0);

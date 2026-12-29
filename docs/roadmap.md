@@ -1,6 +1,6 @@
 # Plano de evolução do 7 Lives
 
-As [entregas 001 a 010](../specs/README.md) já estão na branch principal. A [011](../specs/011-conexoes/spec.md) inclui bloqueios. Denúncias e moderação devem estar disponíveis antes de liberar o feed ao público. A ordem das próximas entregas é uma proposta para discussão.
+As [entregas 001 a 011](../specs/README.md) já estão na branch principal. A [011](../specs/011-conexoes/spec.md) inclui bloqueios. Denúncias e moderação devem estar disponíveis antes de liberar o feed ao público. A ordem das próximas entregas é uma proposta para discussão.
 
 ## Fase 4 — Gamificação e evolução visual
 
@@ -15,7 +15,7 @@ As [entregas 001 a 010](../specs/README.md) já estão na branch principal. A [0
 | --- | --- | --- |
 | 010 | Perfil social | Escolher foto, nome de usuário, biografia e visibilidade. Mostrar igreja e pilares favoritos apenas por escolha explícita. |
 | 011 | Seguidores e conexões | Buscar pessoas, seguir, gerenciar pedidos privados, remover seguidores e bloquear ou desbloquear contas. |
-| 012 | Feed e publicações | Publicar textos e fotos com público escolhido. Ver em ordem cronológica as publicações permitidas das contas seguidas. |
+| 012 | Feed e publicações | Início com textos, foto e eventos confirmados. Mural por seguidores, denúncias e revisão manual. Ver [spec 012](../specs/012-feed/spec.md). |
 | 013 | Interações | Curtir, incentivar, comentar, sinalizar apoio em oração, salvar e compartilhar respeitando o público original. |
 | 014 | Central de notificações | Reunir solicitações, interações e convites, com controle por categoria. |
 | 015 | Compartilhamento de conquistas | Gerar um cartão, mostrar uma prévia e pedir confirmação do conteúdo e do público antes de publicar. |

@@ -137,3 +137,9 @@ Esta proposta substitui a prioridade original da decisão 026. A experiência pr
 - **Fonte oficial.** Investigar com a Divisão Sul-Americana (DSA) a disponibilidade de uma API ou exportação e a autorização para consultar, armazenar, atualizar e exibir os dados. A disponibilidade e as condições de uso ainda precisam ser confirmadas.
 - **Atualização.** Consultar primeiro a base local. Se a fonte autorizada permitir, importar sob demanda igrejas ausentes e sincronizar periodicamente os registros conforme a decisão 025. Se a fonte estiver indisponível, manter a pesquisa local.
 - **Mapa web.** Avaliar Leaflet com um provedor de mapas baseado em OpenStreetMap, respeitando as condições de uso e atribuição. Permitir pesquisar por nome ou cidade, localizar igrejas próximas com permissão da pessoa e selecionar um marcador para conferir nome e endereço antes de confirmar.
+
+## 028 — Feed inicial e armazenamento de fotos
+
+A [spec 012](../specs/012-feed/spec.md) torna o feed a tela inicial e mantém Hoje para hábitos. O mural reúne publicações próprias e de perfis seguidos. O compartilhamento de eventos exige seleção e confirmação. A audiência começa em seguidores e o perfil privado impede compartilhamento público. Bloqueios valem também para fotos.
+
+O serviço de feed usa o contrato de armazenamento do GoWrench. Iniciar em volume privado local e permitir configurar S3 sem mudar as regras de negócio. As fotos das publicações ficam fora do PostgreSQL. A migração de objetos existentes deve ser planejada separadamente da troca de provedor. Os avatares da 010 continuam no formato atual.
