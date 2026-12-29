@@ -1,0 +1,228 @@
+openapi: 3.0.3
+info: {title: Feed do 7 Lives, version: 1.0.0}
+security: [{session: []}]
+paths:
+  /api/feed/list:
+    post:
+      summary: Consultar mural ou publicações de um perfil
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Query'}
+      responses:
+        '200':
+          description: Operação concluída
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Page'}
+        '400': {description: Dados inválidos}
+        '401': {description: Sessão inválida}
+        '403': {description: Perfil ou público não permitido}
+        '404': {description: Publicação indisponível}
+        '413': {description: Corpo acima do limite}
+        '429': {description: Muitas requisições}
+        '500': {description: Falha interna}
+  /api/feed/events:
+    post:
+      summary: Listar conquistas que o titular pode compartilhar
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Zone'}
+      responses:
+        '200':
+          description: Operação concluída
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Events'}
+        '400': {description: Dados inválidos}
+        '401': {description: Sessão inválida}
+        '403': {description: Perfil ou público não permitido}
+        '404': {description: Publicação indisponível}
+        '413': {description: Corpo acima do limite}
+        '429': {description: Muitas requisições}
+        '500': {description: Falha interna}
+  /api/feed/create:
+    post:
+      summary: Publicar após confirmação do titular
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Upload'}
+      responses:
+        '200':
+          description: Operação concluída
+          content:
+            application/json:
+              schema: {type: object, additionalProperties: false}
+        '400': {description: Dados inválidos}
+        '401': {description: Sessão inválida}
+        '403': {description: Perfil ou público não permitido}
+        '404': {description: Publicação indisponível}
+        '413': {description: Corpo acima do limite}
+        '429': {description: Muitas requisições}
+        '500': {description: Falha interna}
+  /api/feed/edit:
+    post:
+      summary: Editar texto e público de publicação própria
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/Edit'}
+      responses:
+        '200':
+          description: Operação concluída
+          content:
+            application/json:
+              schema: {type: object, additionalProperties: false}
+        '400': {description: Dados inválidos}
+        '401': {description: Sessão inválida}
+        '403': {description: Perfil ou público não permitido}
+        '404': {description: Publicação indisponível}
+        '413': {description: Corpo acima do limite}
+        '429': {description: Muitas requisições}
+        '500': {description: Falha interna}
+  /api/feed/remove:
+    post:
+      summary: Excluir publicação própria e agendar limpeza da mídia
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ID'}
+      responses:
+        '200':
+          description: Operação concluída
+          content:
+            application/json:
+              schema: {type: object, additionalProperties: false}
+        '400': {description: Dados inválidos}
+        '401': {description: Sessão inválida}
+        '403': {description: Perfil ou público não permitido}
+        '404': {description: Publicação indisponível}
+        '413': {description: Corpo acima do limite}
+        '429': {description: Muitas requisições}
+        '500': {description: Falha interna}
+  /api/feed/photo:
+    post:
+      summary: Consultar foto com a mesma autorização do cartão de publicação
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ID'}
+      responses:
+        '200':
+          description: Operação concluída
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Image'}
+        '400': {description: Dados inválidos}
+        '401': {description: Sessão inválida}
+        '403': {description: Perfil ou público não permitido}
+        '404': {description: Publicação indisponível}
+        '413': {description: Corpo acima do limite}
+        '429': {description: Muitas requisições}
+        '500': {description: Falha interna}
+  /api/feed/report:
+    post:
+      summary: Denunciar e ocultar publicação de outra pessoa
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/ID'}
+      responses:
+        '200':
+          description: Operação concluída
+          content:
+            application/json:
+              schema: {type: object, additionalProperties: false}
+        '400': {description: Dados inválidos}
+        '401': {description: Sessão inválida}
+        '403': {description: Perfil ou público não permitido}
+        '404': {description: Publicação indisponível}
+        '413': {description: Corpo acima do limite}
+        '429': {description: Muitas requisições}
+        '500': {description: Falha interna}
+components:
+  securitySchemes:
+    session: {type: apiKey, in: cookie, name: seven_session}
+  schemas:
+    Query:
+      type: object
+      additionalProperties: false
+      properties:
+        before: {type: integer, format: int64, minimum: 0, default: 0}
+        handle: {type: string, maxLength: 24, description: Vazio para mural próprio e pessoas seguidas}
+    ID:
+      type: object
+      required: [id]
+      additionalProperties: false
+      properties:
+        id: {type: integer, format: int64, minimum: 1}
+    Zone:
+      type: object
+      additionalProperties: false
+      required: [zone]
+      properties:
+        zone: {type: string, example: America/Sao_Paulo}
+    Events:
+      type: array
+      items:
+        type: object
+        required: [id, label]
+        properties:
+          id: {type: string}
+          label: {type: string}
+    Upload:
+      type: object
+      description: Enviar ao menos texto, foto ou identificador de conquista. Para conquista enviar também zone.
+      additionalProperties: false
+      required: [audience]
+      properties:
+        text: {type: string, maxLength: 2000}
+        event: {type: string}
+        photo: {type: string, format: byte, description: JPEG base64 sem prefixo até 1 MiB e 1600 px por dimensão}
+        zone: {type: string}
+        audience: {type: string, enum: [followers, public]}
+    Edit:
+      type: object
+      additionalProperties: false
+      required: [id, audience]
+      properties:
+        id: {type: integer, format: int64, minimum: 1}
+        text: {type: string, maxLength: 2000, description: Texto substituto. Omitir equivale a esvaziar.}
+        audience: {type: string, enum: [followers, public]}
+    Image:
+      type: object
+      required: [photo]
+      properties:
+        photo: {type: string, format: byte, description: JPEG em base64}
+    Page:
+      type: object
+      required: [posts, next, profile, public]
+      properties:
+        next: {type: integer, format: int64, description: Usar em before. Zero indica fim.}
+        profile: {type: boolean, description: Titular possui perfil social}
+        public: {type: boolean, description: Perfil do titular é público}
+        posts:
+          type: array
+          maxItems: 10
+          items:
+            type: object
+            required: [id, name, handle, text, event, audience, photo, mine, created]
+            properties:
+              id: {type: integer, format: int64}
+              name: {type: string}
+              handle: {type: string}
+              text: {type: string}
+              event: {type: string, description: Texto confirmado pelo servidor na publicação}
+              audience: {type: string, enum: [followers, public]}
+              photo: {type: boolean}
+              mine: {type: boolean}
+              created: {type: string, format: date-time}

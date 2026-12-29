@@ -302,6 +302,7 @@ export function Social({ onExpired }: { onExpired: () => void }) {
           Voltar para Hoje
         </a>
         <ProfileCard card={draft} />
+        <a href={"#posts/" + draft.handle}>Ver publicações</a>
         <a href={"#conexoes/" + draft.handle}>Gerenciar conexão</a>
       </div>
     );
@@ -333,6 +334,7 @@ export function Social({ onExpired }: { onExpired: () => void }) {
           )}
         </span>
       </div>
+      {saved && <a href={"#posts/" + saved.handle}>Minhas publicações</a>}
       {saved && (
         <a className="connections-link" href="#conexoes">
           Conexões e pedidos →

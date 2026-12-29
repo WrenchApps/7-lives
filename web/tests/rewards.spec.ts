@@ -21,7 +21,7 @@ test("XP pessoal, correção e avaliação sem crédito repetido", async ({
   const click = (name: string) =>
     page.getByRole("button", { name, exact: true }).click();
   const score = page.locator(".level-line strong");
-  await page.goto(url);
+  await page.getByRole("link", { name: "Hoje", exact: true }).click();
   await link("Minhas conquistas");
   await expect(score).toHaveText("0 XP");
   await link("Voltar para Hoje");
